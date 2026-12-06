@@ -461,6 +461,101 @@ function mapText(key, fallback) {
 }
 window.mapText = mapText;
 
+/*
+**  GCJ-02 ("Mars coordinates") is the datum used by the Amap (高德) tile
+**  servers. A WGS-84 coordinate lands on a GCJ-02 tile up to ~500 m off
+**  its true position, so a GCJ-02 source drawn on the WGS-84 map looks
+**  shifted. This is the standard public closed-form WGS-84 -> GCJ-02
+**  transform (no lookup tables, no dependencies); outside China it
+**  returns the input unchanged, matching the tiles' own coverage.
+*/
+function arnisOutOfChina(lat, lng) {
+    return lng < 72.004 || lng > 137.8347 || lat < 0.8293 || lat > 55.8271;
+}
+
+function arnisGcjTransformLat(x, y) {
+    var ret = -100.0 + 2.0 * x + 3.0 * y + 0.2 * y * y + 0.1 * x * y + 0.2 * Math.sqrt(Math.abs(x));
+    ret += (20.0 * Math.sin(6.0 * x * Math.PI) + 20.0 * Math.sin(2.0 * x * Math.PI)) * 2.0 / 3.0;
+    ret += (20.0 * Math.sin(y * Math.PI) + 40.0 * Math.sin(y / 3.0 * Math.PI)) * 2.0 / 3.0;
+    ret += (160.0 * Math.sin(y / 12.0 * Math.PI) + 320.0 * Math.sin(y * Math.PI / 30.0)) * 2.0 / 3.0;
+    return ret;
+}
+
+function arnisGcjTransformLng(x, y) {
+    var ret = 300.0 + x + 2.0 * y + 0.1 * x * x + 0.1 * x * y + 0.1 * Math.sqrt(Math.abs(x));
+    ret += (20.0 * Math.sin(6.0 * x * Math.PI) + 20.0 * Math.sin(2.0 * x * Math.PI)) * 2.0 / 3.0;
+    ret += (20.0 * Math.sin(x * Math.PI) + 40.0 * Math.sin(x / 3.0 * Math.PI)) * 2.0 / 3.0;
+    ret += (150.0 * Math.sin(x / 12.0 * Math.PI) + 300.0 * Math.sin(x / 30.0 * Math.PI)) * 2.0 / 3.0;
+    return ret;
+}
+
+function arnisWgs84ToGcj02(lat, lng) {
+    if (arnisOutOfChina(lat, lng)) {
+        return { lat: lat, lng: lng };
+    }
+    var dLat = arnisGcjTransformLat(lng - 105.0, lat - 35.0);
+    var dLng = arnisGcjTransformLng(lng - 105.0, lat - 35.0);
+    var radLat = lat / 180.0 * Math.PI;
+    var magic = Math.sin(radLat);
+    magic = 1 - 0.00669342162296594323 * magic * magic;   // WGS-84 ellipsoid eccentricity^2
+    var sqrtMagic = Math.sqrt(magic);
+    dLat = (dLat * 180.0) / ((6378245.0 * (1 - 0.00669342162296594323)) / (magic * sqrtMagic) * Math.PI);
+    dLng = (dLng * 180.0) / (6378245.0 / sqrtMagic * Math.cos(radLat) * Math.PI);
+    return { lat: lat + dLat, lng: lng + dLng };
+}
+
+// Web Mercator tile <-> lat/lng helpers; scale = 2^zoom (tile count per axis).
+function arnisLngToTileX(lng, scale) { return (lng + 180.0) / 360.0 * scale; }
+function arnisTileXToLng(x, scale) { return x / scale * 360.0 - 180.0; }
+function arnisLatToTileY(lat, scale) {
+    var rad = lat * Math.PI / 180.0;
+    return (1.0 - Math.log(Math.tan(rad) + 1.0 / Math.cos(rad)) / Math.PI) / 2.0 * scale;
+}
+function arnisTileYToLat(y, scale) {
+    // inverse of the above; equals 2*atan(exp(pi*(1-2y/scale))) - pi/2 (radians).
+    return (2.0 * Math.atan(Math.exp(Math.PI * (1.0 - 2.0 * y / scale))) - Math.PI / 2.0) * 180.0 / Math.PI;
+}
+
+/*
+**  Tile layer for GCJ-02 tile servers on the WGS-84 map. The map itself (and
+**  every tile's position on it) stays WGS-84/EPSG:3857; only the image behind
+**  each tile is fetched from the GCJ-02 grid: the WGS-84 tile centre is
+**  converted to GCJ-02 and the GCJ-02 tile containing that point is
+**  requested. The imagery therefore lands on the right streets, and the only
+**  error left is the rounding to the containing GCJ-02 tile (at most half a
+**  tile, <=128 px at z16) - far below the ~500 m datum offset it removes.
+*/
+var AmapGcjTileLayer = L.TileLayer.extend({
+    getTileUrl: function (coords) {
+        var zoom = this._getZoomForUrl();
+        var n = Math.pow(2, zoom);
+        var wrappedX = ((coords.x % n) + n) % n;
+
+        // Centre of this WGS-84 tile, as WGS-84 lat/lng (inverse Web Mercator).
+        var wgsLng = arnisTileXToLng(wrappedX + 0.5, n);
+        var wgsLat = arnisTileYToLat(coords.y + 0.5, n);
+
+        // Where that point is on the GCJ-02 grid, and which GCJ-02 tile has it.
+        // Points outside China pass straight through, so non-China areas use
+        // the ordinary tile numbers.
+        var gcj = arnisWgs84ToGcj02(wgsLat, wgsLng);
+        var gcjX = Math.floor(arnisLngToTileX(gcj.lng, n));
+        var gcjY = Math.floor(arnisLatToTileY(gcj.lat, n));
+        gcjX = ((gcjX % n) + n) % n;
+        gcjY = Math.max(0, Math.min(n - 1, gcjY));
+
+        // Same {s}/{x}/{y}/{z} fill-in as L.TileLayer.getTileUrl, but with the
+        // GCJ-02 tile numbers chosen above.
+        return L.Util.template(this._url, L.extend({
+            r: '',
+            s: this._getSubdomain({ x: gcjX, y: gcjY, z: zoom }),
+            x: gcjX,
+            y: gcjY,
+            z: zoom
+        }, this.options));
+    }
+});
+
 $(document).ready(function () {
     /* 
     **
@@ -526,6 +621,34 @@ $(document).ready(function () {
             type: 'vector',
             style: 'https://tiles.openfreemap.org/styles/liberty',
             attribution: '&copy; <a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        },
+        // Amap (高德) serves live raster tiles without an API key, but in GCJ-02
+        // instead of WGS-84. gcj:true mounts them through AmapGcjTileLayer above,
+        // which requests the tile covering each WGS-84 tile's centre so the
+        // imagery lands on the right streets. These are manual-selection only and
+        // deliberately not part of BASEMAP_FALLBACK_CHAIN: outside China the road
+        // tiles are blank, so a fallback landing on them would look broken.
+        'amap-road': {
+            gcj: true,
+            // wprd/style=7 is Amap's newer, cleaner road cartography (fewer POI
+            // icons than the older webrd/style=8 host); both render without a key.
+            url: 'https://wprd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=7&x={x}&y={y}&z={z}',
+            options: {
+                attribution: '&copy; <a href="https://www.amap.com/" target="_blank">高德地图 (Amap)</a> &mdash; GCJ-02 tiles aligned to WGS-84',
+                minZoom: 0,
+                maxZoom: 18,
+                subdomains: '1234'
+            }
+        },
+        'amap-satellite': {
+            gcj: true,
+            url: 'https://webst0{s}.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}',
+            options: {
+                attribution: '&copy; <a href="https://www.amap.com/" target="_blank">高德地图 (Amap)</a> &mdash; GCJ-02 tiles aligned to WGS-84',
+                minZoom: 0,
+                maxZoom: 18,
+                subdomains: '1234'
+            }
         }
     };
 
@@ -743,7 +866,11 @@ $(document).ready(function () {
                 });
             }
         } else {
-            currentTileLayer = L.tileLayer(theme.url, theme.options);
+            // GCJ-02 sources (Amap) go through a layer that remaps each tile to
+            // the GCJ-02 grid; everything else uses the plain Leaflet layer.
+            currentTileLayer = theme.gcj
+                ? new AmapGcjTileLayer(theme.url, theme.options)
+                : L.tileLayer(theme.url, theme.options);
 
             var errorCount = 0;
             currentTileLayer.on('tileload', function () { markBasemapHealthy(generation); });

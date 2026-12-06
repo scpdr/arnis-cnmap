@@ -32,6 +32,10 @@ export const licenseText = `
 <p>Vector tiles © <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a>, "Liberty" style © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles</a>, map data © OpenStreetMap contributors</p>
 </div>
 <div class="credit">
+<h4>Amap (高德地图)</h4>
+<p>Road and satellite tiles © <a href="https://www.amap.com/" target="_blank" rel="noopener noreferrer">Amap / AutoNavi</a> (高德地图). Their GCJ-02 tiles are re-aligned to WGS-84 on the map.</p>
+</div>
+<div class="credit">
 <h4>OpenPlanetary (Moon and Mars basemaps)</h4>
 <p>Basemaps © <a href="https://www.openplanetary.org/" target="_blank" rel="noopener noreferrer">OpenPlanetary</a>. Moon: a blend of the Lunar LOLA hillshade and albedo products, LOLA/USGS. Mars: the Viking MDIM 2.1 colorized global mosaic, NASA/Viking/USGS.</p>
 </div>

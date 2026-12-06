@@ -671,7 +671,7 @@
   "align_streets": "Wyrównaj do ulic",
   "align_streets_desc": "Obraca świat, by większość budynków pokrywała się z siatką bloków.",
   "align_streets_tip": "Podczas generowania mierzy, w którą stronę zwrócona jest większość budynków, i obraca świat tak, by pokrywały się z siatką bloków. Obszar bez wyraźnego kierunku zostaje bez zmian.",
-  "custom_map_source_tip": "URL kafelków z {z}, {x} i {y}. Musi być WGS-84; źródła GCJ-02 (większość chińskich) są przesunięte.",
+  "custom_map_source_tip": "URL kafelka z {z}, {x} i {y}. Musi być w WGS-84; źródła GCJ-02, takie jak Amap, najlepiej obsługiwać za pomocą wbudowanych motywów Amap, które są już wyrównane.",
   "meld_origin_tip": "LAT,LON początku świata One World tworzonego w tym uruchomieniu, zamiast środka zaznaczenia. Tylko One World.",
   "meld_world_border_tip": "Ustawia granicę po zakończeniu; w świecie One World wokół wszystkich jego obszarów. Tylko Java.",
   "bedrock_save_path_tip": "Folder, w którym zapisywany jest plik .mcworld Bedrock. Otwórz plik, aby zaimportować świat do Minecrafta.",
@@ -882,5 +882,7 @@
   "lidar_over_limit": "Pominięto dane laserowe: obszar wymaga ok. {mb} MB, więcej niż Limit pobierania ({limit} MB). Zwiększ go w Ustawienia personalizacji > Zaawansowane > Dane laserowe.",
   "lowered_streets": "Obniżone ulice",
   "lowered_streets_desc": "Ulice w mieście leżą blok niżej niż chodnik, z krawężnikiem.",
-  "lowered_streets_tip": "W zabudowie ulice z chodnikami leżą blok niżej niż chodnik i są obramowane kamiennym krawężnikiem. Wjazdy, parkingi, mosty i drogi poza miastem zostają na jednym poziomie."
+  "lowered_streets_tip": "W zabudowie ulice z chodnikami leżą blok niżej niż chodnik i są obramowane kamiennym krawężnikiem. Wjazdy, parkingi, mosty i drogi poza miastem zostają na jednym poziomie.",
+  "map_theme_amap_road": "Amap Road",
+  "map_theme_amap_satellite": "Amap Satellite"
 }

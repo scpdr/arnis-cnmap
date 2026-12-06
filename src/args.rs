@@ -248,6 +248,27 @@ pub struct Args {
     #[arg(long = "overture-source", value_enum, default_value_t = OvertureSource::Auto)]
     pub overture_source: OvertureSource,
 
+    /// Add fresh building footprints from AMap (高德地图) vector tiles where OpenStreetMap
+    /// and Overture miss them. off: never (default); auto: only for mainland China bounding
+    /// boxes; on: always try. Without a network or over the tile budget the run continues
+    /// with OpenStreetMap data. See docs/amap-data.md.
+    #[arg(long = "amap-data", value_enum, default_value_t = AmapMode::Off)]
+    pub amap_data: AmapMode,
+
+    /// AMap web-map key to use instead of the embedded public one
+    /// (or set AMAP_WEB_KEY). The run does not need an official developer key.
+    #[arg(long = "amap-key", env = "AMAP_WEB_KEY", hide_env_values = true)]
+    pub amap_key: Option<String>,
+
+    /// Directory for cached AMap tile versions (default: the Arnis cache directory).
+    #[arg(long = "amap-cache-dir")]
+    pub amap_cache_dir: Option<PathBuf>,
+
+    /// Most AMap z14 tiles one run may download; a larger bounding box goes without
+    /// AMap data rather than fetching for hours.
+    #[arg(long = "amap-max-tiles", default_value_t = crate::amap::DEFAULT_MAX_TILES)]
+    pub amap_max_tiles: u32,
+
     /// Disable both external 3D models (3DMR + Wikimedia) and bundled schematic
     /// props (cars, boats, cranes, ...) with a single toggle.
     #[arg(long = "no-3d", default_value_t = true, action = ArgAction::SetFalse)]
@@ -1201,6 +1222,22 @@ pub enum OvertureSource {
     Parquet,
 }
 
+/// When to add AMap (高德地图) building footprints to a generation run.
+///
+/// AMap is enrichment, not a replacement: whatever OpenStreetMap or Overture already
+/// maps keeps priority, and only gaps are filled. The tiles come from the public AMap
+/// web map and need no official developer key; see docs/amap-data.md for the caveats.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default, clap::ValueEnum)]
+pub enum AmapMode {
+    /// Never fetch AMap data.
+    #[default]
+    Off,
+    /// Fetch it only when the bounding box lies in mainland China.
+    Auto,
+    /// Try to fetch it for any bounding box.
+    On,
+}
+
 /// How much of the graphics card the facade panels are allowed to ask for.
 ///
 /// Minecraft stitches every block texture into one atlas, and overflowing it
@@ -1627,6 +1664,7 @@ pub fn apply_feature_needs(args: &mut Args) {
     args.overture &= args.buildings;
     if !args.buildings {
         args.mapillary_facades = Some(false);
+        args.amap_data = AmapMode::Off;
     }
     if args.caves || args.disasters {
         args.fillground = true;
@@ -1665,6 +1703,7 @@ pub fn apply_body_defaults(args: &mut Args) {
     args.scale = args.body.world_scale();
     args.mode = GenerationMode::TerrainOnly;
     args.overture = false;
+    args.amap_data = AmapMode::Off;
     args.canopy_height = false;
     args.use_3d = false;
     args.interior = false;
@@ -2814,6 +2853,59 @@ mod tests {
         assert!(args.bedrock);
         assert!(args.path.is_none());
         assert!(validate_args(&args).is_ok());
+    }
+
+    #[test]
+    fn amap_data_flags_default_off_and_parse() {
+        let tmpdir = tempfile::tempdir().unwrap();
+        let tmp_path = tmpdir.path().to_str().unwrap();
+
+        // The default keeps the OSM/Overture behaviour: no AMap fetch.
+        let cmd = ["arnis", "--output-dir", tmp_path, "--bbox", "1,2,3,4"];
+        let args = Args::parse_from(cmd.iter());
+        assert_eq!(args.amap_data, AmapMode::Off);
+        assert_eq!(args.amap_max_tiles, crate::amap::DEFAULT_MAX_TILES);
+        assert!(args.amap_cache_dir.is_none());
+
+        // All the AMap data-source knobs parse.
+        let cache = tmpdir.path().join("amap-cache");
+        let cache_path = cache.to_str().unwrap();
+        let cmd = [
+            "arnis",
+            "--output-dir",
+            tmp_path,
+            "--bbox",
+            "1,2,3,4",
+            "--amap-data",
+            "on",
+            "--amap-key",
+            "test-key",
+            "--amap-cache-dir",
+            cache_path,
+            "--amap-max-tiles",
+            "7",
+        ];
+        let args = Args::parse_from(cmd.iter());
+        assert_eq!(args.amap_data, AmapMode::On);
+        assert_eq!(args.amap_key.as_deref(), Some("test-key"));
+        assert_eq!(args.amap_cache_dir.as_deref(), Some(cache.as_path()));
+        assert_eq!(args.amap_max_tiles, 7);
+        assert_eq!(AmapMode::default(), AmapMode::Off);
+
+        // --no-buildings leaves AMap nothing to add.
+        let cmd = [
+            "arnis",
+            "--output-dir",
+            tmp_path,
+            "--bbox",
+            "1,2,3,4",
+            "--amap-data",
+            "on",
+            "--no-buildings",
+        ];
+        let mut args = Args::parse_from(cmd.iter());
+        apply_feature_needs(&mut args);
+        assert_eq!(args.amap_data, AmapMode::Off);
     }
 
     #[test]

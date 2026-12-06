@@ -671,7 +671,7 @@
   "align_streets": "Alinear con las calles",
   "align_streets_desc": "Gira el mundo para que la mayoría de los edificios queden alineados con la cuadrícula de bloques.",
   "align_streets_tip": "Al generar el mundo, mide hacia dónde se orientan la mayoría de los edificios y lo gira para que queden alineados con la cuadrícula de bloques. Una zona sin una dirección dominante se queda como está.",
-  "custom_map_source_tip": "URL de teselas con {z}, {x} e {y}. Debe ser WGS-84; las fuentes GCJ-02 (la mayoría de las chinas) aparecen desplazadas.",
+  "custom_map_source_tip": "URL de tesela con {z}, {x} e {y}. Debe ser WGS-84; las fuentes GCJ-02 como Amap se usan mejor con los temas Amap integrados, que ya están alineados.",
   "meld_origin_tip": "LAT,LON para el origen de un One World que cree esta ejecución, en lugar del centro de la selección. Solo One World.",
   "meld_world_border_tip": "Establece el borde del mundo tras la ejecución; en un One World, alrededor de todas sus áreas. Solo Java.",
   "bedrock_save_path_tip": "Carpeta donde se guarda el archivo .mcworld de Bedrock. Abre el archivo para importar el mundo en Minecraft.",
@@ -882,5 +882,7 @@
   "lidar_over_limit": "Datos láser omitidos: el área necesita unos {mb} MB, más que el Límite de descarga de {limit} MB. Auméntalo en Configuración de personalización > Avanzado > Datos láser.",
   "lowered_streets": "Calles rebajadas",
   "lowered_streets_desc": "Las calles de la ciudad quedan un bloque por debajo de la acera, con bordillo.",
-  "lowered_streets_tip": "En zonas urbanas, las calles con acera quedan un bloque por debajo de ella, con un bordillo de piedra. Las entradas de garaje, los aparcamientos, los puentes y las carreteras rurales se quedan a nivel."
+  "lowered_streets_tip": "En zonas urbanas, las calles con acera quedan un bloque por debajo de ella, con un bordillo de piedra. Las entradas de garaje, los aparcamientos, los puentes y las carreteras rurales se quedan a nivel.",
+  "map_theme_amap_road": "Amap Road",
+  "map_theme_amap_satellite": "Amap Satellite"
 }

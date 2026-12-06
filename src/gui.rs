@@ -3245,6 +3245,11 @@ fn gui_start_generation(
                 // Parquet reader drops entirely - but both differences are far
                 // below a block, so the choice is not worth a GUI setting.
                 overture_source: crate::args::OvertureSource::Auto,
+                // AMap enrichment is a CLI data-source option; the GUI keeps OSM/Overture.
+                amap_data: crate::args::AmapMode::Off,
+                amap_key: None,
+                amap_cache_dir: None,
+                amap_max_tiles: crate::amap::DEFAULT_MAX_TILES,
                 no_tile_archive: false,
                 use_3d: use_3d_enabled,
                 debug: false,

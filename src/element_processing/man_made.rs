@@ -48,6 +48,12 @@ pub fn generate_man_made(
         }
     }
 
+    // Dams, levees and cooling towers are civil works; they are built before the
+    // generic man_made arms so the tag arms below keep their behaviour.
+    if crate::element_processing::civil::generate_man_made_civil(editor, element, args.scale) {
+        return;
+    }
+
     if let Some(man_made_type) = element.tags().get("man_made") {
         match man_made_type.as_str() {
             "pier" => waterfront::generate_pier(editor, element, flood_fill_cache, args),
@@ -991,6 +997,10 @@ pub fn generate_man_made_nodes(
     building_footprints: &CoordinateBitmap,
 ) {
     if let Some(man_made_type) = node.tags.get("man_made") {
+        if crate::element_processing::civil::generate_man_made_node_civil(editor, node, args.scale)
+        {
+            return;
+        }
         let element = ProcessedElement::Node(node.clone());
 
         match man_made_type.as_str() {

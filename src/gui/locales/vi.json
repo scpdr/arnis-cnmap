@@ -671,7 +671,7 @@
   "align_streets": "Căn theo đường phố",
   "align_streets_desc": "Xoay thế giới để phần lớn các tòa nhà thẳng hàng với lưới khối.",
   "align_streets_tip": "Khi tạo thế giới, đo hướng của phần lớn các tòa nhà và xoay thế giới để chúng thẳng hàng với lưới khối. Khu vực không có hướng chủ đạo sẽ được giữ nguyên.",
-  "custom_map_source_tip": "URL ô bản đồ có {z}, {x} và {y}. Phải dùng WGS-84; các nguồn GCJ-02 (phần lớn nguồn của Trung Quốc) sẽ hiển thị bị lệch.",
+  "custom_map_source_tip": "URL ô bản đồ có {z}, {x} và {y}. Phải là WGS-84; các nguồn GCJ-02 như Amap nên dùng các chủ đề Amap tích hợp, vốn đã được căn chỉnh.",
   "meld_origin_tip": "VĨ ĐỘ,KINH ĐỘ làm gốc cho One World mà lần chạy này tạo ra, thay cho tâm vùng chọn. Chỉ dùng với One World.",
   "meld_world_border_tip": "Đặt biên giới sau khi chạy xong; trong One World thì bao quanh tất cả các khu vực. Chỉ Java.",
   "bedrock_save_path_tip": "Thư mục lưu tệp .mcworld của Bedrock. Mở tệp này để nhập thế giới vào Minecraft.",
@@ -882,5 +882,7 @@
   "lidar_over_limit": "Đã bỏ qua dữ liệu laser: khu vực cần khoảng {mb} MB, vượt Giới hạn tải về {limit} MB. Tăng giới hạn trong Cài đặt > Nâng cao > Dữ liệu laser.",
   "lowered_streets": "Đường hạ thấp",
   "lowered_streets_desc": "Đường phố trong thành phố thấp hơn vỉa hè một khối, có bó vỉa.",
-  "lowered_streets_tip": "Ở khu dân cư, đường có vỉa hè thấp hơn vỉa hè một khối và có bó vỉa bằng đá. Lối xe vào nhà, bãi đỗ xe, cầu và đường nông thôn vẫn bằng phẳng."
+  "lowered_streets_tip": "Ở khu dân cư, đường có vỉa hè thấp hơn vỉa hè một khối và có bó vỉa bằng đá. Lối xe vào nhà, bãi đỗ xe, cầu và đường nông thôn vẫn bằng phẳng.",
+  "map_theme_amap_road": "Amap Road",
+  "map_theme_amap_satellite": "Amap Satellite"
 }

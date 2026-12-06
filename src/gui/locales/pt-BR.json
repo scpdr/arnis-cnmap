@@ -671,7 +671,7 @@
   "align_streets": "Alinhar às ruas",
   "align_streets_desc": "Gira o mundo para alinhar a maioria dos prédios à grade de blocos.",
   "align_streets_tip": "Ao gerar o mundo, mede para onde a maioria dos prédios está voltada e o gira para alinhá-los à grade de blocos. Uma área sem uma direção predominante fica como está.",
-  "custom_map_source_tip": "URL de tiles com {z}, {x} e {y}. Deve ser WGS-84; fontes GCJ-02 (a maioria das chinesas) aparecem deslocadas.",
+  "custom_map_source_tip": "URL do bloco com {z}, {x} e {y}. Precisa ser WGS-84; fontes GCJ-02 como o Amap são melhor usadas pelos temas Amap integrados, que já estão alinhados.",
   "meld_origin_tip": "LAT,LON para a origem de um One World criado por esta execução, em vez do centro da seleção. Só One World.",
   "meld_world_border_tip": "Define a borda do mundo após a execução; em um One World, ao redor de todas as suas áreas. Só Java.",
   "bedrock_save_path_tip": "Pasta onde o arquivo .mcworld do Bedrock é salvo. Abra o arquivo para importar o mundo no Minecraft.",
@@ -882,5 +882,7 @@
   "lidar_over_limit": "Dados a laser ignorados: a área precisa de cerca de {mb} MB, mais que o Limite de download de {limit} MB. Aumente em Configurações de personalização > Avançado > Dados a laser.",
   "lowered_streets": "Ruas rebaixadas",
   "lowered_streets_desc": "As ruas da cidade ficam um bloco abaixo da calçada, com meio-fio.",
-  "lowered_streets_tip": "Em áreas urbanas, ruas com calçada ficam um bloco abaixo dela, com meio-fio de pedra. Entradas de garagem, estacionamentos, pontes e estradas rurais ficam no mesmo nível."
+  "lowered_streets_tip": "Em áreas urbanas, ruas com calçada ficam um bloco abaixo dela, com meio-fio de pedra. Entradas de garagem, estacionamentos, pontes e estradas rurais ficam no mesmo nível.",
+  "map_theme_amap_road": "Amap Road",
+  "map_theme_amap_satellite": "Amap Satellite"
 }

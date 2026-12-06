@@ -632,6 +632,23 @@ impl Block {
             533 => "waxed_exposed_copper_grate",
             534 => "waxed_weathered_cut_copper_slab",
             535 => "crimson_door",
+            // Glazed terracotta, for Chinese glazed tile roofs and accents.
+            536 => "white_glazed_terracotta",
+            537 => "orange_glazed_terracotta",
+            538 => "magenta_glazed_terracotta",
+            539 => "light_blue_glazed_terracotta",
+            540 => "yellow_glazed_terracotta",
+            541 => "lime_glazed_terracotta",
+            542 => "pink_glazed_terracotta",
+            543 => "gray_glazed_terracotta",
+            544 => "light_gray_glazed_terracotta",
+            545 => "cyan_glazed_terracotta",
+            546 => "purple_glazed_terracotta",
+            547 => "blue_glazed_terracotta",
+            548 => "brown_glazed_terracotta",
+            549 => "green_glazed_terracotta",
+            550 => "red_glazed_terracotta",
+            551 => "black_glazed_terracotta",
             _ => return None,
         })
         // Block ids are u16 handles; keep the name and property tables in sync
@@ -1040,6 +1057,14 @@ impl Block {
                 let face = ["north", "east", "south", "west"][usize::from(self.id - 499)];
                 let mut map = HashMap::new();
                 map.insert(face.to_string(), Value::String("true".to_string()));
+                map
+            })),
+
+            // Glazed terracotta rotates its pattern with the facing; a single
+            // facing tiles gaplessly, so keep the vanilla default.
+            536..=551 => Some(Value::Compound({
+                let mut map = HashMap::new();
+                map.insert("facing".to_string(), Value::String("north".to_string()));
                 map
             })),
 
@@ -1776,6 +1801,25 @@ pub const RED_STAINED_GLASS: Block = Block::new(514);
 pub const LIME_STAINED_GLASS: Block = Block::new(515);
 pub const CHISELED_SANDSTONE: Block = Block::new(516);
 pub const CUT_SANDSTONE: Block = Block::new(517);
+// Glazed terracotta: the closest vanilla material to Chinese glazed roof
+// tiles (琉璃瓦). The roof pools use yellow (imperial), green/cyan (temples)
+// and gray (vernacular) most; the rest are here for complete tags.
+pub const WHITE_GLAZED_TERRACOTTA: Block = Block::new(536);
+pub const ORANGE_GLAZED_TERRACOTTA: Block = Block::new(537);
+pub const MAGENTA_GLAZED_TERRACOTTA: Block = Block::new(538);
+pub const LIGHT_BLUE_GLAZED_TERRACOTTA: Block = Block::new(539);
+pub const YELLOW_GLAZED_TERRACOTTA: Block = Block::new(540);
+pub const LIME_GLAZED_TERRACOTTA: Block = Block::new(541);
+pub const PINK_GLAZED_TERRACOTTA: Block = Block::new(542);
+pub const GRAY_GLAZED_TERRACOTTA: Block = Block::new(543);
+pub const LIGHT_GRAY_GLAZED_TERRACOTTA: Block = Block::new(544);
+pub const CYAN_GLAZED_TERRACOTTA: Block = Block::new(545);
+pub const PURPLE_GLAZED_TERRACOTTA: Block = Block::new(546);
+pub const BLUE_GLAZED_TERRACOTTA: Block = Block::new(547);
+pub const BROWN_GLAZED_TERRACOTTA: Block = Block::new(548);
+pub const GREEN_GLAZED_TERRACOTTA: Block = Block::new(549);
+pub const RED_GLAZED_TERRACOTTA: Block = Block::new(550);
+pub const BLACK_GLAZED_TERRACOTTA: Block = Block::new(551);
 pub const RAW_GOLD_BLOCK: Block = Block::new(518);
 pub const LAPIS_BLOCK: Block = Block::new(519);
 pub const RED_SAND: Block = Block::new(520);
@@ -1914,6 +1958,20 @@ pub fn get_stair_block_for_material(material: Block) -> Block {
         GRASS_BLOCK => MOSSY_COBBLESTONE_STAIRS,
         MOSS_BLOCK => MOSSY_COBBLESTONE_STAIRS,
 
+        // Glazed terracotta: vanilla has no glazed stairs or slabs, so use the
+        // nearest stair and slab in the same colour family.
+        WHITE_GLAZED_TERRACOTTA | LIGHT_GRAY_GLAZED_TERRACOTTA => SMOOTH_QUARTZ_STAIRS,
+        YELLOW_GLAZED_TERRACOTTA | ORANGE_GLAZED_TERRACOTTA => SMOOTH_SANDSTONE_STAIRS,
+        MAGENTA_GLAZED_TERRACOTTA | PINK_GLAZED_TERRACOTTA => QUARTZ_STAIRS,
+        LIGHT_BLUE_GLAZED_TERRACOTTA | CYAN_GLAZED_TERRACOTTA | BLUE_GLAZED_TERRACOTTA => {
+            DARK_PRISMARINE_STAIRS
+        }
+        LIME_GLAZED_TERRACOTTA | GREEN_GLAZED_TERRACOTTA => MOSSY_COBBLESTONE_STAIRS,
+        GRAY_GLAZED_TERRACOTTA => ANDESITE_STAIRS,
+        PURPLE_GLAZED_TERRACOTTA | BLACK_GLAZED_TERRACOTTA => POLISHED_BLACKSTONE_BRICK_STAIRS,
+        BROWN_GLAZED_TERRACOTTA => MUD_BRICK_STAIRS,
+        RED_GLAZED_TERRACOTTA => RED_NETHER_BRICK_STAIRS,
+
         _ => STONE_BRICK_STAIRS,
     }
 }
@@ -1951,6 +2009,18 @@ pub fn get_slab_block_for_material(material: Block) -> Block {
         CHERRY_PLANKS => CHERRY_SLAB,
         BIRCH_PLANKS => CUT_SANDSTONE_SLAB,
         SANDSTONE | SMOOTH_SANDSTONE => STONE_BLOCK_SLAB,
+        WHITE_GLAZED_TERRACOTTA | LIGHT_GRAY_GLAZED_TERRACOTTA => SMOOTH_QUARTZ_SLAB,
+        YELLOW_GLAZED_TERRACOTTA | ORANGE_GLAZED_TERRACOTTA => CUT_SANDSTONE_SLAB,
+        MAGENTA_GLAZED_TERRACOTTA | PINK_GLAZED_TERRACOTTA => QUARTZ_SLAB_TOP,
+        LIGHT_BLUE_GLAZED_TERRACOTTA | CYAN_GLAZED_TERRACOTTA | BLUE_GLAZED_TERRACOTTA => {
+            DARK_PRISMARINE_SLAB
+        }
+        LIME_GLAZED_TERRACOTTA | GREEN_GLAZED_TERRACOTTA => MOSSY_COBBLESTONE_SLAB,
+        GRAY_GLAZED_TERRACOTTA => ANDESITE_SLAB,
+        PURPLE_GLAZED_TERRACOTTA => DEEPSLATE_TILE_SLAB,
+        BLACK_GLAZED_TERRACOTTA => POLISHED_BLACKSTONE_SLAB,
+        BROWN_GLAZED_TERRACOTTA => MUD_BRICK_SLAB,
+        RED_GLAZED_TERRACOTTA => RED_NETHER_BRICK_SLAB,
         _ => STONE_BRICK_SLAB,
     }
 }
@@ -2452,6 +2522,50 @@ mod material_tests {
                 !matches!(tile, NETHER_BRICK | RED_NETHER_BRICKS | MUD_BRICKS),
                 "roof tiles drew {}",
                 tile.name()
+            );
+        }
+    }
+
+    // The sixteen glazed terracotta colours stand in for Chinese glazed roof
+    // tiles: each one needs a name, a facing state, and a stair and slab that
+    // read as the same colour instead of the stone-brick fallback.
+    #[test]
+    fn glazed_terracotta_tiles_map_to_matching_stairs_and_slabs() {
+        use crate::block_definitions::*;
+        let tiles: [(Block, &str); 16] = [
+            (WHITE_GLAZED_TERRACOTTA, "white_glazed_terracotta"),
+            (ORANGE_GLAZED_TERRACOTTA, "orange_glazed_terracotta"),
+            (MAGENTA_GLAZED_TERRACOTTA, "magenta_glazed_terracotta"),
+            (LIGHT_BLUE_GLAZED_TERRACOTTA, "light_blue_glazed_terracotta"),
+            (YELLOW_GLAZED_TERRACOTTA, "yellow_glazed_terracotta"),
+            (LIME_GLAZED_TERRACOTTA, "lime_glazed_terracotta"),
+            (PINK_GLAZED_TERRACOTTA, "pink_glazed_terracotta"),
+            (GRAY_GLAZED_TERRACOTTA, "gray_glazed_terracotta"),
+            (LIGHT_GRAY_GLAZED_TERRACOTTA, "light_gray_glazed_terracotta"),
+            (CYAN_GLAZED_TERRACOTTA, "cyan_glazed_terracotta"),
+            (PURPLE_GLAZED_TERRACOTTA, "purple_glazed_terracotta"),
+            (BLUE_GLAZED_TERRACOTTA, "blue_glazed_terracotta"),
+            (BROWN_GLAZED_TERRACOTTA, "brown_glazed_terracotta"),
+            (GREEN_GLAZED_TERRACOTTA, "green_glazed_terracotta"),
+            (RED_GLAZED_TERRACOTTA, "red_glazed_terracotta"),
+            (BLACK_GLAZED_TERRACOTTA, "black_glazed_terracotta"),
+        ];
+        for (block, name) in tiles {
+            assert_eq!(block.try_name(), Some(name), "{name}");
+            let props = block.properties();
+            assert!(
+                props.is_some_and(|p| matches!(p, fastnbt::Value::Compound(_))),
+                "{name} lacks its facing state"
+            );
+            assert_ne!(
+                get_stair_block_for_material(block),
+                STONE_BRICK_STAIRS,
+                "{name} falls back to stone brick stairs"
+            );
+            assert_ne!(
+                get_slab_block_for_material(block),
+                STONE_BRICK_SLAB,
+                "{name} falls back to stone brick slabs"
             );
         }
     }

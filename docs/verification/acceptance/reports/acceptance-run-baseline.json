@@ -1,0 +1,377 @@
+{
+  "tag": "baseline",
+  "generatedAt": "2026-12-06 17:27:03 +08:00",
+  "environment": {
+    "repo": "E:\\dsh-workplace\\projects\\arnis-cnmap",
+    "gitHead": "ee467c5ff03a28aa8598de62ebc67d21454ea040",
+    "gitDirtyCount": 158,
+    "exe": {
+      "path": "E:\\dsh-workplace\\projects\\arnis-cnmap\\_tmp_acceptance\\bin\\arnis-baseline.exe",
+      "sha256": "0653BD713932CBC1855621BAC860BB0017FA22CEC709029FE79FA98165FA5A39",
+      "sizeBytes": 134254592,
+      "lastWriteTime": "2026-12-06 16:51:10"
+    },
+    "python": "C:/Users/Thomas/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe",
+    "buildSkipped": true,
+    "verifySkipped": false
+  },
+  "scenes": [
+    {
+      "id": "forbidden-city",
+      "label": "故宫 Forbidden City",
+      "bbox": "39.9108,116.3843,39.9227,116.3973",
+      "scale": 1,
+      "cliArgs": "--bbox 39.9108,116.3843,39.9227,116.3973 --output-dir E:\\dsh-workplace\\projects\\arnis-cnmap\\_tmp_acceptance\\worlds\\forbidden-city --scale 1 --canopy-height=false --map-preview --no-update-check --no-cache-sweep",
+      "exitCode": 0,
+      "generationSeconds": 16.9,
+      "worldDir": "E:\\dsh-workplace\\projects\\arnis-cnmap\\_tmp_acceptance\\worlds\\forbidden-city\\Arnis World 1",
+      "worldFileCount": 43,
+      "worldBytes": 24738607,
+      "metadata": {
+        "minMcX": 0,
+        "maxMcX": 1108,
+        "minMcZ": 0,
+        "maxMcZ": 1323,
+        "minGeoLat": 39.9108,
+        "maxGeoLat": 39.9227,
+        "minGeoLon": 116.3843,
+        "maxGeoLon": 116.3973,
+        "projection": "local",
+        "scale": 1.0
+      },
+      "preview": {
+        "path": "E:\\dsh-workplace\\projects\\arnis-cnmap\\_tmp_acceptance\\worlds\\forbidden-city\\Arnis World 1\\arnis_world_map.png",
+        "exists": true,
+        "bytes": 743741,
+        "copiedTo": "E:\\dsh-workplace\\projects\\arnis-cnmap\\docs\\verification\\accept-forbidden-city.png"
+      },
+      "verify": {
+        "jsonPath": "E:\\dsh-workplace\\projects\\arnis-cnmap\\_tmp_acceptance\\reports\\verify-forbidden-city-baseline.json",
+        "exitCode": 0,
+        "seconds": 11.1,
+        "dataVersion": 4189,
+        "versionName": "1.21.4",
+        "chunkCount": 5810,
+        "columnCount": 1468316,
+        "chunkErrors": 0,
+        "totalNonAirBlocks": 10751343,
+        "families": {
+          "water": 340352,
+          "lava": 0,
+          "glazed_terracotta": 45716,
+          "yellow_glazed_terracotta": 31077,
+          "orange_glazed_terracotta": 12872,
+          "red_glazed_terracotta": 0,
+          "terracotta": 392940,
+          "red_terracotta": 31432,
+          "concrete": 639540,
+          "concrete_powder": 31443,
+          "stone_bricks": 508468,
+          "bricks": 86032,
+          "grass_block": 324406,
+          "leaves": 980450,
+          "logs": 199739,
+          "sand": 102062,
+          "gravel": 132494,
+          "gold_block": 0,
+          "copper": 3011,
+          "iron_blocks": 1434,
+          "rails": 0,
+          "roads_paving": 31443,
+          "snow": 2,
+          "ice": 0,
+          "flowers_plants": 415765
+        }
+      },
+      "criteria": [
+        {
+          "metric": "level_dat.DataVersion",
+          "op": "==",
+          "expected": 4189,
+          "observed": 4189,
+          "pass": true,
+          "note": "Arnis writes Java 1.21.4 / DataVersion 4189"
+        },
+        {
+          "metric": "chunk_errors",
+          "op": "==",
+          "expected": 0,
+          "observed": 0,
+          "pass": true,
+          "note": "all region chunks parse"
+        },
+        {
+          "metric": "families.glazed_terracotta",
+          "op": ">=",
+          "expected": 5000,
+          "observed": 45716,
+          "pass": true,
+          "note": "Chinese glazed tile roofs (buildings.rs:5895-5946 CHINESE_IMPERIAL_NAMES -> RoofType::Chinese) were generated"
+        },
+        {
+          "metric": "families.yellow_glazed_terracotta",
+          "op": ">=",
+          "expected": 3000,
+          "observed": 31077,
+          "pass": true,
+          "note": "imperial yellow-glaze roof family present"
+        },
+        {
+          "metric": "families.red_terracotta",
+          "op": ">=",
+          "expected": 5000,
+          "observed": 31432,
+          "pass": true,
+          "note": "red palace walls / accents present"
+        },
+        {
+          "metric": "families.stone_bricks",
+          "op": ">=",
+          "expected": 150000,
+          "observed": 508468,
+          "pass": true,
+          "note": "stone-brick palace platform/terrace mass present"
+        },
+        {
+          "metric": "families.water",
+          "op": ">=",
+          "expected": 50000,
+          "observed": 340352,
+          "pass": true,
+          "note": "筒子河 moat water present"
+        },
+        {
+          "metric": "preview_exists",
+          "op": "exists",
+          "expected": true,
+          "observed": true,
+          "pass": true,
+          "note": "world/arnis_world_map.png written by --map-preview"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "west-lake",
+      "label": "西湖 West Lake",
+      "bbox": "30.2275,120.1185,30.2645,120.1585",
+      "scale": 0.3,
+      "cliArgs": "--bbox 30.2275,120.1185,30.2645,120.1585 --output-dir E:\\dsh-workplace\\projects\\arnis-cnmap\\_tmp_acceptance\\worlds\\west-lake --scale 0.3 --canopy-height=false --map-preview --no-update-check --no-cache-sweep",
+      "exitCode": 0,
+      "generationSeconds": 22.4,
+      "worldDir": "E:\\dsh-workplace\\projects\\arnis-cnmap\\_tmp_acceptance\\worlds\\west-lake\\Arnis World 1",
+      "worldFileCount": 87,
+      "worldBytes": 24649633,
+      "metadata": {
+        "minMcX": 0,
+        "maxMcX": 1152,
+        "minMcZ": 0,
+        "maxMcZ": 1234,
+        "minGeoLat": 30.2275,
+        "maxGeoLat": 30.2645,
+        "minGeoLon": 120.1185,
+        "maxGeoLon": 120.1585,
+        "projection": "local",
+        "scale": 0.3
+      },
+      "preview": {
+        "path": "E:\\dsh-workplace\\projects\\arnis-cnmap\\_tmp_acceptance\\worlds\\west-lake\\Arnis World 1\\arnis_world_map.png",
+        "exists": true,
+        "bytes": 1043444,
+        "copiedTo": "E:\\dsh-workplace\\projects\\arnis-cnmap\\docs\\verification\\accept-west-lake.png"
+      },
+      "verify": {
+        "jsonPath": "E:\\dsh-workplace\\projects\\arnis-cnmap\\_tmp_acceptance\\reports\\verify-west-lake-baseline.json",
+        "exitCode": 0,
+        "seconds": 9.8,
+        "dataVersion": 4189,
+        "versionName": "1.21.4",
+        "chunkCount": 5694,
+        "columnCount": 1423955,
+        "chunkErrors": 0,
+        "totalNonAirBlocks": 15341094,
+        "families": {
+          "water": 1992811,
+          "lava": 0,
+          "glazed_terracotta": 1562,
+          "yellow_glazed_terracotta": 0,
+          "orange_glazed_terracotta": 0,
+          "red_glazed_terracotta": 0,
+          "terracotta": 78195,
+          "red_terracotta": 5007,
+          "concrete": 228019,
+          "concrete_powder": 33767,
+          "stone_bricks": 156947,
+          "bricks": 40076,
+          "grass_block": 398128,
+          "leaves": 464333,
+          "logs": 709853,
+          "sand": 138887,
+          "gravel": 937628,
+          "gold_block": 0,
+          "copper": 101,
+          "iron_blocks": 19,
+          "rails": 198,
+          "roads_paving": 33767,
+          "snow": 0,
+          "ice": 0,
+          "flowers_plants": 563799
+        }
+      },
+      "criteria": [
+        {
+          "metric": "level_dat.DataVersion",
+          "op": "==",
+          "expected": 4189,
+          "observed": 4189,
+          "pass": true,
+          "note": "Arnis writes Java 1.21.4 / DataVersion 4189"
+        },
+        {
+          "metric": "chunk_errors",
+          "op": "==",
+          "expected": 0,
+          "observed": 0,
+          "pass": true,
+          "note": "all region chunks parse"
+        },
+        {
+          "metric": "families.water",
+          "op": ">=",
+          "expected": 200000,
+          "observed": 1992811,
+          "pass": true,
+          "note": "West Lake water volume generated (lake is ~6.4 km²; at scale 0.3 that is >500k top cells)"
+        },
+        {
+          "metric": "column_count",
+          "op": ">=",
+          "expected": 1000000,
+          "observed": 1423955,
+          "pass": true,
+          "note": "world covers the planned bbox at scale 0.3"
+        },
+        {
+          "metric": "preview_exists",
+          "op": "exists",
+          "expected": true,
+          "observed": true,
+          "pass": true,
+          "note": "world/arnis_world_map.png written by --map-preview"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "three-gorges",
+      "label": "三峡大坝 Three Gorges Dam",
+      "bbox": "30.8090,110.9880,30.8420,111.0380",
+      "scale": 0.3,
+      "cliArgs": "--bbox 30.8090,110.9880,30.8420,111.0380 --output-dir E:\\dsh-workplace\\projects\\arnis-cnmap\\_tmp_acceptance\\worlds\\three-gorges --scale 0.3 --canopy-height=false --map-preview --no-update-check --no-cache-sweep",
+      "exitCode": 0,
+      "generationSeconds": 14.2,
+      "worldDir": "E:\\dsh-workplace\\projects\\arnis-cnmap\\_tmp_acceptance\\worlds\\three-gorges\\Arnis World 1",
+      "worldFileCount": 23,
+      "worldBytes": 26228539,
+      "metadata": {
+        "minMcX": 0,
+        "maxMcX": 1432,
+        "minMcZ": 0,
+        "maxMcZ": 1100,
+        "minGeoLat": 30.809,
+        "maxGeoLat": 30.842,
+        "minGeoLon": 110.988,
+        "maxGeoLon": 111.038,
+        "projection": "local",
+        "scale": 0.3
+      },
+      "preview": {
+        "path": "E:\\dsh-workplace\\projects\\arnis-cnmap\\_tmp_acceptance\\worlds\\three-gorges\\Arnis World 1\\arnis_world_map.png",
+        "exists": true,
+        "bytes": 698833,
+        "copiedTo": "E:\\dsh-workplace\\projects\\arnis-cnmap\\docs\\verification\\accept-three-gorges.png"
+      },
+      "verify": {
+        "jsonPath": "E:\\dsh-workplace\\projects\\arnis-cnmap\\_tmp_acceptance\\reports\\verify-three-gorges-baseline.json",
+        "exitCode": 0,
+        "seconds": 10.6,
+        "dataVersion": 4189,
+        "versionName": "1.21.4",
+        "chunkCount": 6210,
+        "columnCount": 1577733,
+        "chunkErrors": 0,
+        "totalNonAirBlocks": 16972468,
+        "families": {
+          "water": 3239662,
+          "lava": 0,
+          "glazed_terracotta": 0,
+          "yellow_glazed_terracotta": 0,
+          "orange_glazed_terracotta": 0,
+          "red_glazed_terracotta": 0,
+          "terracotta": 19736,
+          "red_terracotta": 461,
+          "concrete": 73149,
+          "concrete_powder": 13430,
+          "stone_bricks": 65455,
+          "bricks": 6627,
+          "grass_block": 443311,
+          "leaves": 348055,
+          "logs": 531345,
+          "sand": 331534,
+          "gravel": 1694537,
+          "gold_block": 0,
+          "copper": 0,
+          "iron_blocks": 10017,
+          "rails": 0,
+          "roads_paving": 13430,
+          "snow": 0,
+          "ice": 0,
+          "flowers_plants": 686973
+        }
+      },
+      "criteria": [
+        {
+          "metric": "level_dat.DataVersion",
+          "op": "==",
+          "expected": 4189,
+          "observed": 4189,
+          "pass": true,
+          "note": "Arnis writes Java 1.21.4 / DataVersion 4189"
+        },
+        {
+          "metric": "chunk_errors",
+          "op": "==",
+          "expected": 0,
+          "observed": 0,
+          "pass": true,
+          "note": "all region chunks parse"
+        },
+        {
+          "metric": "families.water",
+          "op": ">=",
+          "expected": 100000,
+          "observed": 3239662,
+          "pass": true,
+          "note": "Yangtze / Three Gorges reservoir water generated"
+        },
+        {
+          "metric": "column_count",
+          "op": ">=",
+          "expected": 1000000,
+          "observed": 1577733,
+          "pass": true,
+          "note": "world covers the planned bbox at scale 0.3"
+        },
+        {
+          "metric": "preview_exists",
+          "op": "exists",
+          "expected": true,
+          "observed": true,
+          "pass": true,
+          "note": "world/arnis_world_map.png written by --map-preview"
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

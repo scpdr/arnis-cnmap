@@ -177,6 +177,8 @@ fn renamed(java_name: &str) -> &str {
         "snow_block" => "snow",
         "sugar_cane" => "reeds",
         "terracotta" => "hardened_clay",
+        // Bedrock names the pale glaze by its dye name, silver.
+        "light_gray_glazed_terracotta" => "silver_glazed_terracotta",
         "waxed_copper_block" => "waxed_copper",
         "chain" => "iron_chain",
         "oak_button" => "wooden_button",
@@ -732,6 +734,11 @@ fn convert(name: &str, p: &Props) -> BedrockBlock {
                 ("height", Int((p.int("layers", 1) - 1).clamp(0, 7))),
             ],
         ),
+        // Glazed terracotta carries a horizontal facing, and every one of its
+        // paint patterns is one state in Bedrock.
+        n if n.ends_with("_glazed_terracotta") => {
+            with(vec![("facing_direction", Int(facing_direction(facing)))])
+        }
         _ => BedrockBlock::simple(id),
     }
 }

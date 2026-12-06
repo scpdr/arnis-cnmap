@@ -58,6 +58,10 @@ pub fn generate_waterways(
     let Some(waterway_type) = element.tags.get("waterway") else {
         return;
     };
+    // Dams and weirs are built as civil works rather than carved water channels.
+    if crate::element_processing::civil::generate_waterway_civil(editor, element, shape.scale) {
+        return;
+    }
     // waterway=* structures are not channels; outlining a dam draws canals down it.
     // Culverts and pipes are not open water; they would cut channels through banks.
     if !is_channel_waterway(waterway_type) || is_underground_waterway(&element.tags) {

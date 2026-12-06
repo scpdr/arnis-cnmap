@@ -108,6 +108,7 @@ pub(crate) enum RoofType {
     Dome,   // Rounded, hemispherical structure
     Cone,   // Conical roof, circular base tapering to a point
     Onion,  // Bulbous onion roof
+    Chinese, // Chinese hip roof with upturned eave corners (飞檐).
     Flat,   // Default flat roof
 }
 
@@ -1766,6 +1767,45 @@ const EAST_ASIA_MODERN_WALLS: WallPool = &[
     (BROWN_TERRACOTTA, 4),
 ];
 
+/// Chinese palaces, halls of state and imperial temples: vermilion and
+/// deep red render, red brick and dark stone court walls.
+const CHINESE_IMPERIAL_WALLS: WallPool = &[
+    (RED_CONCRETE, 20),
+    (RED_TERRACOTTA, 14),
+    (BRICK, 12),
+    (RED_NETHER_BRICKS, 8),
+    (POLISHED_GRANITE, 6),
+    (CHISELED_SANDSTONE, 4),
+    (TERRACOTTA, 4),
+];
+
+/// Chinese temples, monasteries and shrines: faded vermilion and terracotta
+/// render, red brick and grey stone, whitewashed side halls.
+const CHINESE_TEMPLE_WALLS: WallPool = &[
+    (RED_TERRACOTTA, 18),
+    (BRICK, 14),
+    (TERRACOTTA, 10),
+    (MUD_BRICKS, 8),
+    (RED_NETHER_BRICKS, 8),
+    (GRANITE, 6),
+    (WHITE_TERRACOTTA, 6),
+    (POLISHED_ANDESITE, 4),
+];
+
+/// Courtyard houses and old commercial streets: whitewashed render, grey
+/// brick and dark stone, lime plaster.
+const CHINESE_VERNACULAR_WALLS: WallPool = &[
+    (WHITE_TERRACOTTA, 18),
+    (WHITE_CONCRETE, 14),
+    (STONE_BRICKS, 12),
+    (GRAY_CONCRETE, 10),
+    (POLISHED_DEEPSLATE, 8),
+    (MUD_BRICKS, 8),
+    (LIGHT_GRAY_CONCRETE, 8),
+    (SMOOTH_QUARTZ, 4),
+    (CALCITE, 4),
+];
+
 /// Korean houses: red and brown brick, white render.
 const KOREA_HOUSE_WALLS: WallPool = &[
     (BRICK, 20),
@@ -2070,6 +2110,14 @@ pub enum BuildingCategory {
     Hospital,  // Healthcare buildings
     Religious, // Churches, mosques, temples, etc.
 
+    // Chinese traditional architecture, recognised from building:architecture,
+    // OSM names and the regional temple types. The taxonomy follows the imperial
+    // colour code: palaces under yellow glazed tile, temples under grey and green
+    // glaze, courtyard houses under grey tile.
+    ChineseImperial,   // Palaces and halls of state
+    ChineseTemple,     // Temples, pagodas, shrines
+    ChineseVernacular, // Courtyard houses and old streets
+
     // Special types
     TallBuilding,           // Tall buildings (>7 floors or >28m)
     GlassySkyscraper,       // Glass-facade skyscrapers
@@ -2140,9 +2188,17 @@ impl BuildingCategory {
         group_seed: u64,
         scale_factor: f64,
         region: BuildingRegion,
+        materials: MaterialRegion,
     ) -> Self {
         let building_type = Self::building_type(element);
         if let Some(category) = Self::fixed(element, building_type) {
+            return category;
+        }
+
+        // Chinese traditional architecture keeps its type even when tall: a
+        // palace hall, a pagoda or a courtyard house is never a skyscraper.
+        if let Some(category) = Self::chinese_style_from_tags(element, is_tall_building, materials)
+        {
             return category;
         }
 
@@ -2272,6 +2328,66 @@ impl BuildingCategory {
                 | BuildingCategory::Shed
                 | BuildingCategory::Greenhouse
         )
+    }
+
+    /// Chinese traditional architecture from `building:architecture=chinese`,
+    /// OSM names and the temple building types. Name heuristics only apply in
+    /// the Chinese material region, so a European `building=temple` stays a
+    /// western temple; an explicit architecture tag applies anywhere.
+    fn chinese_style_from_tags(
+        element: &ProcessedWay,
+        is_tall_building: bool,
+        materials: MaterialRegion,
+    ) -> Option<Self> {
+        let explicit = element
+            .tags
+            .get("building:architecture")
+            .map(|s| s.as_str())
+            .unwrap_or("")
+            .starts_with("chinese");
+        if !explicit && materials != MaterialRegion::EastAsia {
+            return None;
+        }
+        let named = infer_chinese_by_name(&element.tags);
+        if explicit {
+            return Some(named.unwrap_or(Self::ChineseVernacular));
+        }
+        // A modern high-rise whose name mentions a palace is still a high-rise;
+        // a palace hall that merely clears the tower height bar is not.
+        let building_type = Self::building_type(element);
+        if is_tall_building && !matches!(building_type, "temple" | "shrine" | "pagoda") {
+            let modern_highrise = matches!(
+                building_type,
+                "office"
+                    | "commercial"
+                    | "retail"
+                    | "supermarket"
+                    | "residential"
+                    | "apartments"
+                    | "dormitory"
+                    | "hotel"
+                    | "hospital"
+                    | "industrial"
+                    | "warehouse"
+                    | "school"
+                    | "university"
+                    | "college"
+                    | "kindergarten"
+            );
+            return match named {
+                Some(Self::ChineseImperial) if !modern_highrise => Some(Self::ChineseImperial),
+                _ => None,
+            };
+        }
+        if matches!(building_type, "temple" | "shrine" | "pagoda") {
+            // A temple named after a palace keeps the imperial yellow roof; the
+            // rest take the temple palette, named or not.
+            return Some(match named {
+                Some(Self::ChineseImperial) => Self::ChineseImperial,
+                _ => Self::ChineseTemple,
+            });
+        }
+        named
     }
 
     /// The `building` value, else the `building:part` one.
@@ -2699,6 +2815,50 @@ impl BuildingStylePreset {
         }
     }
 
+    /// Preset for Chinese palaces and halls of state: red walls under yellow
+    /// glazed tile, roof corners lifted in a flying eave, and no chimney.
+    pub fn chinese_imperial() -> Self {
+        Self {
+            roof_type: Some(RoofType::Chinese),
+            has_chimney: Some(false),
+            use_accent_lines: Some(false),
+            use_vertical_accent: Some(false),
+            use_accent_roof_line: Some(false),
+            wall_depth_style: Some(WallDepthStyle::HistoricOrnate),
+            ..Default::default()
+        }
+    }
+
+    /// Preset for Chinese temples, monasteries and pagodas: vermilion and grey
+    /// walls under grey and green glaze, with the lifted eave.
+    pub fn chinese_temple() -> Self {
+        Self {
+            roof_type: Some(RoofType::Chinese),
+            has_chimney: Some(false),
+            use_accent_lines: Some(false),
+            use_vertical_accent: Some(false),
+            use_accent_roof_line: Some(false),
+            wall_depth_style: Some(WallDepthStyle::ReligiousButtress),
+            has_single_door: Some(true),
+            ..Default::default()
+        }
+    }
+
+    /// Preset for Chinese courtyard houses: whitewashed and grey-brick walls,
+    /// a grey tile hard gable (硬山) roof, no chimney.
+    pub fn chinese_vernacular() -> Self {
+        Self {
+            roof_type: Some(RoofType::Gabled),
+            has_chimney: Some(false),
+            use_accent_lines: Some(false),
+            use_vertical_accent: Some(false),
+            use_accent_roof_line: Some(false),
+            wall_depth_style: Some(WallDepthStyle::SubtlePilasters),
+            has_single_door: Some(true),
+            ..Default::default()
+        }
+    }
+
     /// Preset for man_made=tower buildings.
     pub fn tower() -> Self {
         Self {
@@ -2789,6 +2949,9 @@ impl BuildingStylePreset {
             BuildingCategory::School => Self::school(),
             BuildingCategory::Hospital => Self::hospital(),
             BuildingCategory::Religious => Self::religious(),
+            BuildingCategory::ChineseImperial => Self::chinese_imperial(),
+            BuildingCategory::ChineseTemple => Self::chinese_temple(),
+            BuildingCategory::ChineseVernacular => Self::chinese_vernacular(),
             BuildingCategory::Historic => Self::historic(),
             BuildingCategory::Tower => Self::tower(),
             BuildingCategory::Garage => Self::garage(),
@@ -6061,6 +6224,69 @@ fn painted_metal(material: &str, tags: &HashMap<String, String>) -> bool {
     ) && (tags.contains_key("building:colour") || tags.contains_key("colour"))
 }
 
+/// Chinese keys that carry a building's name. `name:zh` is often the only
+/// one filled in for a Chinese feature, so all of them are read.
+const CHINESE_NAME_KEYS: [&str; 5] = ["name", "name:zh", "official_name", "alt_name", "old_name"];
+
+/// Palace, hall and altar names: the imperial building stock.
+const CHINESE_IMPERIAL_NAMES: [&str; 9] =
+    ["宫", "殿", "坛", "太和", "乾清", "紫禁", "御", "陵", "阙"];
+
+/// Temple, pagoda and monastery names.
+const CHINESE_TEMPLE_NAMES: [&str; 13] = [
+    "寺", "庙", "廟", "觀", "观", "祠", "塔", "禅", "禪", "庵", "道院", "佛", "刹",
+];
+
+/// Courtyard houses and old street names.
+const CHINESE_VERNACULAR_NAMES: [&str; 9] = [
+    "民居",
+    "四合院",
+    "客栈",
+    "鋪",
+    "铺",
+    "厢房",
+    "大院",
+    "古宅",
+    "老街",
+];
+
+/// Chinese category from an OSM name: palaces first, then temples, then the
+/// courtyard streets. The tiers are ordered, so any palace name wins over a
+/// temple one in the same `alt_name` list.
+fn infer_chinese_by_name(tags: &HashMap<String, String>) -> Option<BuildingCategory> {
+    let mut temple = false;
+    let mut vernacular = false;
+    for key in CHINESE_NAME_KEYS {
+        let Some(name) = tags.get(key) else { continue };
+        if CHINESE_IMPERIAL_NAMES.iter().any(|k| name.contains(k)) {
+            return Some(BuildingCategory::ChineseImperial);
+        }
+        if CHINESE_TEMPLE_NAMES.iter().any(|k| name.contains(k)) {
+            temple = true;
+        }
+        if CHINESE_VERNACULAR_NAMES.iter().any(|k| name.contains(k)) {
+            vernacular = true;
+        }
+    }
+    if temple {
+        Some(BuildingCategory::ChineseTemple)
+    } else if vernacular {
+        Some(BuildingCategory::ChineseVernacular)
+    } else {
+        None
+    }
+}
+
+/// Wall palette of the Chinese categories; None for the rest.
+fn chinese_wall_pool(category: BuildingCategory) -> Option<WallPool> {
+    match category {
+        BuildingCategory::ChineseImperial => Some(CHINESE_IMPERIAL_WALLS),
+        BuildingCategory::ChineseTemple => Some(CHINESE_TEMPLE_WALLS),
+        BuildingCategory::ChineseVernacular => Some(CHINESE_VERNACULAR_WALLS),
+        _ => None,
+    }
+}
+
 /// Wall block for a building without material or colour tags (those are
 /// `determine_wall_block_from_tags`): the regional palette where the region
 /// has one, else the category palette.
@@ -6076,6 +6302,11 @@ fn determine_wall_block(
     // Historic castles have their own special treatment
     if of_a_castle(element) {
         return get_castle_wall_block(rng);
+    }
+    // Chinese traditional stock paints its own walls: imperial red, temple
+    // vermilion and grey stone, courtyard whitewash and grey brick.
+    if let Some(pool) = chinese_wall_pool(category) {
+        return pick_district_wall(pool, category, climate, ctx.district, rng);
     }
     let typology = match category {
         BuildingCategory::Historic => {
@@ -6863,6 +7094,12 @@ fn get_wall_block_for_category(
                 CYAN_STAINED_GLASS,
             ];
             GLASSY_WALL_OPTIONS[rng.random_range(0..GLASSY_WALL_OPTIONS.len())]
+        }
+        BuildingCategory::ChineseImperial
+        | BuildingCategory::ChineseTemple
+        | BuildingCategory::ChineseVernacular => {
+            let pool = chinese_wall_pool(category).expect("Chinese category has a wall pool");
+            pool[weighted_index(pool.iter().map(|&(_, w)| u32::from(w)), rng)].0
         }
         BuildingCategory::Default => get_fallback_building_block(rng),
     }
@@ -7944,6 +8181,7 @@ const ROOFS_UNDER_HEIGHT: &[RoofType] = &[
     RoofType::Gambrel,
     RoofType::Pyramidal,
     RoofType::Mansard,
+    RoofType::Chinese,
     RoofType::Sawtooth,
     RoofType::Butterfly,
 ];
@@ -8092,7 +8330,8 @@ fn free_roof_rise_m(
                     RoofType::Hipped
                     | RoofType::Mansard
                     | RoofType::Pyramidal
-                    | RoofType::DutchGabled,
+                    | RoofType::DutchGabled
+                    | RoofType::Chinese,
                 ) => half,
                 _ => w_m.max(l_m) / 2.0,
             };
@@ -8136,6 +8375,7 @@ fn mapped_height_roof_rise(
             | RoofType::Gambrel
             | RoofType::Pyramidal
             | RoofType::Mansard
+            | RoofType::Chinese
             | RoofType::Sawtooth
             | RoofType::Butterfly
     );
@@ -10986,6 +11226,42 @@ const EAST_ASIA_ROOFS: RoofPool = &[
     (TILE_RED, 4),
 ];
 
+/// Chinese palace and temple halls: yellow glazed tile, the imperial
+/// covering, with a share of orange-yellow glaze.
+const CHINESE_IMPERIAL_ROOFS: RoofPool = &[
+    (YELLOW_GLAZED_TERRACOTTA, 80),
+    (ORANGE_GLAZED_TERRACOTTA, 20),
+];
+
+/// Temple and monastery roofs: grey and green glaze over the timber frame, the
+/// odd blue hall, dark grey tile on the side halls.
+const CHINESE_TEMPLE_ROOFS: RoofPool = &[
+    (GRAY_GLAZED_TERRACOTTA, 30),
+    (GREEN_GLAZED_TERRACOTTA, 28),
+    (CYAN_GLAZED_TERRACOTTA, 10),
+    (DEEPSLATE_TILES, 20),
+    (GRAY_TERRACOTTA, 12),
+];
+
+/// Courtyard houses and old streets: grey glazed tile and grey clay tile.
+const CHINESE_VERNACULAR_ROOFS: RoofPool = &[
+    (GRAY_GLAZED_TERRACOTTA, 32),
+    (DEEPSLATE_TILES, 26),
+    (GRAY_TERRACOTTA, 22),
+    (POLISHED_DEEPSLATE, 12),
+    (MUD_BRICKS, 8),
+];
+
+/// Roof pool of the Chinese categories; None for the rest.
+fn chinese_roof_pool(category: BuildingCategory) -> Option<RoofPool> {
+    match category {
+        BuildingCategory::ChineseImperial => Some(CHINESE_IMPERIAL_ROOFS),
+        BuildingCategory::ChineseTemple => Some(CHINESE_TEMPLE_ROOFS),
+        BuildingCategory::ChineseVernacular => Some(CHINESE_VERNACULAR_ROOFS),
+        _ => None,
+    }
+}
+
 /// Korean roofs: dark giwa tile, green, red and orange painted sheet.
 const KOREA_ROOFS: RoofPool = &[
     (SLATE_DARK, 26),
@@ -11054,7 +11330,7 @@ const INDUSTRIAL_ROOFS: RoofPool = &[(ZINC, 45), (SLATE, 30), (SLATE_DARK, 25)];
 
 /// Every roof pool, for the export-coverage and stair tests.
 #[cfg(test)]
-const ROOF_POOLS: [RoofPool; 27] = [
+const ROOF_POOLS: [RoofPool; 30] = [
     CENTRAL_ROOFS,
     CENTRAL_EAST_ROOFS,
     BRICK_NORTH_ROOFS,
@@ -11077,6 +11353,9 @@ const ROOF_POOLS: [RoofPool; 27] = [
     SOUTH_ASIA_ROOFS,
     SOUTHEAST_ASIA_ROOFS,
     EAST_ASIA_ROOFS,
+    CHINESE_IMPERIAL_ROOFS,
+    CHINESE_TEMPLE_ROOFS,
+    CHINESE_VERNACULAR_ROOFS,
     KOREA_ROOFS,
     JAPAN_ROOFS,
     LATAM_ROOFS,
@@ -11118,6 +11397,14 @@ fn pitched_roof_block(
             category,
             BuildingCategory::Default | BuildingCategory::Residential
         ));
+    if let Some(pool) = chinese_roof_pool(category) {
+        // Own stream: the Chinese covering is picked per building, not per
+        // district, so a palace and a temple beside it keep their own roofs.
+        let mut rng = element_rng(style_seed ^ 0x2F0F_C0DE_C41A_0001);
+        let all: Vec<(Block, u32)> = pool.iter().map(|&(b, w)| (b, u32::from(w))).collect();
+        let roof = all[weighted_index(all.iter().map(|&(_, w)| w), &mut rng)].0;
+        return roof_distinct_from_wall(roof, wall_block, ctx.materials);
+    }
     let pool: RoofPool = if spire {
         SPIRE_ROOFS
     } else if roof_type == RoofType::Mansard {
@@ -15676,6 +15963,7 @@ fn parse_roof_type(roof_shape: &str) -> RoofType {
         "dome" | "spherical" => RoofType::Dome,
         "cone" | "conical" | "circular" | "spire" => RoofType::Cone,
         "onion" => RoofType::Onion,
+        "chinese" | "chinese_roof" | "chinese_hip" => RoofType::Chinese,
         _ => RoofType::Flat,
     }
 }
@@ -16287,9 +16575,9 @@ pub fn generate_buildings(
     }
 
     // Determine building category and get appropriate style preset
-    let region = {
+    let (region, materials) = {
         let (lat, lon) = editor.geo_anchor();
-        BuildingRegion::at(lat, lon)
+        (BuildingRegion::at(lat, lon), MaterialRegion::at(lat, lon))
     };
     let category = BuildingCategory::from_element(
         element,
@@ -16298,6 +16586,7 @@ pub fn generate_buildings(
         group_seed,
         scale_factor,
         region,
+        materials,
     );
     // A church, a castle or a hall gets no high-rise treatment, however tall.
     let is_tall_building = is_tall_building && !category.keeps_its_look_when_tall();
@@ -22529,7 +22818,19 @@ fn generate_hipped_roof(
     floor_area: &[(i32, i32)],
     config: &RoofConfig,
 ) -> RoofSurface {
-    generate_hipped_roof_inner(editor, floor_area, config, true, None)
+    generate_hipped_roof_inner(editor, floor_area, config, true, None, false)
+}
+
+/// Chinese hip roof: the hipped scan with the corner cells of the roof raised,
+/// the Minecraft reading of the upturned flying eave (飞檐) of a traditional
+/// Chinese roof. The corners rise two blocks and the cells next to them along
+/// the eave one, so the eave curves up instead of spiking at a single cell.
+fn generate_chinese_roof(
+    editor: &mut WorldEditor,
+    floor_area: &[(i32, i32)],
+    config: &RoofConfig,
+) -> RoofSurface {
+    generate_hipped_roof_inner(editor, floor_area, config, true, None, true)
 }
 
 /// Mansard roof: the hipped scan with a piecewise profile.
@@ -22539,7 +22840,7 @@ fn generate_mansard_roof(
     config: &RoofConfig,
     steep_h: i32,
 ) -> RoofSurface {
-    generate_hipped_roof_inner(editor, floor_area, config, true, Some(steep_h))
+    generate_hipped_roof_inner(editor, floor_area, config, true, Some(steep_h), false)
 }
 
 /// Height boost of a mansard profile at `dist_to_edge`: a steep 2-cell band
@@ -22752,6 +23053,7 @@ fn generate_hipped_roof_inner(
     config: &RoofConfig,
     with_overhang: bool,
     mansard_steep_h: Option<i32>,
+    chinese_eave: bool,
 ) -> RoofSurface {
     let footprint: FnvHashSet<(i32, i32)> = floor_area.iter().copied().collect();
 
@@ -22777,7 +23079,8 @@ fn generate_hipped_roof_inner(
     let ridge_runs_along_x = config.width() >= config.length();
     let mut edge_scans: FnvHashMap<(i32, i32), (i32, i32)> = FnvHashMap::default();
     let mut local_half: FnvHashMap<(i32, i32), i32> = FnvHashMap::default();
-    for (&(x, z), &[dm_x, dp_x, dm_z, dp_z]) in floor_area.iter().zip(&axis_runs(floor_area)) {
+    let runs = axis_runs(floor_area);
+    for (&(x, z), &[dm_x, dp_x, dm_z, dp_z]) in floor_area.iter().zip(&runs) {
         edge_scans.insert(
             (x, z),
             if ridge_runs_along_x {
@@ -22819,7 +23122,7 @@ fn generate_hipped_roof_inner(
     let eave = config.base_height + lift;
     let mut levels: RoofLevels =
         FnvHashMap::with_capacity_and_hasher(floor_area.len(), Default::default());
-    for &(x, z) in floor_area {
+    for (&(x, z), &[dm_x, dp_x, dm_z, dp_z]) in floor_area.iter().zip(&runs) {
         let e = dist.get(&(x, z)).copied().unwrap_or(0);
         // Rise above the eave, in half blocks.
         let rise = if let Some(steep_h) = mansard_steep_h {
@@ -22851,7 +23154,24 @@ fn generate_hipped_roof_inner(
             PitchMode::Stairs => 2 * (eave + rise / 2) + 1,
             PitchMode::Slabs => 2 * eave + rise,
         };
-        levels.insert((x, z), level);
+        // Chinese flying eave: the corner cells rise two blocks and the cells
+        // one step along the eave from them one block, so the eave curls up
+        // instead of spiking at a single cell. Two levels are one block in
+        // both pitch modes, so a stair or slab top keeps its parity.
+        let eave_lift = if chinese_eave {
+            let on_x_edge = dm_x == 0 || dp_x == 0;
+            let on_z_edge = dm_z == 0 || dp_z == 0;
+            if on_x_edge && on_z_edge {
+                4
+            } else if (on_x_edge && dm_z.min(dp_z) == 1) || (on_z_edge && dm_x.min(dp_x) == 1) {
+                2
+            } else {
+                0
+            }
+        } else {
+            0
+        };
+        levels.insert((x, z), level + eave_lift);
     }
 
     // Every free side is an eave; against a party wall the roof ends at its own height.
@@ -22880,7 +23200,8 @@ fn generate_hipped_roof_inner(
     }
 
     let mut heights: RoofSurface = tops.iter().map(|(&c, &(y, _))| (c, y)).collect();
-    if mode == PitchMode::Stairs && !turned {
+    // Chinese roofs have no dormers: the eaves carry the detail instead.
+    if mode == PitchMode::Stairs && !turned && !chinese_eave {
         let parallel_to_ridge = if ridge_runs_along_x { (1, 0) } else { (0, 1) };
         let mansard_band = mansard_steep_h.map(|sh| config.base_height + (sh + 1) / 2 + lift);
         let dormers = place_dormer_windows(
@@ -24117,6 +24438,10 @@ fn generate_roof(
 
         RoofType::Hipped => {
             surface = generate_hipped_roof(editor, roof_area, &config);
+        }
+
+        RoofType::Chinese => {
+            surface = generate_chinese_roof(editor, roof_area, &config);
         }
 
         RoofType::Mansard => {
@@ -26736,7 +27061,7 @@ mod style_tests {
             let btype = BuildingCategory::building_type(way);
             let (h, tall) = calculate_building_height(way, btype, 0, 1.0, None, 4, 800, way.id);
             assert!(tall);
-            BuildingCategory::from_element(way, tall, h, way.id, 1.0, region)
+            BuildingCategory::from_element(way, tall, h, way.id, 1.0, region, MaterialRegion::Other)
         };
         let office = rect_way(
             7,
@@ -26865,7 +27190,15 @@ mod style_tests {
                     ("tower:type", tower_type),
                 ],
             );
-            BuildingCategory::from_element(&way, false, 30, 1, 1.0, BuildingRegion::Europe)
+            BuildingCategory::from_element(
+                &way,
+                false,
+                30,
+                1,
+                1.0,
+                BuildingRegion::Europe,
+                MaterialRegion::Other,
+            )
         };
         assert_eq!(category("observation"), BuildingCategory::Tower);
         assert_eq!(category("Defensive;keep"), BuildingCategory::Historic);
@@ -26878,8 +27211,17 @@ mod style_tests {
             let way = rect_way(20, 0, 0, 40, 20, tags);
             let btype = BuildingCategory::building_type(&way);
             let (h, tall) = calculate_building_height(&way, btype, 0, 1.0, None, 4, 800, way.id);
-            [BuildingRegion::Europe, BuildingRegion::NorthAmerica]
-                .map(|region| BuildingCategory::from_element(&way, tall, h, way.id, 1.0, region))
+            [BuildingRegion::Europe, BuildingRegion::NorthAmerica].map(|region| {
+                BuildingCategory::from_element(
+                    &way,
+                    tall,
+                    h,
+                    way.id,
+                    1.0,
+                    region,
+                    MaterialRegion::Other,
+                )
+            })
         };
         use BuildingCategory::*;
         let cases: &[(&[(&str, &str)], BuildingCategory)] = &[
@@ -27187,6 +27529,114 @@ mod style_tests {
         assert_eq!(
             BuildingCondition::from_tags(&tags(&[("building:part", "yes")])),
             BuildingCondition::Normal
+        );
+    }
+
+    // Chinese detection keys off the explicit architecture tag anywhere, and
+    // off Chinese names and temple types inside the East Asian material region.
+    #[test]
+    fn chinese_styles_are_detected_from_tags_and_names() {
+        use crate::element_processing::building_test_support::rect_way;
+        let category = |way: &ProcessedWay, tall: bool, materials| {
+            BuildingCategory::chinese_style_from_tags(way, tall, materials)
+        };
+        let explicit = rect_way(
+            21,
+            0,
+            0,
+            20,
+            16,
+            &[("building", "yes"), ("building:architecture", "chinese")],
+        );
+        assert_eq!(
+            category(&explicit, false, MaterialRegion::Other),
+            Some(BuildingCategory::ChineseVernacular)
+        );
+        let palace = rect_way(22, 0, 0, 20, 16, &[("building", "yes"), ("name", "太和殿")]);
+        assert_eq!(
+            category(&palace, false, MaterialRegion::EastAsia),
+            Some(BuildingCategory::ChineseImperial)
+        );
+        assert_eq!(
+            category(&palace, false, MaterialRegion::Other),
+            None,
+            "names only count inside the Chinese material region"
+        );
+        // The Chinese name is often in name:zh rather than name.
+        let altar = rect_way(
+            23,
+            0,
+            0,
+            20,
+            16,
+            &[("building", "yes"), ("name:zh", "天坛")],
+        );
+        assert_eq!(
+            category(&altar, false, MaterialRegion::EastAsia),
+            Some(BuildingCategory::ChineseImperial)
+        );
+        let temple = rect_way(24, 0, 0, 20, 16, &[("building", "temple")]);
+        assert_eq!(
+            category(&temple, false, MaterialRegion::EastAsia),
+            Some(BuildingCategory::ChineseTemple)
+        );
+        assert_eq!(
+            category(&temple, false, MaterialRegion::Other),
+            None,
+            "a western temple stays western"
+        );
+        // Height is irrelevant to a temple.
+        assert_eq!(
+            category(&temple, true, MaterialRegion::EastAsia),
+            Some(BuildingCategory::ChineseTemple)
+        );
+        let named_temple = rect_way(
+            25,
+            0,
+            0,
+            20,
+            16,
+            &[("building", "temple"), ("name", "雍和宫")],
+        );
+        assert_eq!(
+            category(&named_temple, false, MaterialRegion::EastAsia),
+            Some(BuildingCategory::ChineseImperial),
+            "a palace-named temple keeps the imperial tiles"
+        );
+        let vernacular = rect_way(26, 0, 0, 20, 16, &[("building", "yes"), ("name", "四合院")]);
+        assert_eq!(
+            category(&vernacular, false, MaterialRegion::EastAsia),
+            Some(BuildingCategory::ChineseVernacular)
+        );
+        let highrise = rect_way(
+            27,
+            0,
+            0,
+            20,
+            16,
+            &[
+                ("building", "office"),
+                ("name", "劳动人民文化宫"),
+                ("building:levels", "30"),
+            ],
+        );
+        assert_eq!(
+            category(&highrise, true, MaterialRegion::EastAsia),
+            None,
+            "a high-rise named after a palace is still a high-rise"
+        );
+        // A palace hall clears the tower bar without being a tower.
+        let tall_hall = rect_way(
+            28,
+            0,
+            0,
+            20,
+            16,
+            &[("building", "yes"), ("name", "太和殿"), ("height", "35")],
+        );
+        assert_eq!(
+            category(&tall_hall, true, MaterialRegion::EastAsia),
+            Some(BuildingCategory::ChineseImperial)
         );
     }
 
@@ -28856,6 +29306,7 @@ mod style_tests {
                 group_seed,
                 1.0,
                 BuildingRegion::NorthAmerica,
+                MaterialRegion::Other,
             );
             let preset = BuildingStylePreset::for_category(category);
             let era = crate::osm_parser::building_arch_era(&way.tags);
@@ -28947,6 +29398,7 @@ mod style_tests {
                 seed,
                 1.0,
                 BuildingRegion::NorthAmerica,
+                MaterialRegion::Other,
             );
             let preset = BuildingStylePreset::for_category(category);
             let era = crate::osm_parser::building_arch_era(&way.tags);
@@ -28999,6 +29451,7 @@ mod style_tests {
                 seed,
                 1.0,
                 BuildingRegion::NorthAmerica,
+                MaterialRegion::Other,
             );
             let preset = BuildingStylePreset::for_category(category);
             let mut rng = element_rng(seed);
@@ -34545,6 +34998,53 @@ mod roof_geometry_tests {
         // straight line from eave to crown (which would be 2 there, 3 at half).
         assert!(top(&editor, 15, 2) - eave >= 3);
         assert_eq!(top(&editor, 15, 3), top(&editor, 15, 4));
+    }
+
+    // A Chinese roof is the hipped roof with lifted corners: the corner cells
+    // rise two blocks, their neighbours along the eave one, and the rest of
+    // the roof is unchanged.
+    #[test]
+    fn chinese_roof_lifts_the_corners_above_the_eaves() {
+        assert_eq!(parse_roof_type("chinese"), RoofType::Chinese);
+        assert_eq!(parse_roof_type("chinese_roof"), RoofType::Chinese);
+        let cells = rect_cells(20, 12);
+        let xz = XZBBox::rect_from_xz_lengths(60.0, 60.0).unwrap();
+        let mut plain = test_editor(&xz);
+        let mut chinese = test_editor(&xz);
+        let config = roof_config(&cells);
+        generate_hipped_roof(&mut plain, &cells, &config);
+        generate_chinese_roof(&mut chinese, &cells, &config);
+        for &(x, z) in &[(0, 0), (19, 0), (0, 11), (19, 11)] {
+            assert_eq!(
+                top(&chinese, x, z) - top(&plain, x, z),
+                2,
+                "corner {x},{z} must lift two blocks"
+            );
+        }
+        for &(x, z) in &[
+            (1, 0),
+            (18, 0),
+            (0, 1),
+            (0, 10),
+            (19, 1),
+            (19, 10),
+            (1, 11),
+            (18, 11),
+        ] {
+            assert_eq!(
+                top(&chinese, x, z) - top(&plain, x, z),
+                1,
+                "eave cell next to a corner {x},{z} must lift one block"
+            );
+        }
+        // The ridge and the middle of every eave stay put.
+        for &(x, z) in &[(10, 6), (10, 0), (10, 11), (0, 6), (19, 6), (2, 2)] {
+            assert_eq!(
+                top(&chinese, x, z),
+                top(&plain, x, z),
+                "interior cell {x},{z} must not move"
+            );
+        }
     }
 
     #[test]

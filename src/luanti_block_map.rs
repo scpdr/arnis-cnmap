@@ -300,6 +300,15 @@ fn conv_chain(block: Block, props: Option<&Value>) -> LuantiNode {
     }
 }
 
+/// Glazed terracotta is a facedir node in Mineclonia; its dye colour is part of
+/// the node name and the glaze pattern follows the facing.
+fn conv_glazed(props: Option<&Value>, name: &'static str) -> LuantiNode {
+    LuantiNode {
+        name,
+        param2: facing_to_facedir(prop_str(props, "facing").unwrap_or("north")),
+    }
+}
+
 /// Maps an Arnis Block to a Luanti node for the given game pack.
 ///
 /// Directional blocks (stairs, trapdoors, etc.) use the optional `props`
@@ -923,6 +932,22 @@ fn to_mineclonia_node(block: Block, props: Option<&Value>) -> LuantiNode {
         534 => "mcl_stairs:slab_copper_weathered_cut",
         // No crimson door in mcl_doors: the dark oak one.
         535 => return conv_door(props, block.id(), "dark_oak"),
+        536 => return conv_glazed(props, "mcl_colorblocks:glazed_terracotta_white"),
+        537 => return conv_glazed(props, "mcl_colorblocks:glazed_terracotta_orange"),
+        538 => return conv_glazed(props, "mcl_colorblocks:glazed_terracotta_magenta"),
+        539 => return conv_glazed(props, "mcl_colorblocks:glazed_terracotta_light_blue"),
+        540 => return conv_glazed(props, "mcl_colorblocks:glazed_terracotta_yellow"),
+        541 => return conv_glazed(props, "mcl_colorblocks:glazed_terracotta_lime"),
+        542 => return conv_glazed(props, "mcl_colorblocks:glazed_terracotta_pink"),
+        543 => return conv_glazed(props, "mcl_colorblocks:glazed_terracotta_grey"),
+        544 => return conv_glazed(props, "mcl_colorblocks:glazed_terracotta_silver"),
+        545 => return conv_glazed(props, "mcl_colorblocks:glazed_terracotta_cyan"),
+        546 => return conv_glazed(props, "mcl_colorblocks:glazed_terracotta_purple"),
+        547 => return conv_glazed(props, "mcl_colorblocks:glazed_terracotta_blue"),
+        548 => return conv_glazed(props, "mcl_colorblocks:glazed_terracotta_brown"),
+        549 => return conv_glazed(props, "mcl_colorblocks:glazed_terracotta_green"),
+        550 => return conv_glazed(props, "mcl_colorblocks:glazed_terracotta_red"),
+        551 => return conv_glazed(props, "mcl_colorblocks:glazed_terracotta_black"),
         _ => "mcl_core:stone",
     };
     LuantiNode {

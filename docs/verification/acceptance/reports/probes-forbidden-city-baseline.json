@@ -1,0 +1,1245 @@
+{
+ "scene": "forbidden-city",
+ "label": "forbidden-city",
+ "world_dir": "E:\\dsh-workplace\\projects\\arnis-cnmap\\_tmp_acceptance\\worlds\\forbidden-city\\Arnis World 1",
+ "parse_seconds": 6.03,
+ "level_dat": {
+  "DataVersion": 4189,
+  "version_name": "1.21.4",
+  "LevelName": "Arnis World 1"
+ },
+ "metadata": {
+  "minMcX": 0,
+  "maxMcX": 1108,
+  "minMcZ": 0,
+  "maxMcZ": 1323,
+  "minGeoLat": 39.9108,
+  "maxGeoLat": 39.9227,
+  "minGeoLon": 116.3843,
+  "maxGeoLon": 116.3973,
+  "projection": "local",
+  "scale": 1.0
+ },
+ "chunk_count": 5810,
+ "column_count": 1468316,
+ "chunk_errors": 0,
+ "total_non_air_blocks": 10751343,
+ "surface_top_block_histogram_top40": {
+  "minecraft:water": 178955,
+  "minecraft:grass_block": 121250,
+  "minecraft:stone_bricks": 109928,
+  "minecraft:oak_leaves": 93244,
+  "minecraft:stone": 91705,
+  "minecraft:granite_stairs": 64632,
+  "minecraft:polished_andesite": 64552,
+  "minecraft:polished_granite_slab": 62179,
+  "minecraft:smooth_stone": 53222,
+  "minecraft:birch_leaves": 44314,
+  "minecraft:azalea_leaves": 43406,
+  "minecraft:coarse_dirt": 41769,
+  "minecraft:cobblestone": 36136,
+  "minecraft:light_gray_concrete": 35420,
+  "minecraft:andesite": 32587,
+  "minecraft:short_grass": 28090,
+  "minecraft:cyan_terracotta": 26163,
+  "minecraft:terracotta": 26075,
+  "minecraft:gray_concrete_powder": 25685,
+  "minecraft:gray_concrete": 24874,
+  "minecraft:gray_wool": 21199,
+  "minecraft:cracked_stone_bricks": 20930,
+  "minecraft:dark_oak_leaves": 19910,
+  "minecraft:cut_sandstone_slab": 18545,
+  "minecraft:deepslate_tile_slab": 16735,
+  "minecraft:brick_slab": 13610,
+  "minecraft:cobbled_deepslate_slab": 11965,
+  "minecraft:stone_brick_slab": 11493,
+  "minecraft:quartz_slab": 11457,
+  "minecraft:red_terracotta": 10271,
+  "minecraft:acacia_leaves": 8591,
+  "minecraft:smooth_stone_slab": 8370,
+  "minecraft:polished_diorite_slab": 7998,
+  "minecraft:smooth_sandstone_stairs": 7558,
+  "minecraft:dirt": 7400,
+  "minecraft:polished_andesite_slab": 6935,
+  "minecraft:polished_blackstone_slab": 5878,
+  "minecraft:white_concrete": 5555,
+  "minecraft:smooth_quartz_slab": 4644,
+  "minecraft:fern": 4171
+ },
+ "surface_families": {
+  "other": 368922,
+  "stone": 242744,
+  "leaves": 211252,
+  "water": 178955,
+  "stone_bricks": 131427,
+  "grass_block": 121250,
+  "concrete": 67535,
+  "terracotta": 54009,
+  "dirt": 49169,
+  "concrete_powder": 25685,
+  "red_terracotta": 10271,
+  "gravel": 2685,
+  "sand": 1975,
+  "glazed_terracotta": 1288,
+  "bricks": 1033,
+  "logs": 116
+ },
+ "volume_families": {
+  "water": 340352,
+  "glazed_terracotta": 45716,
+  "yellow_glazed_terracotta": 31077,
+  "orange_glazed_terracotta": 12872,
+  "terracotta": 392940,
+  "red_terracotta": 31432,
+  "concrete": 639540,
+  "concrete_powder": 31443,
+  "stone_bricks": 508468,
+  "bricks": 86032,
+  "grass_block": 324406,
+  "leaves": 980450,
+  "logs": 199739,
+  "sand": 102062,
+  "gravel": 132494,
+  "copper": 3011,
+  "iron_blocks": 1434,
+  "roads_paving": 31443,
+  "snow": 2,
+  "flowers_plants": 415765
+ },
+ "probes": [
+  {
+   "name": "taihedian",
+   "lat": 39.915821,
+   "lon": 116.390784,
+   "mc_x": 552.64,
+   "mc_z": 764.78,
+   "in_bounds": true,
+   "center_top_block": "minecraft:granite_stairs",
+   "center_surface_y": -13,
+   "window_radius": 4,
+   "window_top_blocks": {
+    "minecraft:granite_stairs": 81
+   },
+   "window_families": {
+    "other": 81
+   },
+   "single_cell_top_block": "minecraft:granite_stairs",
+   "single_cell_surface_y": -13
+  },
+  {
+   "name": "wumen",
+   "lat": 39.912234,
+   "lon": 116.390998,
+   "mc_x": 570.88,
+   "mc_z": 1163.57,
+   "in_bounds": true,
+   "center_top_block": "minecraft:smooth_stone",
+   "center_surface_y": -50,
+   "window_radius": 3,
+   "window_top_blocks": {
+    "minecraft:polished_andesite": 29,
+    "minecraft:smooth_stone": 12,
+    "minecraft:stone_bricks": 5,
+    "minecraft:cobblestone": 2,
+    "minecraft:stone": 1
+   },
+   "window_families": {
+    "stone": 42,
+    "stone_bricks": 5,
+    "other": 2
+   },
+   "single_cell_top_block": "minecraft:smooth_stone",
+   "single_cell_surface_y": -50
+  },
+  {
+   "name": "shenwumen",
+   "lat": 39.920919,
+   "lon": 116.390575,
+   "mc_x": 534.82,
+   "mc_z": 198.01,
+   "in_bounds": true,
+   "center_top_block": "minecraft:granite_stairs",
+   "center_surface_y": -23,
+   "window_radius": 3,
+   "window_top_blocks": {
+    "minecraft:polished_granite_slab": 35,
+    "minecraft:granite_stairs": 14
+   },
+   "window_families": {
+    "other": 49
+   },
+   "single_cell_top_block": "minecraft:granite_stairs",
+   "single_cell_surface_y": -23
+  },
+  {
+   "name": "donghuamen",
+   "lat": 39.913697,
+   "lon": 116.395181,
+   "mc_x": 927.4,
+   "mc_z": 1000.92,
+   "in_bounds": true,
+   "center_top_block": "minecraft:polished_granite_slab",
+   "center_surface_y": -23,
+   "window_radius": 3,
+   "window_top_blocks": {
+    "minecraft:polished_granite_slab": 49
+   },
+   "window_families": {
+    "other": 49
+   },
+   "single_cell_top_block": "minecraft:polished_granite_slab",
+   "single_cell_surface_y": -23
+  },
+  {
+   "name": "xihuamen",
+   "lat": 39.913395,
+   "lon": 116.386688,
+   "mc_x": 203.53,
+   "mc_z": 1034.5,
+   "in_bounds": true,
+   "center_top_block": "minecraft:polished_granite_slab",
+   "center_surface_y": -21,
+   "window_radius": 3,
+   "window_top_blocks": {
+    "minecraft:polished_granite_slab": 48,
+    "minecraft:granite": 1
+   },
+   "window_families": {
+    "other": 48,
+    "stone": 1
+   },
+   "single_cell_top_block": "minecraft:polished_granite_slab",
+   "single_cell_surface_y": -21
+  },
+  {
+   "name": "palace-center",
+   "lat": 39.9141,
+   "lon": 116.3908,
+   "mc_x": 554.0,
+   "mc_z": 956.12,
+   "in_bounds": true,
+   "center_top_block": "minecraft:stone_bricks",
+   "center_surface_y": -45,
+   "window_radius": 5,
+   "window_top_blocks": {
+    "minecraft:terracotta": 44,
+    "minecraft:smooth_stone": 25,
+    "minecraft:polished_andesite_stairs": 22,
+    "minecraft:stone": 17,
+    "minecraft:stone_bricks": 10,
+    "minecraft:polished_diorite_slab": 3
+   },
+   "window_families": {
+    "terracotta": 44,
+    "stone": 42,
+    "other": 25,
+    "stone_bricks": 10
+   },
+   "single_cell_top_block": "minecraft:stone_bricks",
+   "single_cell_surface_y": -45
+  },
+  {
+   "name": "moat-north",
+   "lat": 39.9216,
+   "lon": 116.3908,
+   "mc_x": 554.0,
+   "mc_z": 122.29,
+   "in_bounds": true,
+   "center_top_block": "minecraft:birch_leaves",
+   "center_surface_y": -37,
+   "window_radius": 2,
+   "window_top_blocks": {
+    "minecraft:birch_leaves": 25
+   },
+   "window_families": {
+    "leaves": 25
+   },
+   "single_cell_top_block": "minecraft:birch_leaves",
+   "single_cell_surface_y": -37
+  },
+  {
+   "name": "moat-east",
+   "lat": 39.916,
+   "lon": 116.3959,
+   "mc_x": 988.68,
+   "mc_z": 744.88,
+   "in_bounds": true,
+   "center_top_block": "minecraft:water",
+   "center_surface_y": -57,
+   "window_radius": 2,
+   "window_top_blocks": {
+    "minecraft:water": 25
+   },
+   "window_families": {
+    "water": 25
+   },
+   "single_cell_top_block": "minecraft:water",
+   "single_cell_surface_y": -57
+  },
+  {
+   "name": "moat-south",
+   "lat": 39.9118,
+   "lon": 116.3908,
+   "mc_x": 554.0,
+   "mc_z": 1211.82,
+   "in_bounds": true,
+   "center_top_block": "minecraft:stone_bricks",
+   "center_surface_y": -52,
+   "window_radius": 2,
+   "window_top_blocks": {
+    "minecraft:stone_bricks": 18,
+    "minecraft:cracked_stone_bricks": 5,
+    "minecraft:cobblestone": 2
+   },
+   "window_families": {
+    "stone_bricks": 23,
+    "other": 2
+   },
+   "single_cell_top_block": "minecraft:stone_bricks",
+   "single_cell_surface_y": -52
+  },
+  {
+   "name": "moat-west",
+   "lat": 39.916,
+   "lon": 116.3855,
+   "mc_x": 102.28,
+   "mc_z": 744.88,
+   "in_bounds": true,
+   "center_top_block": "minecraft:stone_bricks",
+   "center_surface_y": -54,
+   "window_radius": 2,
+   "window_top_blocks": {
+    "minecraft:stone_bricks": 10,
+    "minecraft:quartz_slab": 5,
+    "minecraft:gray_wool": 5,
+    "minecraft:cracked_stone_bricks": 4,
+    "minecraft:cobblestone": 1
+   },
+   "window_families": {
+    "stone_bricks": 14,
+    "other": 11
+   },
+   "single_cell_top_block": "minecraft:stone_bricks",
+   "single_cell_surface_y": -54
+  }
+ ],
+ "lines": [
+  {
+   "name": "west-east through palace lat 39.9160",
+   "start": [
+    39.916,
+    116.3843
+   ],
+   "end": [
+    39.916,
+    116.3973
+   ],
+   "steps": 40,
+   "family_counts": {
+    "other": 16,
+    "leaves": 6,
+    "stone_bricks": 4,
+    "water": 4,
+    "stone": 4,
+    "grass_block": 3,
+    "concrete": 3,
+    "red_terracotta": 1
+   },
+   "rows": [
+    {
+     "step": 0,
+     "lat": 39.916,
+     "lon": 116.3843,
+     "mc_x": 0.0,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -44,
+     "top_block": "minecraft:deepslate_tile_stairs"
+    },
+    {
+     "step": 1,
+     "lat": 39.916,
+     "lon": 116.384625,
+     "mc_x": 27.7,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -41,
+     "top_block": "minecraft:deepslate_tile_stairs"
+    },
+    {
+     "step": 2,
+     "lat": 39.916,
+     "lon": 116.38495,
+     "mc_x": 55.4,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -39,
+     "top_block": "minecraft:azalea_leaves"
+    },
+    {
+     "step": 3,
+     "lat": 39.916,
+     "lon": 116.385275,
+     "mc_x": 83.1,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -53,
+     "top_block": "minecraft:stone_bricks"
+    },
+    {
+     "step": 4,
+     "lat": 39.916,
+     "lon": 116.3856,
+     "mc_x": 110.8,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -55,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 5,
+     "lat": 39.916,
+     "lon": 116.385925,
+     "mc_x": 138.5,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -55,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 6,
+     "lat": 39.916,
+     "lon": 116.38625,
+     "mc_x": 166.2,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -55,
+     "top_block": "minecraft:grass_block"
+    },
+    {
+     "step": 7,
+     "lat": 39.916,
+     "lon": 116.386575,
+     "mc_x": 193.9,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -53,
+     "top_block": "minecraft:stone_bricks"
+    },
+    {
+     "step": 8,
+     "lat": 39.916,
+     "lon": 116.3869,
+     "mc_x": 221.6,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -53,
+     "top_block": "minecraft:gray_concrete"
+    },
+    {
+     "step": 9,
+     "lat": 39.916,
+     "lon": 116.387225,
+     "mc_x": 249.3,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -42,
+     "top_block": "minecraft:gray_wool"
+    },
+    {
+     "step": 10,
+     "lat": 39.916,
+     "lon": 116.38755,
+     "mc_x": 277.0,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -41,
+     "top_block": "minecraft:gray_wool"
+    },
+    {
+     "step": 11,
+     "lat": 39.916,
+     "lon": 116.387875,
+     "mc_x": 304.7,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -24,
+     "top_block": "minecraft:dark_oak_leaves"
+    },
+    {
+     "step": 12,
+     "lat": 39.916,
+     "lon": 116.3882,
+     "mc_x": 332.4,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -53,
+     "top_block": "minecraft:polished_andesite"
+    },
+    {
+     "step": 13,
+     "lat": 39.916,
+     "lon": 116.388525,
+     "mc_x": 360.1,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -54,
+     "top_block": "minecraft:grass_block"
+    },
+    {
+     "step": 14,
+     "lat": 39.916,
+     "lon": 116.38885,
+     "mc_x": 387.8,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -38,
+     "top_block": "minecraft:light_gray_concrete"
+    },
+    {
+     "step": 15,
+     "lat": 39.916,
+     "lon": 116.389175,
+     "mc_x": 415.5,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -23,
+     "top_block": "minecraft:dark_oak_leaves"
+    },
+    {
+     "step": 16,
+     "lat": 39.916,
+     "lon": 116.3895,
+     "mc_x": 443.2,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -36,
+     "top_block": "minecraft:granite_stairs"
+    },
+    {
+     "step": 17,
+     "lat": 39.916,
+     "lon": 116.389825,
+     "mc_x": 470.9,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -50,
+     "top_block": "minecraft:smooth_stone"
+    },
+    {
+     "step": 18,
+     "lat": 39.916,
+     "lon": 116.39015,
+     "mc_x": 498.6,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -42,
+     "top_block": "minecraft:smooth_stone"
+    },
+    {
+     "step": 19,
+     "lat": 39.916,
+     "lon": 116.390475,
+     "mc_x": 526.3,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -18,
+     "top_block": "minecraft:granite_stairs"
+    },
+    {
+     "step": 20,
+     "lat": 39.916,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -15,
+     "top_block": "minecraft:granite_stairs"
+    },
+    {
+     "step": 21,
+     "lat": 39.916,
+     "lon": 116.391125,
+     "mc_x": 581.7,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -18,
+     "top_block": "minecraft:granite_stairs"
+    },
+    {
+     "step": 22,
+     "lat": 39.916,
+     "lon": 116.39145,
+     "mc_x": 609.4,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -39,
+     "top_block": "minecraft:polished_diorite"
+    },
+    {
+     "step": 23,
+     "lat": 39.916,
+     "lon": 116.391775,
+     "mc_x": 637.1,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -53,
+     "top_block": "minecraft:stone"
+    },
+    {
+     "step": 24,
+     "lat": 39.916,
+     "lon": 116.3921,
+     "mc_x": 664.8,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -39,
+     "top_block": "minecraft:granite_stairs"
+    },
+    {
+     "step": 25,
+     "lat": 39.916,
+     "lon": 116.392425,
+     "mc_x": 692.5,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -54,
+     "top_block": "minecraft:grass_block"
+    },
+    {
+     "step": 26,
+     "lat": 39.916,
+     "lon": 116.39275,
+     "mc_x": 720.2,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -42,
+     "top_block": "minecraft:azalea_leaves"
+    },
+    {
+     "step": 27,
+     "lat": 39.916,
+     "lon": 116.393075,
+     "mc_x": 747.9,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -45,
+     "top_block": "minecraft:cut_sandstone_slab"
+    },
+    {
+     "step": 28,
+     "lat": 39.916,
+     "lon": 116.3934,
+     "mc_x": 775.6,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -43,
+     "top_block": "minecraft:gray_wool"
+    },
+    {
+     "step": 29,
+     "lat": 39.916,
+     "lon": 116.393725,
+     "mc_x": 803.3,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -43,
+     "top_block": "minecraft:red_terracotta"
+    },
+    {
+     "step": 30,
+     "lat": 39.916,
+     "lon": 116.39405,
+     "mc_x": 831.0,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -53,
+     "top_block": "minecraft:short_grass"
+    },
+    {
+     "step": 31,
+     "lat": 39.916,
+     "lon": 116.394375,
+     "mc_x": 858.7,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -42,
+     "top_block": "minecraft:brick_slab"
+    },
+    {
+     "step": 32,
+     "lat": 39.916,
+     "lon": 116.3947,
+     "mc_x": 886.4,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -44,
+     "top_block": "minecraft:light_gray_concrete"
+    },
+    {
+     "step": 33,
+     "lat": 39.916,
+     "lon": 116.395025,
+     "mc_x": 914.1,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -43,
+     "top_block": "minecraft:brick_slab"
+    },
+    {
+     "step": 34,
+     "lat": 39.916,
+     "lon": 116.39535,
+     "mc_x": 941.8,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -41,
+     "top_block": "minecraft:azalea_leaves"
+    },
+    {
+     "step": 35,
+     "lat": 39.916,
+     "lon": 116.395675,
+     "mc_x": 969.5,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -57,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 36,
+     "lat": 39.916,
+     "lon": 116.396,
+     "mc_x": 997.2,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -57,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 37,
+     "lat": 39.916,
+     "lon": 116.396325,
+     "mc_x": 1024.9,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -54,
+     "top_block": "minecraft:stone_bricks"
+    },
+    {
+     "step": 38,
+     "lat": 39.916,
+     "lon": 116.39665,
+     "mc_x": 1052.6,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -36,
+     "top_block": "minecraft:oak_leaves"
+    },
+    {
+     "step": 39,
+     "lat": 39.916,
+     "lon": 116.396975,
+     "mc_x": 1080.3,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -40,
+     "top_block": "minecraft:cobbled_deepslate_slab"
+    },
+    {
+     "step": 40,
+     "lat": 39.916,
+     "lon": 116.3973,
+     "mc_x": 1108.0,
+     "mc_z": 744.9,
+     "in_bounds": true,
+     "surface_y": -52,
+     "top_block": "minecraft:stone_bricks"
+    }
+   ]
+  },
+  {
+   "name": "north-south through axis lon 116.3908",
+   "start": [
+    39.9108,
+    116.3908
+   ],
+   "end": [
+    39.9227,
+    116.3908
+   ],
+   "steps": 45,
+   "family_counts": {
+    "stone": 24,
+    "other": 9,
+    "leaves": 4,
+    "stone_bricks": 3,
+    "grass_block": 3,
+    "concrete_powder": 2,
+    "sand": 1
+   },
+   "rows": [
+    {
+     "step": 0,
+     "lat": 39.9108,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 1323.0,
+     "in_bounds": true,
+     "surface_y": -55,
+     "top_block": "minecraft:stone_bricks"
+    },
+    {
+     "step": 1,
+     "lat": 39.911064,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 1293.6,
+     "in_bounds": true,
+     "surface_y": -55,
+     "top_block": "minecraft:cracked_stone_bricks"
+    },
+    {
+     "step": 2,
+     "lat": 39.911329,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 1264.2,
+     "in_bounds": true,
+     "surface_y": -54,
+     "top_block": "minecraft:gray_concrete_powder"
+    },
+    {
+     "step": 3,
+     "lat": 39.911593,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 1234.8,
+     "in_bounds": true,
+     "surface_y": -53,
+     "top_block": "minecraft:cobblestone"
+    },
+    {
+     "step": 4,
+     "lat": 39.911858,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 1205.4,
+     "in_bounds": true,
+     "surface_y": -52,
+     "top_block": "minecraft:polished_andesite"
+    },
+    {
+     "step": 5,
+     "lat": 39.912122,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 1176.0,
+     "in_bounds": true,
+     "surface_y": -51,
+     "top_block": "minecraft:grass_block"
+    },
+    {
+     "step": 6,
+     "lat": 39.912387,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 1146.6,
+     "in_bounds": true,
+     "surface_y": -13,
+     "top_block": "minecraft:granite_stairs"
+    },
+    {
+     "step": 7,
+     "lat": 39.912651,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 1117.2,
+     "in_bounds": true,
+     "surface_y": -50,
+     "top_block": "minecraft:smooth_stone"
+    },
+    {
+     "step": 8,
+     "lat": 39.912916,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 1087.8,
+     "in_bounds": true,
+     "surface_y": -52,
+     "top_block": "minecraft:polished_andesite"
+    },
+    {
+     "step": 9,
+     "lat": 39.91318,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 1058.4,
+     "in_bounds": true,
+     "surface_y": -54,
+     "top_block": "minecraft:stone"
+    },
+    {
+     "step": 10,
+     "lat": 39.913444,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 1029.0,
+     "in_bounds": true,
+     "surface_y": -54,
+     "top_block": "minecraft:stone"
+    },
+    {
+     "step": 11,
+     "lat": 39.913709,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 999.6,
+     "in_bounds": true,
+     "surface_y": -54,
+     "top_block": "minecraft:polished_andesite"
+    },
+    {
+     "step": 12,
+     "lat": 39.913973,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 970.2,
+     "in_bounds": true,
+     "surface_y": -23,
+     "top_block": "minecraft:granite_stairs"
+    },
+    {
+     "step": 13,
+     "lat": 39.914238,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 940.8,
+     "in_bounds": true,
+     "surface_y": -54,
+     "top_block": "minecraft:polished_andesite"
+    },
+    {
+     "step": 14,
+     "lat": 39.914502,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 911.4,
+     "in_bounds": true,
+     "surface_y": -55,
+     "top_block": "minecraft:stone"
+    },
+    {
+     "step": 15,
+     "lat": 39.914767,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 882.0,
+     "in_bounds": true,
+     "surface_y": -55,
+     "top_block": "minecraft:stone"
+    },
+    {
+     "step": 16,
+     "lat": 39.915031,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 852.6,
+     "in_bounds": true,
+     "surface_y": -54,
+     "top_block": "minecraft:stone"
+    },
+    {
+     "step": 17,
+     "lat": 39.915296,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 823.2,
+     "in_bounds": true,
+     "surface_y": -43,
+     "top_block": "minecraft:smooth_stone"
+    },
+    {
+     "step": 18,
+     "lat": 39.91556,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 793.8,
+     "in_bounds": true,
+     "surface_y": -40,
+     "top_block": "minecraft:andesite"
+    },
+    {
+     "step": 19,
+     "lat": 39.915824,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 764.4,
+     "in_bounds": true,
+     "surface_y": -12,
+     "top_block": "minecraft:granite_stairs"
+    },
+    {
+     "step": 20,
+     "lat": 39.916089,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 735.0,
+     "in_bounds": true,
+     "surface_y": -39,
+     "top_block": "minecraft:andesite"
+    },
+    {
+     "step": 21,
+     "lat": 39.916353,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 705.6,
+     "in_bounds": true,
+     "surface_y": -39,
+     "top_block": "minecraft:andesite"
+    },
+    {
+     "step": 22,
+     "lat": 39.916618,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 676.2,
+     "in_bounds": true,
+     "surface_y": -39,
+     "top_block": "minecraft:andesite"
+    },
+    {
+     "step": 23,
+     "lat": 39.916882,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 646.8,
+     "in_bounds": true,
+     "surface_y": -39,
+     "top_block": "minecraft:andesite"
+    },
+    {
+     "step": 24,
+     "lat": 39.917147,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 617.4,
+     "in_bounds": true,
+     "surface_y": -40,
+     "top_block": "minecraft:andesite"
+    },
+    {
+     "step": 25,
+     "lat": 39.917411,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 588.0,
+     "in_bounds": true,
+     "surface_y": -49,
+     "top_block": "minecraft:andesite"
+    },
+    {
+     "step": 26,
+     "lat": 39.917676,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 558.6,
+     "in_bounds": true,
+     "surface_y": -53,
+     "top_block": "minecraft:stone"
+    },
+    {
+     "step": 27,
+     "lat": 39.91794,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 529.2,
+     "in_bounds": true,
+     "surface_y": -49,
+     "top_block": "minecraft:andesite"
+    },
+    {
+     "step": 28,
+     "lat": 39.918204,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 499.8,
+     "in_bounds": true,
+     "surface_y": -53,
+     "top_block": "minecraft:stone"
+    },
+    {
+     "step": 29,
+     "lat": 39.918469,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 470.4,
+     "in_bounds": true,
+     "surface_y": -49,
+     "top_block": "minecraft:smooth_stone"
+    },
+    {
+     "step": 30,
+     "lat": 39.918733,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 441.0,
+     "in_bounds": true,
+     "surface_y": -27,
+     "top_block": "minecraft:polished_granite_slab"
+    },
+    {
+     "step": 31,
+     "lat": 39.918998,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 411.6,
+     "in_bounds": true,
+     "surface_y": -42,
+     "top_block": "minecraft:smooth_sandstone"
+    },
+    {
+     "step": 32,
+     "lat": 39.919262,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 382.2,
+     "in_bounds": true,
+     "surface_y": -43,
+     "top_block": "minecraft:smooth_stone"
+    },
+    {
+     "step": 33,
+     "lat": 39.919527,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 352.8,
+     "in_bounds": true,
+     "surface_y": -51,
+     "top_block": "minecraft:stone"
+    },
+    {
+     "step": 34,
+     "lat": 39.919791,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 323.4,
+     "in_bounds": true,
+     "surface_y": -39,
+     "top_block": "minecraft:azalea_leaves"
+    },
+    {
+     "step": 35,
+     "lat": 39.920056,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 294.0,
+     "in_bounds": true,
+     "surface_y": -50,
+     "top_block": "minecraft:red_tulip"
+    },
+    {
+     "step": 36,
+     "lat": 39.92032,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 264.6,
+     "in_bounds": true,
+     "surface_y": -42,
+     "top_block": "minecraft:dark_oak_leaves"
+    },
+    {
+     "step": 37,
+     "lat": 39.920584,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 235.2,
+     "in_bounds": true,
+     "surface_y": -43,
+     "top_block": "minecraft:polished_granite_slab"
+    },
+    {
+     "step": 38,
+     "lat": 39.920849,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 205.8,
+     "in_bounds": true,
+     "surface_y": -29,
+     "top_block": "minecraft:polished_granite_slab"
+    },
+    {
+     "step": 39,
+     "lat": 39.921113,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 176.4,
+     "in_bounds": true,
+     "surface_y": -54,
+     "top_block": "minecraft:stone_bricks"
+    },
+    {
+     "step": 40,
+     "lat": 39.921378,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 147.0,
+     "in_bounds": true,
+     "surface_y": -39,
+     "top_block": "minecraft:birch_leaves"
+    },
+    {
+     "step": 41,
+     "lat": 39.921642,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 117.6,
+     "in_bounds": true,
+     "surface_y": -40,
+     "top_block": "minecraft:birch_leaves"
+    },
+    {
+     "step": 42,
+     "lat": 39.921907,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 88.2,
+     "in_bounds": true,
+     "surface_y": -54,
+     "top_block": "minecraft:gray_concrete_powder"
+    },
+    {
+     "step": 43,
+     "lat": 39.922171,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 58.8,
+     "in_bounds": true,
+     "surface_y": -53,
+     "top_block": "minecraft:grass_block"
+    },
+    {
+     "step": 44,
+     "lat": 39.922436,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 29.4,
+     "in_bounds": true,
+     "surface_y": -51,
+     "top_block": "minecraft:grass_block"
+    },
+    {
+     "step": 45,
+     "lat": 39.9227,
+     "lon": 116.3908,
+     "mc_x": 554.0,
+     "mc_z": 0.0,
+     "in_bounds": true,
+     "surface_y": -47,
+     "top_block": "minecraft:short_grass"
+    }
+   ]
+  }
+ ]
+}

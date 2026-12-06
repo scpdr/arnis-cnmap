@@ -176,6 +176,11 @@ pub fn category_name(category: BuildingCategory) -> &'static str {
         BuildingCategory::School => "School",
         BuildingCategory::Hospital => "Hospital",
         BuildingCategory::Religious => "Religious",
+        // Chinese stock wears the facade textures of the western category it
+        // is closest to; the wall and roof colours come from the generator.
+        BuildingCategory::ChineseImperial => "Historic",
+        BuildingCategory::ChineseTemple => "Religious",
+        BuildingCategory::ChineseVernacular => "House",
         BuildingCategory::TallBuilding => "TallBuilding",
         BuildingCategory::GlassySkyscraper => "GlassySkyscraper",
         BuildingCategory::GlassCornerSkyscraper => "GlassCornerSkyscraper",
@@ -247,6 +252,9 @@ pub fn related(category: BuildingCategory) -> &'static [&'static str] {
         C::School => &["Office", "Historic"],
         C::Hospital => &["Office", "School"],
         C::Religious => &["Historic"],
+        C::ChineseImperial => &["Historic", "Religious"],
+        C::ChineseTemple => &["Religious", "Historic"],
+        C::ChineseVernacular => &["House", "Residential"],
         C::TallBuilding => &["Office", "Residential"],
         C::GlassySkyscraper
         | C::GlassCornerSkyscraper

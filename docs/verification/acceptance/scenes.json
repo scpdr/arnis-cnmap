@@ -1,0 +1,278 @@
+{
+  "minecraftTarget": {
+    "versionFolder": "C:/Users/Thomas/Documents/minecraft/.minecraft/versions/1.21.10-Fabric 0.18.3",
+    "versionId": "1.21.10",
+    "worldVersionExpected": 4556,
+    "note": "Target client is Minecraft 1.21.10 (DataVersion 4556). Arnis writes Java 1.21.4 worlds (DataVersion 4189); 1.21.10 upgrades them through the vanilla datafixer on load. Existing saves of earlier Arnis worlds in this version folder already read at 4556, confirming the upgrade path."
+  },
+  "expectedArnis": {
+    "DataVersion": 4189,
+    "versionName": "1.21.4"
+  },
+  "scenes": [
+    {
+      "id": "forbidden-city",
+      "label": "故宫 Forbidden City",
+      "bbox": "39.9108,116.3843,39.9227,116.3973",
+      "scale": 1,
+      "bboxSource": "Derived from OSM discovery JSON: relation 9511883 故宫 boundary/historic ring (39.911621,116.386202)-(39.921191,116.395390) and moat way 4845030 筒子河 (39.911529,116.385279)-(39.921864,116.396280); bbox adds ~10-20 m margin. (The remembered 39.9163,116.3972 is WRONG: 故宫 center from OSM is 39.9141,116.3908; a bbox around the remembered longitude only caught the east moat.)",
+      "landmarks": [
+        {
+          "name": "太和殿",
+          "lat": 39.915821,
+          "lon": 116.390784,
+          "source": "OSM way 638449347"
+        },
+        {
+          "name": "午门",
+          "lat": 39.912234,
+          "lon": 116.390998,
+          "source": "OSM relation 8849989"
+        },
+        {
+          "name": "神武门",
+          "lat": 39.920919,
+          "lon": 116.390575,
+          "source": "OSM relation 8858781"
+        },
+        {
+          "name": "东华门",
+          "lat": 39.913697,
+          "lon": 116.395181,
+          "source": "OSM relation 8858938"
+        },
+        {
+          "name": "西华门",
+          "lat": 39.913395,
+          "lon": 116.386688,
+          "source": "OSM relation 8858912"
+        },
+        {
+          "name": "筒子河 moat ring",
+          "lat": 39.9167,
+          "lon": 116.3908,
+          "source": "OSM way 4845030"
+        }
+      ],
+      "criteria": [
+        {
+          "metric": "level_dat.DataVersion",
+          "op": "==",
+          "value": 4189,
+          "note": "Arnis writes Java 1.21.4 / DataVersion 4189"
+        },
+        {
+          "metric": "chunk_errors",
+          "op": "==",
+          "value": 0,
+          "note": "all region chunks parse"
+        },
+        {
+          "metric": "families.glazed_terracotta",
+          "op": ">=",
+          "value": 5000,
+          "note": "Chinese glazed tile roofs (buildings.rs:5895-5946 CHINESE_IMPERIAL_NAMES -> RoofType::Chinese) were generated"
+        },
+        {
+          "metric": "families.yellow_glazed_terracotta",
+          "op": ">=",
+          "value": 3000,
+          "note": "imperial yellow-glaze roof family present"
+        },
+        {
+          "metric": "families.red_terracotta",
+          "op": ">=",
+          "value": 5000,
+          "note": "red palace walls / accents present"
+        },
+        {
+          "metric": "families.stone_bricks",
+          "op": ">=",
+          "value": 150000,
+          "note": "stone-brick palace platform/terrace mass present"
+        },
+        {
+          "metric": "families.water",
+          "op": ">=",
+          "value": 50000,
+          "note": "筒子河 moat water present"
+        },
+        {
+          "metric": "preview_exists",
+          "op": "exists",
+          "value": true,
+          "note": "world/arnis_world_map.png written by --map-preview"
+        }
+      ],
+      "saveName": "Arnis Acceptance - Forbidden City"
+    },
+    {
+      "id": "west-lake",
+      "label": "西湖 West Lake",
+      "bbox": "30.2275,120.1185,30.2645,120.1585",
+      "scale": 0.3,
+      "bboxSource": "Derived from OSM discovery JSON: relation 2308774 西湖 water multipolygon bbox (30.229279,120.118993)-(30.262679,120.157907) plus 断桥 30.2608 / 雷峰塔 30.2339 / 花港观鱼 30.2289 landmarks and margin. scale 0.3 keeps ~1.4 M columns.",
+      "landmarks": [
+        {
+          "name": "西湖 water body",
+          "lat": 30.244238,
+          "lon": 120.1362,
+          "source": "OSM relation 2308774"
+        },
+        {
+          "name": "三潭印月",
+          "lat": 30.241217,
+          "lon": 120.140397,
+          "source": "OSM way 975360503"
+        },
+        {
+          "name": "雷峰塔",
+          "lat": 30.233859,
+          "lon": 120.145,
+          "source": "OSM way 229726934"
+        },
+        {
+          "name": "断桥",
+          "lat": 30.260758,
+          "lon": 120.146893,
+          "source": "OSM way 1466925249"
+        },
+        {
+          "name": "花港观鱼",
+          "lat": 30.233152,
+          "lon": 120.134396,
+          "source": "OSM way 975340430"
+        },
+        {
+          "name": "柳浪闻莺",
+          "lat": 30.242159,
+          "lon": 120.151122,
+          "source": "OSM relation 13132005"
+        },
+        {
+          "name": "苏堤",
+          "lat": 30.244008,
+          "lon": 120.134046,
+          "source": "OSM ways 30072131 etc."
+        }
+      ],
+      "criteria": [
+        {
+          "metric": "level_dat.DataVersion",
+          "op": "==",
+          "value": 4189,
+          "note": "Arnis writes Java 1.21.4 / DataVersion 4189"
+        },
+        {
+          "metric": "chunk_errors",
+          "op": "==",
+          "value": 0,
+          "note": "all region chunks parse"
+        },
+        {
+          "metric": "families.water",
+          "op": ">=",
+          "value": 200000,
+          "note": "West Lake water volume generated (lake is ~6.4 km²; at scale 0.3 that is >500k top cells)"
+        },
+        {
+          "metric": "column_count",
+          "op": ">=",
+          "value": 1000000,
+          "note": "world covers the planned bbox at scale 0.3"
+        },
+        {
+          "metric": "preview_exists",
+          "op": "exists",
+          "value": true,
+          "note": "world/arnis_world_map.png written by --map-preview"
+        }
+      ],
+      "phase2Criteria": [
+        {
+          "name": "recognizable lake outline + islands (三潭印月/湖心岛) in arnis_world_map.png",
+          "status": "visual review pending"
+        }
+      ],
+      "saveName": "Arnis Acceptance - West Lake"
+    },
+    {
+      "id": "three-gorges",
+      "label": "三峡大坝 Three Gorges Dam",
+      "bbox": "30.8090,110.9880,30.8420,111.0380",
+      "scale": 0.3,
+      "bboxSource": "Derived from OSM discovery JSON: 三峡大坝 waterway=dam way 894098127 (30.816569,110.996190)-(30.832699,111.012814), 三峡大坝电站 relation 10397272, 三峡升船机 30.8304,111.0128, 坛子岭景区 30.8298,111.0179, upstream 三峡水库; bbox covers dam + reservoir + downstream river reach.",
+      "landmarks": [
+        {
+          "name": "三峡大坝 dam line",
+          "lat": 30.824053,
+          "lon": 111.007661,
+          "source": "OSM way 894098127 waterway=dam"
+        },
+        {
+          "name": "三峡大坝电站",
+          "lat": 30.820055,
+          "lon": 111.001325,
+          "source": "OSM relation 10397272"
+        },
+        {
+          "name": "三峡副坝",
+          "lat": 30.818865,
+          "lon": 110.98107,
+          "source": "OSM way 43075622"
+        },
+        {
+          "name": "三峡升船机",
+          "lat": 30.830395,
+          "lon": 111.012824,
+          "source": "OSM way 820099709"
+        },
+        {
+          "name": "坛子岭景区",
+          "lat": 30.829772,
+          "lon": 111.017948,
+          "source": "OSM relation 11246110"
+        }
+      ],
+      "criteria": [
+        {
+          "metric": "level_dat.DataVersion",
+          "op": "==",
+          "value": 4189,
+          "note": "Arnis writes Java 1.21.4 / DataVersion 4189"
+        },
+        {
+          "metric": "chunk_errors",
+          "op": "==",
+          "value": 0,
+          "note": "all region chunks parse"
+        },
+        {
+          "metric": "families.water",
+          "op": ">=",
+          "value": 100000,
+          "note": "Yangtze / Three Gorges reservoir water generated"
+        },
+        {
+          "metric": "column_count",
+          "op": ">=",
+          "value": 1000000,
+          "note": "world covers the planned bbox at scale 0.3"
+        },
+        {
+          "metric": "preview_exists",
+          "op": "exists",
+          "value": true,
+          "note": "world/arnis_world_map.png written by --map-preview"
+        }
+      ],
+      "phase2Criteria": [
+        {
+          "name": "dam wall mass (concrete/stone) across the Yangtze at (30.8241,111.0077)",
+          "status": "EXPECTED MISSING in baseline: civil structures (dam/bridge generation) are being added by a concurrent agent (building-opt2). Re-run acceptance.ps1 after the final merge and verify this criterion then."
+        }
+      ],
+      "saveName": "Arnis Acceptance - Three Gorges Dam"
+    }
+  ]
+}

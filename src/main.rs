@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod amap;
 mod args;
 mod arnis_tiles;
 mod bedrock_addon;
@@ -896,9 +897,13 @@ fn run_generation_cli(mut args: Args, asked_mob_spawning: args::MobSpawning) {
     if args.overture && !skip_objects {
         println!("{} Fetching Overture Maps data...", "  [+]".bold());
     }
+    let amap_options = crate::amap::AmapOptions::from_args(&args);
+    if amap_options.enabled() && !skip_objects {
+        println!("{} Fetching AMap vector data...", "  [+]".bold());
+    }
     let fetch_start = std::time::Instant::now();
     let (peak_tx, peaks) = crate::elevation::PeakSource::channel();
-    let (raw_data, overture_data, mut ground) = std::thread::scope(|s| {
+    let (raw_data, overture_data, amap_data, mut ground) = std::thread::scope(|s| {
         // Owned here, so a panic below drops it and the terrain thread stops waiting.
         let peak_tx = peak_tx;
         let overture_handle = s.spawn(|| {
@@ -919,6 +924,19 @@ fn run_generation_cli(mut args: Args, asked_mob_spawning: args::MobSpawning) {
             let t = std::time::Instant::now();
             let ground = ground::generate_ground_data(&args, effective_bbox, &peaks);
             (ground, t.elapsed())
+        });
+        let amap_handle = s.spawn(|| {
+            let t = std::time::Instant::now();
+            let data = if amap_options.enabled() && !skip_objects {
+                crate::amap::fetch_amap_buildings(
+                    &effective_bbox,
+                    &projection::ProjectionSpec::from_args(&args),
+                    &amap_options,
+                )
+            } else {
+                crate::amap::AmapData::default()
+            };
+            (data, t.elapsed())
         });
 
         let t = std::time::Instant::now();
@@ -972,6 +990,24 @@ fn run_generation_cli(mut args: Args, asked_mob_spawning: args::MobSpawning) {
             (overture::OvertureData::default(), std::time::Duration::ZERO)
         });
         bench.report("overture_fetch", overture_dur);
+        let (amap_data, amap_dur) = amap_handle.join().unwrap_or_else(|_| {
+            eprintln!(
+                "{} AMap fetch failed, continuing without AMap buildings.",
+                "Warning:".yellow().bold()
+            );
+            (crate::amap::AmapData::default(), std::time::Duration::ZERO)
+        });
+        bench.report("amap_fetch", amap_dur);
+        if amap_data.buildings_decoded > 0 && args.debug {
+            println!(
+                "  AMap: {} footprints from {} downloads ({} cached, {} failed, version {})",
+                amap_data.buildings_decoded,
+                amap_data.tiles_fetched,
+                amap_data.tiles_cached,
+                amap_data.tiles_failed,
+                amap_data.version
+            );
+        }
         if crate::elevation::TerrainHints::wants_overture(&args) {
             let _ = peak_tx.send(crate::elevation::TerrainHints::from_overture(
                 &raw_data,
@@ -987,7 +1023,7 @@ fn run_generation_cli(mut args: Args, asked_mob_spawning: args::MobSpawning) {
         });
         bench.report("terrain_total", ground_dur);
 
-        (raw_data, overture_data, ground)
+        (raw_data, overture_data, amap_data, ground)
     });
     bench.report("fetch_total", fetch_start.elapsed());
     bench.reset();
@@ -1074,6 +1110,22 @@ fn run_generation_cli(mut args: Args, asked_mob_spawning: args::MobSpawning) {
         args.overture && !skip_objects,
         args.scale,
     );
+
+    // AMap fills the remaining gaps, mostly in China, where its footprints are fresher.
+    // It is enrichment: anything OpenStreetMap or Overture already maps is skipped.
+    let amap_merge = crate::amap::merge_into(&mut parsed_elements, amap_data.elements);
+    if amap_merge.added > 0 {
+        println!(
+            "  Added {} buildings from AMap",
+            amap_merge.added.to_string().bright_white().bold()
+        );
+    }
+    if amap_merge.overlapping > 0 && args.debug {
+        println!(
+            "  Skipped {} AMap buildings already mapped in OpenStreetMap or Overture",
+            amap_merge.overlapping
+        );
+    }
 
     osm_parser::sort_by_priority(&mut parsed_elements);
     bench.mark("sort_priority");

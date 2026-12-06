@@ -1,0 +1,83 @@
+{
+ "scene": "forbidden-city",
+ "probes": [
+  {
+   "name": "taihedian",
+   "lat": 39.915821,
+   "lon": 116.390784,
+   "radius": 4
+  },
+  {
+   "name": "wumen",
+   "lat": 39.912234,
+   "lon": 116.390998,
+   "radius": 3
+  },
+  {
+   "name": "shenwumen",
+   "lat": 39.920919,
+   "lon": 116.390575,
+   "radius": 3
+  },
+  {
+   "name": "donghuamen",
+   "lat": 39.913697,
+   "lon": 116.395181,
+   "radius": 3
+  },
+  {
+   "name": "xihuamen",
+   "lat": 39.913395,
+   "lon": 116.386688,
+   "radius": 3
+  },
+  {
+   "name": "palace-center",
+   "lat": 39.9141,
+   "lon": 116.3908,
+   "radius": 5
+  },
+  {
+   "name": "moat-north",
+   "lat": 39.9216,
+   "lon": 116.3908,
+   "radius": 2
+  },
+  {
+   "name": "moat-east",
+   "lat": 39.916,
+   "lon": 116.3959,
+   "radius": 2
+  },
+  {
+   "name": "moat-south",
+   "lat": 39.9118,
+   "lon": 116.3908,
+   "radius": 2
+  },
+  {
+   "name": "moat-west",
+   "lat": 39.916,
+   "lon": 116.3855,
+   "radius": 2
+  }
+ ],
+ "lines": [
+  {
+   "name": "west-east through palace lat 39.9160",
+   "start_lat": 39.916,
+   "start_lon": 116.3843,
+   "end_lat": 39.916,
+   "end_lon": 116.3973,
+   "steps": 40
+  },
+  {
+   "name": "north-south through axis lon 116.3908",
+   "start_lat": 39.9108,
+   "start_lon": 116.3908,
+   "end_lat": 39.9227,
+   "end_lon": 116.3908,
+   "steps": 45
+  }
+ ]
+}

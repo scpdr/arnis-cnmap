@@ -671,7 +671,7 @@
   "align_streets": "Poravnaj z ulicami",
   "align_streets_desc": "Zasuka svet, da se večina stavb poravna z mrežo blokov.",
   "align_streets_tip": "Ob ustvarjanju izmeri, kam je obrnjena večina stavb, in zasuka svet, da se poravnajo z mrežo blokov. Območje brez prevladujoče smeri ostane, kakršno je.",
-  "custom_map_source_tip": "URL ploščic z {z}, {x} in {y}. Mora biti WGS-84; viri GCJ-02 (večina kitajskih) se prikažejo premaknjeni.",
+  "custom_map_source_tip": "URL ploščice z {z}, {x} in {y}. Morajo biti WGS-84; vire GCJ-02, kot je Amap, je najbolje uporabljati z vgrajenimi temami Amap, ki so že poravnane.",
   "meld_origin_tip": "LAT,LON za izhodišče sveta One World, ki ga ta zagon ustvari, namesto središča izbora. Samo One World.",
   "meld_world_border_tip": "Meja se nastavi po zagonu; v svetu One World okoli vseh njegovih območij. Samo Java.",
   "bedrock_save_path_tip": "Mapa, v katero se shrani datoteka .mcworld za Bedrock. Odprite datoteko, da uvozite svet v Minecraft.",
@@ -882,5 +882,7 @@
   "lidar_over_limit": "Laserski podatki izpuščeni: območje potrebuje približno {mb} MB, več kot Omejitev prenosa ({limit} MB). Povečajte jo v Nastavitve prilagajanja > Napredno > Laserski podatki.",
   "lowered_streets": "Znižane ulice",
   "lowered_streets_desc": "Mestne ulice so blok nižje od pločnika, z robnikom.",
-  "lowered_streets_tip": "V naseljih so ulice s pločniki blok nižje od pločnika in obrobljene s kamnitim robnikom. Uvozi, parkirišča, mostovi in podeželske ceste ostanejo v ravnini."
+  "lowered_streets_tip": "V naseljih so ulice s pločniki blok nižje od pločnika in obrobljene s kamnitim robnikom. Uvozi, parkirišča, mostovi in podeželske ceste ostanejo v ravnini.",
+  "map_theme_amap_road": "Amap Road",
+  "map_theme_amap_satellite": "Amap Satellite"
 }

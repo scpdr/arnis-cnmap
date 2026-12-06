@@ -3749,6 +3749,12 @@ pub fn generate_aeroway(
 ) {
     let aeroway = way.tags.get("aeroway").map(String::as_str);
 
+    // Control towers are buildings with a specific construction; terminals and
+    // runways keep their existing aeroway surface handling.
+    if crate::element_processing::civil::generate_aeroway_civil(editor, way, args.scale) {
+        return;
+    }
+
     if aeroway == Some("helipad") {
         generate_helipad_way(editor, way, args, building_footprints);
         return;

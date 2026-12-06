@@ -1,0 +1,1437 @@
+{
+ "scene": "west-lake",
+ "label": "west-lake",
+ "world_dir": "E:\\dsh-workplace\\projects\\arnis-cnmap\\_tmp_acceptance\\worlds\\west-lake\\Arnis World 1",
+ "parse_seconds": 6.34,
+ "level_dat": {
+  "DataVersion": 4189,
+  "version_name": "1.21.4",
+  "LevelName": "Arnis World 1"
+ },
+ "metadata": {
+  "minMcX": 0,
+  "maxMcX": 1152,
+  "minMcZ": 0,
+  "maxMcZ": 1234,
+  "minGeoLat": 30.2275,
+  "maxGeoLat": 30.2645,
+  "minGeoLon": 120.1185,
+  "maxGeoLon": 120.1585,
+  "projection": "local",
+  "scale": 0.3
+ },
+ "chunk_count": 5694,
+ "column_count": 1423955,
+ "chunk_errors": 0,
+ "total_non_air_blocks": 15341094,
+ "surface_top_block_histogram_top40": {
+  "minecraft:water": 542989,
+  "minecraft:oak_leaves": 262116,
+  "minecraft:grass_block": 78811,
+  "minecraft:spruce_leaves": 67539,
+  "minecraft:polished_andesite": 58503,
+  "minecraft:short_grass": 46177,
+  "minecraft:gray_concrete": 45527,
+  "minecraft:stone_bricks": 30396,
+  "minecraft:smooth_stone": 29622,
+  "minecraft:cyan_terracotta": 28427,
+  "minecraft:gray_concrete_powder": 27493,
+  "minecraft:light_gray_concrete": 20025,
+  "minecraft:fern": 10748,
+  "minecraft:cobbled_deepslate_slab": 9481,
+  "minecraft:coarse_dirt": 9101,
+  "minecraft:podzol": 8878,
+  "minecraft:quartz_slab": 8712,
+  "minecraft:deepslate_tile_slab": 7720,
+  "minecraft:smooth_stone_slab": 7519,
+  "minecraft:gray_wool": 7235,
+  "minecraft:dirt_path": 6213,
+  "minecraft:cracked_stone_bricks": 6043,
+  "minecraft:polished_andesite_slab": 6016,
+  "minecraft:birch_leaves": 5609,
+  "minecraft:polished_diorite_slab": 5154,
+  "minecraft:azalea_leaves": 5020,
+  "minecraft:andesite": 4889,
+  "minecraft:white_concrete": 4829,
+  "minecraft:stone_brick_slab": 4545,
+  "minecraft:smooth_quartz_slab": 4453,
+  "minecraft:polished_granite_slab": 4396,
+  "minecraft:red_terracotta": 4349,
+  "minecraft:brick_slab": 4239,
+  "minecraft:moss_block": 4099,
+  "minecraft:stone": 4062,
+  "minecraft:cobblestone": 3979,
+  "minecraft:terracotta": 3253,
+  "minecraft:polished_blackstone_slab": 2971,
+  "minecraft:potatoes": 2206,
+  "minecraft:cut_sandstone_slab": 2186
+ },
+ "surface_families": {
+  "water": 542989,
+  "leaves": 341886,
+  "other": 168048,
+  "stone": 97148,
+  "grass_block": 78811,
+  "concrete": 71136,
+  "stone_bricks": 36511,
+  "terracotta": 34357,
+  "concrete_powder": 27493,
+  "dirt": 18397,
+  "red_terracotta": 4349,
+  "bricks": 1006,
+  "sand": 730,
+  "gravel": 692,
+  "logs": 335,
+  "glazed_terracotta": 67
+ },
+ "volume_families": {
+  "water": 1992811,
+  "glazed_terracotta": 1562,
+  "terracotta": 78195,
+  "red_terracotta": 5007,
+  "concrete": 228019,
+  "concrete_powder": 33767,
+  "stone_bricks": 156947,
+  "bricks": 40076,
+  "grass_block": 398128,
+  "leaves": 464333,
+  "logs": 709853,
+  "sand": 138887,
+  "gravel": 937628,
+  "copper": 101,
+  "iron_blocks": 19,
+  "rails": 198,
+  "roads_paving": 33767,
+  "flowers_plants": 563799
+ },
+ "probes": [
+  {
+   "name": "lake-center",
+   "lat": 30.244238,
+   "lon": 120.1362,
+   "mc_x": 509.76,
+   "mc_z": 675.77,
+   "in_bounds": true,
+   "center_top_block": "minecraft:water",
+   "center_surface_y": -46,
+   "window_radius": 6,
+   "window_top_blocks": {
+    "minecraft:water": 169
+   },
+   "window_families": {
+    "water": 169
+   },
+   "single_cell_top_block": "minecraft:water",
+   "single_cell_surface_y": -46
+  },
+  {
+   "name": "santan-yinyue",
+   "lat": 30.241217,
+   "lon": 120.140397,
+   "mc_x": 630.63,
+   "mc_z": 776.52,
+   "in_bounds": true,
+   "center_top_block": "minecraft:polished_andesite",
+   "center_surface_y": -45,
+   "window_radius": 3,
+   "window_top_blocks": {
+    "minecraft:polished_andesite": 25,
+    "minecraft:water": 15,
+    "minecraft:grass_block": 6,
+    "minecraft:short_grass": 3
+   },
+   "window_families": {
+    "stone": 25,
+    "water": 15,
+    "grass_block": 6,
+    "other": 3
+   },
+   "single_cell_top_block": "minecraft:polished_andesite",
+   "single_cell_surface_y": -45
+  },
+  {
+   "name": "leifengta",
+   "lat": 30.233859,
+   "lon": 120.145,
+   "mc_x": 763.2,
+   "mc_z": 1021.92,
+   "in_bounds": true,
+   "center_top_block": "minecraft:dark_prismarine_slab",
+   "center_surface_y": -12,
+   "window_radius": 3,
+   "window_top_blocks": {
+    "minecraft:dark_prismarine_slab": 38,
+    "minecraft:cyan_glazed_terracotta": 11
+   },
+   "window_families": {
+    "other": 38,
+    "glazed_terracotta": 11
+   },
+   "single_cell_top_block": "minecraft:dark_prismarine_slab",
+   "single_cell_surface_y": -12
+  },
+  {
+   "name": "duanqiao",
+   "lat": 30.260758,
+   "lon": 120.146893,
+   "mc_x": 817.72,
+   "mc_z": 124.8,
+   "in_bounds": true,
+   "center_top_block": "minecraft:gray_concrete",
+   "center_surface_y": -43,
+   "window_radius": 3,
+   "window_top_blocks": {
+    "minecraft:gray_concrete": 29,
+    "minecraft:iron_bars": 13,
+    "minecraft:water": 6,
+    "minecraft:iron_trapdoor": 1
+   },
+   "window_families": {
+    "concrete": 29,
+    "other": 14,
+    "water": 6
+   },
+   "single_cell_top_block": "minecraft:gray_concrete",
+   "single_cell_surface_y": -43
+  },
+  {
+   "name": "huagang",
+   "lat": 30.233152,
+   "lon": 120.134396,
+   "mc_x": 457.8,
+   "mc_z": 1045.5,
+   "in_bounds": true,
+   "center_top_block": "minecraft:dirt_path",
+   "center_surface_y": -44,
+   "window_radius": 3,
+   "window_top_blocks": {
+    "minecraft:dirt_path": 25,
+    "minecraft:oak_leaves": 13,
+    "minecraft:spruce_leaves": 4,
+    "minecraft:short_grass": 2,
+    "minecraft:grass_block": 2,
+    "minecraft:coarse_dirt": 1
+   },
+   "window_families": {
+    "other": 29,
+    "leaves": 17,
+    "grass_block": 2,
+    "dirt": 1
+   },
+   "single_cell_top_block": "minecraft:dirt_path",
+   "single_cell_surface_y": -44
+  },
+  {
+   "name": "liulang",
+   "lat": 30.242159,
+   "lon": 120.151122,
+   "mc_x": 939.51,
+   "mc_z": 745.1,
+   "in_bounds": true,
+   "center_top_block": "minecraft:grass_block",
+   "center_surface_y": -43,
+   "window_radius": 3,
+   "window_top_blocks": {
+    "minecraft:grass_block": 19,
+    "minecraft:spruce_leaves": 16,
+    "minecraft:oak_leaves": 9,
+    "minecraft:azalea_leaves": 2,
+    "minecraft:oxeye_daisy": 1,
+    "minecraft:flowering_azalea_leaves": 1
+   },
+   "window_families": {
+    "leaves": 28,
+    "grass_block": 19,
+    "other": 2
+   },
+   "single_cell_top_block": "minecraft:grass_block",
+   "single_cell_surface_y": -43
+  },
+  {
+   "name": "sudi",
+   "lat": 30.244008,
+   "lon": 120.134046,
+   "mc_x": 447.72,
+   "mc_z": 683.44,
+   "in_bounds": true,
+   "center_top_block": "minecraft:gray_concrete",
+   "center_surface_y": -46,
+   "window_radius": 2,
+   "window_top_blocks": {
+    "minecraft:gray_concrete": 16,
+    "minecraft:oak_leaves": 6,
+    "minecraft:short_grass": 2,
+    "minecraft:smooth_stone": 1
+   },
+   "window_families": {
+    "concrete": 16,
+    "leaves": 6,
+    "other": 2,
+    "stone": 1
+   },
+   "single_cell_top_block": "minecraft:gray_concrete",
+   "single_cell_surface_y": -46
+  },
+  {
+   "name": "baidi",
+   "lat": 30.259,
+   "lon": 120.144,
+   "mc_x": 734.4,
+   "mc_z": 183.43,
+   "in_bounds": true,
+   "center_top_block": "minecraft:water",
+   "center_surface_y": -46,
+   "window_radius": 2,
+   "window_top_blocks": {
+    "minecraft:water": 25
+   },
+   "window_families": {
+    "water": 25
+   },
+   "single_cell_top_block": "minecraft:water",
+   "single_cell_surface_y": -46
+  },
+  {
+   "name": "gushan",
+   "lat": 30.254,
+   "lon": 120.1378,
+   "mc_x": 555.84,
+   "mc_z": 350.19,
+   "in_bounds": true,
+   "center_top_block": "minecraft:polished_andesite",
+   "center_surface_y": -38,
+   "window_radius": 3,
+   "window_top_blocks": {
+    "minecraft:polished_andesite": 27,
+    "minecraft:oak_leaves": 8,
+    "minecraft:spruce_leaves": 6,
+    "minecraft:grass_block": 2,
+    "minecraft:podzol": 2,
+    "minecraft:short_grass": 1
+   },
+   "window_families": {
+    "stone": 27,
+    "leaves": 14,
+    "other": 3,
+    "dirt": 3,
+    "grass_block": 2
+   },
+   "single_cell_top_block": "minecraft:polished_andesite",
+   "single_cell_surface_y": -38
+  },
+  {
+   "name": "lake-east-shore",
+   "lat": 30.244,
+   "lon": 120.152,
+   "mc_x": 964.8,
+   "mc_z": 683.7,
+   "in_bounds": true,
+   "center_top_block": "minecraft:polished_andesite",
+   "center_surface_y": -43,
+   "window_radius": 3,
+   "window_top_blocks": {
+    "minecraft:gray_concrete": 17,
+    "minecraft:oak_leaves": 12,
+    "minecraft:polished_andesite": 11,
+    "minecraft:spruce_leaves": 4,
+    "minecraft:grass_block": 4,
+    "minecraft:short_grass": 1
+   },
+   "window_families": {
+    "concrete": 17,
+    "leaves": 16,
+    "stone": 11,
+    "grass_block": 4,
+    "other": 1
+   },
+   "single_cell_top_block": "minecraft:polished_andesite",
+   "single_cell_surface_y": -43
+  },
+  {
+   "name": "lake-west-shore",
+   "lat": 30.242,
+   "lon": 120.122,
+   "mc_x": 100.8,
+   "mc_z": 750.41,
+   "in_bounds": true,
+   "center_top_block": "minecraft:water",
+   "center_surface_y": -46,
+   "window_radius": 3,
+   "window_top_blocks": {
+    "minecraft:water": 49
+   },
+   "window_families": {
+    "water": 49
+   },
+   "single_cell_top_block": "minecraft:water",
+   "single_cell_surface_y": -46
+  }
+ ],
+ "lines": [
+  {
+   "name": "lake north-south lon 120.1362",
+   "start": [
+    30.2275,
+    120.1362
+   ],
+   "end": [
+    30.2645,
+    120.1362
+   ],
+   "steps": 50,
+   "family_counts": {
+    "water": 28,
+    "leaves": 12,
+    "other": 4,
+    "grass_block": 3,
+    "stone": 2,
+    "concrete": 1,
+    "red_terracotta": 1
+   },
+   "rows": [
+    {
+     "step": 0,
+     "lat": 30.2275,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 1234.0,
+     "in_bounds": true,
+     "surface_y": -41,
+     "top_block": "minecraft:grass_block"
+    },
+    {
+     "step": 1,
+     "lat": 30.22824,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 1209.3,
+     "in_bounds": true,
+     "surface_y": -42,
+     "top_block": "minecraft:short_grass"
+    },
+    {
+     "step": 2,
+     "lat": 30.22898,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 1184.6,
+     "in_bounds": true,
+     "surface_y": -44,
+     "top_block": "minecraft:polished_andesite"
+    },
+    {
+     "step": 3,
+     "lat": 30.22972,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 1160.0,
+     "in_bounds": true,
+     "surface_y": -44,
+     "top_block": "minecraft:polished_andesite"
+    },
+    {
+     "step": 4,
+     "lat": 30.23046,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 1135.3,
+     "in_bounds": true,
+     "surface_y": -43,
+     "top_block": "minecraft:fern"
+    },
+    {
+     "step": 5,
+     "lat": 30.2312,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 1110.6,
+     "in_bounds": true,
+     "surface_y": -45,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 6,
+     "lat": 30.23194,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 1085.9,
+     "in_bounds": true,
+     "surface_y": -45,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 7,
+     "lat": 30.23268,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 1061.2,
+     "in_bounds": true,
+     "surface_y": -37,
+     "top_block": "minecraft:oak_leaves"
+    },
+    {
+     "step": 8,
+     "lat": 30.23342,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 1036.6,
+     "in_bounds": true,
+     "surface_y": -45,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 9,
+     "lat": 30.23416,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 1011.9,
+     "in_bounds": true,
+     "surface_y": -36,
+     "top_block": "minecraft:oak_leaves"
+    },
+    {
+     "step": 10,
+     "lat": 30.2349,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 987.2,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 11,
+     "lat": 30.23564,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 962.5,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 12,
+     "lat": 30.23638,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 937.8,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 13,
+     "lat": 30.23712,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 913.2,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:gray_concrete"
+    },
+    {
+     "step": 14,
+     "lat": 30.23786,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 888.5,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 15,
+     "lat": 30.2386,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 863.8,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 16,
+     "lat": 30.23934,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 839.1,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 17,
+     "lat": 30.24008,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 814.4,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 18,
+     "lat": 30.24082,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 789.8,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 19,
+     "lat": 30.24156,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 765.1,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 20,
+     "lat": 30.2423,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 740.4,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 21,
+     "lat": 30.24304,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 715.7,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 22,
+     "lat": 30.24378,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 691.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 23,
+     "lat": 30.24452,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 666.4,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 24,
+     "lat": 30.24526,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 641.7,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 25,
+     "lat": 30.246,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 26,
+     "lat": 30.24674,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 592.3,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 27,
+     "lat": 30.24748,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 567.6,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 28,
+     "lat": 30.24822,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 543.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 29,
+     "lat": 30.24896,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 518.3,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 30,
+     "lat": 30.2497,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 493.6,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 31,
+     "lat": 30.25044,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 468.9,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 32,
+     "lat": 30.25118,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 444.2,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 33,
+     "lat": 30.25192,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 419.6,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 34,
+     "lat": 30.25266,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 394.9,
+     "in_bounds": true,
+     "surface_y": -38,
+     "top_block": "minecraft:red_terracotta"
+    },
+    {
+     "step": 35,
+     "lat": 30.2534,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 370.2,
+     "in_bounds": true,
+     "surface_y": -29,
+     "top_block": "minecraft:azalea_leaves"
+    },
+    {
+     "step": 36,
+     "lat": 30.25414,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 345.5,
+     "in_bounds": true,
+     "surface_y": -36,
+     "top_block": "minecraft:oak_leaves"
+    },
+    {
+     "step": 37,
+     "lat": 30.25488,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 320.8,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 38,
+     "lat": 30.25562,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 296.2,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 39,
+     "lat": 30.25636,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 271.5,
+     "in_bounds": true,
+     "surface_y": -37,
+     "top_block": "minecraft:spruce_leaves"
+    },
+    {
+     "step": 40,
+     "lat": 30.2571,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 246.8,
+     "in_bounds": true,
+     "surface_y": -34,
+     "top_block": "minecraft:oak_leaves"
+    },
+    {
+     "step": 41,
+     "lat": 30.25784,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 222.1,
+     "in_bounds": true,
+     "surface_y": -40,
+     "top_block": "minecraft:fern"
+    },
+    {
+     "step": 42,
+     "lat": 30.25858,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 197.4,
+     "in_bounds": true,
+     "surface_y": -31,
+     "top_block": "minecraft:cobbled_deepslate_slab"
+    },
+    {
+     "step": 43,
+     "lat": 30.25932,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 172.8,
+     "in_bounds": true,
+     "surface_y": -22,
+     "top_block": "minecraft:oak_leaves"
+    },
+    {
+     "step": 44,
+     "lat": 30.26006,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 148.1,
+     "in_bounds": true,
+     "surface_y": -17,
+     "top_block": "minecraft:oak_leaves"
+    },
+    {
+     "step": 45,
+     "lat": 30.2608,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 123.4,
+     "in_bounds": true,
+     "surface_y": -11,
+     "top_block": "minecraft:oak_leaves"
+    },
+    {
+     "step": 46,
+     "lat": 30.26154,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 98.7,
+     "in_bounds": true,
+     "surface_y": -7,
+     "top_block": "minecraft:spruce_leaves"
+    },
+    {
+     "step": 47,
+     "lat": 30.26228,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 74.0,
+     "in_bounds": true,
+     "surface_y": -17,
+     "top_block": "minecraft:grass_block"
+    },
+    {
+     "step": 48,
+     "lat": 30.26302,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 49.4,
+     "in_bounds": true,
+     "surface_y": -25,
+     "top_block": "minecraft:grass_block"
+    },
+    {
+     "step": 49,
+     "lat": 30.26376,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 24.7,
+     "in_bounds": true,
+     "surface_y": -19,
+     "top_block": "minecraft:oak_leaves"
+    },
+    {
+     "step": 50,
+     "lat": 30.2645,
+     "lon": 120.1362,
+     "mc_x": 509.8,
+     "mc_z": 0.0,
+     "in_bounds": true,
+     "surface_y": -19,
+     "top_block": "minecraft:oak_leaves"
+    }
+   ]
+  },
+  {
+   "name": "lake west-east lat 30.2460",
+   "start": [
+    30.246,
+    120.1185
+   ],
+   "end": [
+    30.246,
+    120.1585
+   ],
+   "steps": 50,
+   "family_counts": {
+    "water": 33,
+    "leaves": 5,
+    "concrete": 4,
+    "other": 4,
+    "stone_bricks": 3,
+    "terracotta": 2
+   },
+   "rows": [
+    {
+     "step": 0,
+     "lat": 30.246,
+     "lon": 120.1185,
+     "mc_x": 0.0,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -42,
+     "top_block": "minecraft:gray_concrete"
+    },
+    {
+     "step": 1,
+     "lat": 30.246,
+     "lon": 120.1193,
+     "mc_x": 23.0,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -33,
+     "top_block": "minecraft:oak_leaves"
+    },
+    {
+     "step": 2,
+     "lat": 30.246,
+     "lon": 120.1201,
+     "mc_x": 46.1,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -42,
+     "top_block": "minecraft:gray_concrete"
+    },
+    {
+     "step": 3,
+     "lat": 30.246,
+     "lon": 120.1209,
+     "mc_x": 69.1,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -38,
+     "top_block": "minecraft:light_gray_concrete"
+    },
+    {
+     "step": 4,
+     "lat": 30.246,
+     "lon": 120.1217,
+     "mc_x": 92.2,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -43,
+     "top_block": "minecraft:short_grass"
+    },
+    {
+     "step": 5,
+     "lat": 30.246,
+     "lon": 120.1225,
+     "mc_x": 115.2,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -42,
+     "top_block": "minecraft:short_grass"
+    },
+    {
+     "step": 6,
+     "lat": 30.246,
+     "lon": 120.1233,
+     "mc_x": 138.2,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -43,
+     "top_block": "minecraft:short_grass"
+    },
+    {
+     "step": 7,
+     "lat": 30.246,
+     "lon": 120.1241,
+     "mc_x": 161.3,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -44,
+     "top_block": "minecraft:cyan_terracotta"
+    },
+    {
+     "step": 8,
+     "lat": 30.246,
+     "lon": 120.1249,
+     "mc_x": 184.3,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -45,
+     "top_block": "minecraft:white_concrete"
+    },
+    {
+     "step": 9,
+     "lat": 30.246,
+     "lon": 120.1257,
+     "mc_x": 207.4,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -40,
+     "top_block": "minecraft:brick_slab"
+    },
+    {
+     "step": 10,
+     "lat": 30.246,
+     "lon": 120.1265,
+     "mc_x": 230.4,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -36,
+     "top_block": "minecraft:oak_leaves"
+    },
+    {
+     "step": 11,
+     "lat": 30.246,
+     "lon": 120.1273,
+     "mc_x": 253.4,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -45,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 12,
+     "lat": 30.246,
+     "lon": 120.1281,
+     "mc_x": 276.5,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 13,
+     "lat": 30.246,
+     "lon": 120.1289,
+     "mc_x": 299.5,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 14,
+     "lat": 30.246,
+     "lon": 120.1297,
+     "mc_x": 322.6,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 15,
+     "lat": 30.246,
+     "lon": 120.1305,
+     "mc_x": 345.6,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 16,
+     "lat": 30.246,
+     "lon": 120.1313,
+     "mc_x": 368.6,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 17,
+     "lat": 30.246,
+     "lon": 120.1321,
+     "mc_x": 391.7,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 18,
+     "lat": 30.246,
+     "lon": 120.1329,
+     "mc_x": 414.7,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 19,
+     "lat": 30.246,
+     "lon": 120.1337,
+     "mc_x": 437.8,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 20,
+     "lat": 30.246,
+     "lon": 120.1345,
+     "mc_x": 460.8,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 21,
+     "lat": 30.246,
+     "lon": 120.1353,
+     "mc_x": 483.8,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 22,
+     "lat": 30.246,
+     "lon": 120.1361,
+     "mc_x": 506.9,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 23,
+     "lat": 30.246,
+     "lon": 120.1369,
+     "mc_x": 529.9,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 24,
+     "lat": 30.246,
+     "lon": 120.1377,
+     "mc_x": 553.0,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 25,
+     "lat": 30.246,
+     "lon": 120.1385,
+     "mc_x": 576.0,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 26,
+     "lat": 30.246,
+     "lon": 120.1393,
+     "mc_x": 599.0,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 27,
+     "lat": 30.246,
+     "lon": 120.1401,
+     "mc_x": 622.1,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 28,
+     "lat": 30.246,
+     "lon": 120.1409,
+     "mc_x": 645.1,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 29,
+     "lat": 30.246,
+     "lon": 120.1417,
+     "mc_x": 668.2,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 30,
+     "lat": 30.246,
+     "lon": 120.1425,
+     "mc_x": 691.2,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 31,
+     "lat": 30.246,
+     "lon": 120.1433,
+     "mc_x": 714.2,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 32,
+     "lat": 30.246,
+     "lon": 120.1441,
+     "mc_x": 737.3,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 33,
+     "lat": 30.246,
+     "lon": 120.1449,
+     "mc_x": 760.3,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 34,
+     "lat": 30.246,
+     "lon": 120.1457,
+     "mc_x": 783.4,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 35,
+     "lat": 30.246,
+     "lon": 120.1465,
+     "mc_x": 806.4,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 36,
+     "lat": 30.246,
+     "lon": 120.1473,
+     "mc_x": 829.4,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 37,
+     "lat": 30.246,
+     "lon": 120.1481,
+     "mc_x": 852.5,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 38,
+     "lat": 30.246,
+     "lon": 120.1489,
+     "mc_x": 875.5,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 39,
+     "lat": 30.246,
+     "lon": 120.1497,
+     "mc_x": 898.6,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 40,
+     "lat": 30.246,
+     "lon": 120.1505,
+     "mc_x": 921.6,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 41,
+     "lat": 30.246,
+     "lon": 120.1513,
+     "mc_x": 944.6,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 42,
+     "lat": 30.246,
+     "lon": 120.1521,
+     "mc_x": 967.7,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -46,
+     "top_block": "minecraft:water"
+    },
+    {
+     "step": 43,
+     "lat": 30.246,
+     "lon": 120.1529,
+     "mc_x": 990.7,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -37,
+     "top_block": "minecraft:oak_leaves"
+    },
+    {
+     "step": 44,
+     "lat": 30.246,
+     "lon": 120.1537,
+     "mc_x": 1013.8,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -44,
+     "top_block": "minecraft:stone_bricks"
+    },
+    {
+     "step": 45,
+     "lat": 30.246,
+     "lon": 120.1545,
+     "mc_x": 1036.8,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -36,
+     "top_block": "minecraft:oak_leaves"
+    },
+    {
+     "step": 46,
+     "lat": 30.246,
+     "lon": 120.1553,
+     "mc_x": 1059.8,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -35,
+     "top_block": "minecraft:oak_leaves"
+    },
+    {
+     "step": 47,
+     "lat": 30.246,
+     "lon": 120.1561,
+     "mc_x": 1082.9,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -43,
+     "top_block": "minecraft:green_terracotta"
+    },
+    {
+     "step": 48,
+     "lat": 30.246,
+     "lon": 120.1569,
+     "mc_x": 1105.9,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -43,
+     "top_block": "minecraft:stone_bricks"
+    },
+    {
+     "step": 49,
+     "lat": 30.246,
+     "lon": 120.1577,
+     "mc_x": 1129.0,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -44,
+     "top_block": "minecraft:stone_bricks"
+    },
+    {
+     "step": 50,
+     "lat": 30.246,
+     "lon": 120.1585,
+     "mc_x": 1152.0,
+     "mc_z": 617.0,
+     "in_bounds": true,
+     "surface_y": -43,
+     "top_block": "minecraft:water"
+    }
+   ]
+  }
+ ]
+}

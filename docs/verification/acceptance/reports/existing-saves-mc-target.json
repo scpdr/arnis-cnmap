@@ -1,0 +1,151 @@
+{
+  "savesDir": "C:/Users/Thomas/Documents/minecraft/.minecraft/versions/1.21.10-Fabric 0.18.3/saves",
+  "exists": true,
+  "saves": [
+    {
+      "name": "Arnis Acceptance - Forbidden City",
+      "path": "C:/Users/Thomas/Documents/minecraft/.minecraft/versions/1.21.10-Fabric 0.18.3/saves\\Arnis Acceptance - Forbidden City",
+      "levelDatBytes": 2385,
+      "DataVersion": 4189,
+      "LevelName": "Arnis World 1",
+      "Version": {
+        "Snapshot": 0,
+        "Name": "1.21.4",
+        "Series": "main",
+        "Id": 4189
+      },
+      "lastOpenedWithVersion": null,
+      "GameType": 1,
+      "readable": true
+    },
+    {
+      "name": "Arnis Acceptance - Three Gorges Dam",
+      "path": "C:/Users/Thomas/Documents/minecraft/.minecraft/versions/1.21.10-Fabric 0.18.3/saves\\Arnis Acceptance - Three Gorges Dam",
+      "levelDatBytes": 2382,
+      "DataVersion": 4189,
+      "LevelName": "Arnis World 1",
+      "Version": {
+        "Series": "main",
+        "Name": "1.21.4",
+        "Snapshot": 0,
+        "Id": 4189
+      },
+      "lastOpenedWithVersion": null,
+      "GameType": 1,
+      "readable": true
+    },
+    {
+      "name": "Arnis Acceptance - West Lake",
+      "path": "C:/Users/Thomas/Documents/minecraft/.minecraft/versions/1.21.10-Fabric 0.18.3/saves\\Arnis Acceptance - West Lake",
+      "levelDatBytes": 2373,
+      "DataVersion": 4189,
+      "LevelName": "Arnis World 1",
+      "Version": {
+        "Snapshot": 0,
+        "Id": 4189,
+        "Series": "main",
+        "Name": "1.21.4"
+      },
+      "lastOpenedWithVersion": null,
+      "GameType": 1,
+      "readable": true
+    },
+    {
+      "name": "Arnis World 1",
+      "path": "C:/Users/Thomas/Documents/minecraft/.minecraft/versions/1.21.10-Fabric 0.18.3/saves\\Arnis World 1",
+      "levelDatBytes": 2643,
+      "DataVersion": 4556,
+      "LevelName": "Arnis World 1",
+      "Version": {
+        "Snapshot": 0,
+        "Series": "main",
+        "Id": 4556,
+        "Name": "1.21.10"
+      },
+      "lastOpenedWithVersion": null,
+      "GameType": 1,
+      "readable": true
+    },
+    {
+      "name": "Arnis World 2",
+      "path": "C:/Users/Thomas/Documents/minecraft/.minecraft/versions/1.21.10-Fabric 0.18.3/saves\\Arnis World 2",
+      "levelDatBytes": 2594,
+      "DataVersion": 4556,
+      "LevelName": "Arnis World 1",
+      "Version": {
+        "Snapshot": 0,
+        "Series": "main",
+        "Id": 4556,
+        "Name": "1.21.10"
+      },
+      "lastOpenedWithVersion": null,
+      "GameType": 1,
+      "readable": true
+    },
+    {
+      "name": "学校地图",
+      "path": "C:/Users/Thomas/Documents/minecraft/.minecraft/versions/1.21.10-Fabric 0.18.3/saves\\学校地图",
+      "levelDatBytes": 4522,
+      "DataVersion": 4556,
+      "LevelName": "新的世界",
+      "Version": {
+        "Snapshot": 0,
+        "Series": "main",
+        "Id": 4556,
+        "Name": "1.21.10"
+      },
+      "lastOpenedWithVersion": null,
+      "GameType": 1,
+      "readable": true
+    },
+    {
+      "name": "新的世界",
+      "path": "C:/Users/Thomas/Documents/minecraft/.minecraft/versions/1.21.10-Fabric 0.18.3/saves\\新的世界",
+      "levelDatBytes": 3031,
+      "DataVersion": 4556,
+      "LevelName": "新的世界",
+      "Version": {
+        "Snapshot": 0,
+        "Series": "main",
+        "Id": 4556,
+        "Name": "1.21.10"
+      },
+      "lastOpenedWithVersion": null,
+      "GameType": 1,
+      "readable": true
+    },
+    {
+      "name": "新的世界 (1)",
+      "path": "C:/Users/Thomas/Documents/minecraft/.minecraft/versions/1.21.10-Fabric 0.18.3/saves\\新的世界 (1)",
+      "levelDatBytes": 2330,
+      "DataVersion": 4556,
+      "LevelName": "新的世界",
+      "Version": {
+        "Snapshot": 0,
+        "Series": "main",
+        "Id": 4556,
+        "Name": "1.21.10"
+      },
+      "lastOpenedWithVersion": null,
+      "GameType": 1,
+      "readable": true
+    },
+    {
+      "name": "红石音乐",
+      "path": "C:/Users/Thomas/Documents/minecraft/.minecraft/versions/1.21.10-Fabric 0.18.3/saves\\红石音乐",
+      "levelDatBytes": 3087,
+      "DataVersion": 4556,
+      "LevelName": "红石音乐",
+      "Version": {
+        "Snapshot": 0,
+        "Series": "main",
+        "Id": 4556,
+        "Name": "1.21.10"
+      },
+      "lastOpenedWithVersion": null,
+      "GameType": 1,
+      "readable": true
+    }
+  ],
+  "errors": []
+}

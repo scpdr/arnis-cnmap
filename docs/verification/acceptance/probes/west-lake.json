@@ -1,0 +1,89 @@
+{
+ "scene": "west-lake",
+ "probes": [
+  {
+   "name": "lake-center",
+   "lat": 30.244238,
+   "lon": 120.1362,
+   "radius": 6
+  },
+  {
+   "name": "santan-yinyue",
+   "lat": 30.241217,
+   "lon": 120.140397,
+   "radius": 3
+  },
+  {
+   "name": "leifengta",
+   "lat": 30.233859,
+   "lon": 120.145,
+   "radius": 3
+  },
+  {
+   "name": "duanqiao",
+   "lat": 30.260758,
+   "lon": 120.146893,
+   "radius": 3
+  },
+  {
+   "name": "huagang",
+   "lat": 30.233152,
+   "lon": 120.134396,
+   "radius": 3
+  },
+  {
+   "name": "liulang",
+   "lat": 30.242159,
+   "lon": 120.151122,
+   "radius": 3
+  },
+  {
+   "name": "sudi",
+   "lat": 30.244008,
+   "lon": 120.134046,
+   "radius": 2
+  },
+  {
+   "name": "baidi",
+   "lat": 30.259,
+   "lon": 120.144,
+   "radius": 2
+  },
+  {
+   "name": "gushan",
+   "lat": 30.254,
+   "lon": 120.1378,
+   "radius": 3
+  },
+  {
+   "name": "lake-east-shore",
+   "lat": 30.244,
+   "lon": 120.152,
+   "radius": 3
+  },
+  {
+   "name": "lake-west-shore",
+   "lat": 30.242,
+   "lon": 120.122,
+   "radius": 3
+  }
+ ],
+ "lines": [
+  {
+   "name": "lake north-south lon 120.1362",
+   "start_lat": 30.2275,
+   "start_lon": 120.1362,
+   "end_lat": 30.2645,
+   "end_lon": 120.1362,
+   "steps": 50
+  },
+  {
+   "name": "lake west-east lat 30.2460",
+   "start_lat": 30.246,
+   "start_lon": 120.1185,
+   "end_lat": 30.246,
+   "end_lon": 120.1585,
+   "steps": 50
+  }
+ ]
+}

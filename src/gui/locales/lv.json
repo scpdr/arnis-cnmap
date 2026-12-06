@@ -671,7 +671,7 @@
   "align_streets": "Izlīdzināt pēc ielām",
   "align_streets_desc": "Pagriež pasauli, lai lielākā daļa ēku sakristu ar bloku režģi.",
   "align_streets_tip": "Ģenerēšanas laikā nosaka, kurā virzienā vērsta lielākā daļa ēku, un pagriež pasauli, lai tās sakristu ar bloku režģi. Apgabals bez noteicošā virziena paliek, kāds ir.",
-  "custom_map_source_tip": "Flīžu URL ar {z}, {x} un {y}. Jābūt WGS-84; GCJ-02 avoti (lielākā daļa ķīniešu) tiek rādīti nobīdīti.",
+  "custom_map_source_tip": "Flīžu URL ar {z}, {x} un {y}. Jābūt WGS-84; GCJ-02 avotus, piemēram, Amap, vislabāk izmantot ar iebūvētajiem Amap stiliem, kas jau ir saskaņoti.",
   "meld_origin_tip": "LAT,LON šajā palaišanā izveidotās One World pasaules sākumpunktam izvēles centra vietā. Tikai One World.",
   "meld_world_border_tip": "Iestata robežu pēc palaišanas; One World pasaulē — ap visiem tās apgabaliem. Tikai Java.",
   "bedrock_save_path_tip": "Mape, kurā tiek saglabāts Bedrock .mcworld fails. Atveriet failu, lai importētu pasauli Minecraft.",
@@ -882,5 +882,7 @@
   "lidar_over_limit": "Lāzera dati izlaisti: apgabalam vajag ap {mb} MB, vairāk nekā Lejupielādes limits ({limit} MB). Palieliniet to: Personalizācijas iestatījumi > Papildu > Lāzera dati.",
   "lowered_streets": "Pazeminātas ielas",
   "lowered_streets_desc": "Pilsētas ielas ir bloku zemāk par ietvi, ar apmali.",
-  "lowered_streets_tip": "Apbūvētās vietās ielas ar ietvēm ir bloku zemāk par ietvi, ar akmens apmali. Iebrauktuves, stāvvietas, tilti un lauku ceļi paliek vienā līmenī."
+  "lowered_streets_tip": "Apbūvētās vietās ielas ar ietvēm ir bloku zemāk par ietvi, ar akmens apmali. Iebrauktuves, stāvvietas, tilti un lauku ceļi paliek vienā līmenī.",
+  "map_theme_amap_road": "Amap Road",
+  "map_theme_amap_satellite": "Amap Satellite"
 }

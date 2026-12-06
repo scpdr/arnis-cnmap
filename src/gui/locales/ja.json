@@ -671,7 +671,7 @@
   "align_streets": "通りに合わせる",
   "align_streets_desc": "大半の建物がブロックのグリッドにそろうようワールドを回転させます。",
   "align_streets_tip": "ワールド生成時に大半の建物の向きを測り、ブロックのグリッドにそろうようワールドを回転させます。主な向きがはっきりしない地域はそのままです。",
-  "custom_map_source_tip": "{z}、{x}、{y} を含むタイル URL。WGS-84 である必要があります。GCJ-02 のソース（中国の多くのソース）はずれて表示されます。",
+  "custom_map_source_tip": "{z}、{x}、{y} を含むタイル URL。WGS-84 である必要があります。Amap などの GCJ-02 ソースは、すでに位置合わせ済みの組み込み Amap テーマを使うのが最適です。",
   "meld_origin_tip": "この実行で作成する One World の原点を LAT,LON で指定します（選択範囲の中心の代わりになります）。One World のみ。",
   "meld_world_border_tip": "実行後にワールドボーダーを設定します。One World では、すべてのエリアを囲むように設定されます。Java 版のみ。",
   "bedrock_save_path_tip": "Bedrock の .mcworld ファイルの保存先フォルダーです。ファイルを開くと、ワールドを Minecraft にインポートできます。",
@@ -882,5 +882,7 @@
   "lidar_over_limit": "レーザーデータを省略しました：この範囲には約 {mb} MB が必要で、ダウンロード上限（{limit} MB）を超えています。カスタマイズ設定 > 詳細設定 > レーザーデータ で上げられます。",
   "lowered_streets": "一段低い車道",
   "lowered_streets_desc": "市街地の道路が歩道より1ブロック低くなり、縁石で区切られます。",
-  "lowered_streets_tip": "市街地では歩道のある道路が歩道より1ブロック低くなり、石の縁石で区切られます。車の出入口、駐車場、橋、郊外の道路は段差なしのままです。"
+  "lowered_streets_tip": "市街地では歩道のある道路が歩道より1ブロック低くなり、石の縁石で区切られます。車の出入口、駐車場、橋、郊外の道路は段差なしのままです。",
+  "map_theme_amap_road": "Amap Road",
+  "map_theme_amap_satellite": "Amap Satellite"
 }

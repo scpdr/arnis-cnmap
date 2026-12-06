@@ -671,7 +671,7 @@
   "align_streets": "与街道对齐",
   "align_streets_desc": "旋转世界，使大多数建筑与方块网格对齐。",
   "align_streets_tip": "生成世界时测量大多数建筑的朝向，并旋转世界，使它们与方块网格对齐。没有明显主方向的区域保持不变。",
-  "custom_map_source_tip": "包含 {z}、{x} 和 {y} 的瓦片 URL。必须为 WGS-84；GCJ-02 源（大多数中国地图源）会出现偏移。",
+  "custom_map_source_tip": "包含 {z}、{x} 和 {y} 的瓦片 URL。必须为 WGS-84；GCJ-02 源（如高德）建议直接使用内置的高德主题，它们已完成对齐。",
   "meld_origin_tip": "LAT,LON，用于指定本次运行所创建的 One World 的原点，而不是选区的中心。仅限 One World。",
   "meld_world_border_tip": "在运行结束后设置边界；在 One World 中，边界会环绕其所有区域。仅限 Java。",
   "bedrock_save_path_tip": "Bedrock .mcworld 文件的保存文件夹。打开该文件即可将世界导入 Minecraft。",
@@ -882,5 +882,7 @@
   "lidar_over_limit": "已跳过激光数据：该区域约需 {mb} MB，超过下载上限（{limit} MB）。可在 自定义设置 > 高级 > 激光数据 中调高。",
   "lowered_streets": "下沉街道",
   "lowered_streets_desc": "城市街道比人行道低一格，并有路缘石。",
-  "lowered_streets_tip": "在建成区，有人行道的街道比人行道低一格，以石质路缘石分隔。车道入口、停车场、桥梁和乡村道路保持平整。"
+  "lowered_streets_tip": "在建成区，有人行道的街道比人行道低一格，以石质路缘石分隔。车道入口、停车场、桥梁和乡村道路保持平整。",
+  "map_theme_amap_road": "高德道路",
+  "map_theme_amap_satellite": "高德卫星"
 }

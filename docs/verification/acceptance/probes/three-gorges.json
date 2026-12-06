@@ -1,0 +1,83 @@
+{
+ "scene": "three-gorges",
+ "probes": [
+  {
+   "name": "dam-center",
+   "lat": 30.824053,
+   "lon": 111.007661,
+   "radius": 3
+  },
+  {
+   "name": "reservoir-upstream",
+   "lat": 30.828,
+   "lon": 111,
+   "radius": 4
+  },
+  {
+   "name": "downstream",
+   "lat": 30.818,
+   "lon": 111.015,
+   "radius": 4
+  },
+  {
+   "name": "dam-left-bank",
+   "lat": 30.824,
+   "lon": 110.998,
+   "radius": 3
+  },
+  {
+   "name": "dam-right-bank",
+   "lat": 30.824,
+   "lon": 111.017,
+   "radius": 3
+  },
+  {
+   "name": "tanzi-ling",
+   "lat": 30.829772,
+   "lon": 111.017948,
+   "radius": 3
+  },
+  {
+   "name": "powerplant",
+   "lat": 30.820055,
+   "lon": 111.001325,
+   "radius": 3
+  },
+  {
+   "name": "ship-lift",
+   "lat": 30.830395,
+   "lon": 111.012824,
+   "radius": 3
+  },
+  {
+   "name": "yangtze-south",
+   "lat": 30.813,
+   "lon": 111.007,
+   "radius": 3
+  },
+  {
+   "name": "yangtze-north",
+   "lat": 30.838,
+   "lon": 111.02,
+   "radius": 3
+  }
+ ],
+ "lines": [
+  {
+   "name": "cross-river at dam lon 111.007661",
+   "start_lat": 30.809,
+   "start_lon": 111.007661,
+   "end_lat": 30.842,
+   "end_lon": 111.007661,
+   "steps": 60
+  },
+  {
+   "name": "dam-axis approx bbox diagonal",
+   "start_lat": 30.816569,
+   "start_lon": 110.99619,
+   "end_lat": 30.832699,
+   "end_lon": 111.012814,
+   "steps": 40
+  }
+ ]
+}

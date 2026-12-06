@@ -579,6 +579,10 @@ fn mapped(name: &str, props: Option<&Value>) -> Option<HytaleCell> {
     }
     // Names like red_sand only look dyed and fall through.
     if let Some((color, kind)) = split_color(name) {
+        // Hytale has no glazed tile; its colour survives as smooth clay.
+        if kind == "glazed_terracotta" {
+            return dyed(color, "terracotta").map(HytaleCell::of);
+        }
         if let Some(b) = dyed(color, kind) {
             return Some(HytaleCell::of(b));
         }
