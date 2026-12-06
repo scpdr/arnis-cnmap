@@ -249,10 +249,10 @@ pub struct Args {
     pub overture_source: OvertureSource,
 
     /// Add fresh building footprints from AMap (高德地图) vector tiles where OpenStreetMap
-    /// and Overture miss them. off: never (default); auto: only for mainland China bounding
-    /// boxes; on: always try. Without a network or over the tile budget the run continues
+    /// and Overture miss them. auto: only for mainland China bounding boxes (default); off:
+    /// never; on: always try. Without a network or over the tile budget the run continues
     /// with OpenStreetMap data. See docs/amap-data.md.
-    #[arg(long = "amap-data", value_enum, default_value_t = AmapMode::Off)]
+    #[arg(long = "amap-data", value_enum, default_value_t = AmapMode::Auto)]
     pub amap_data: AmapMode,
 
     /// AMap web-map key to use instead of the embedded public one
@@ -1230,9 +1230,10 @@ pub enum OvertureSource {
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default, clap::ValueEnum)]
 pub enum AmapMode {
     /// Never fetch AMap data.
-    #[default]
     Off,
-    /// Fetch it only when the bounding box lies in mainland China.
+    /// Fetch it only when the bounding box lies in mainland China (the default: Chinese
+    /// maps are generated with fresher AMap footprints by default).
+    #[default]
     Auto,
     /// Try to fetch it for any bounding box.
     On,
@@ -2856,14 +2857,15 @@ mod tests {
     }
 
     #[test]
-    fn amap_data_flags_default_off_and_parse() {
+    fn amap_data_flags_default_auto_and_parse() {
         let tmpdir = tempfile::tempdir().unwrap();
         let tmp_path = tmpdir.path().to_str().unwrap();
 
-        // The default keeps the OSM/Overture behaviour: no AMap fetch.
+        // The default enables AMap for mainland-China bounding boxes only; the test bbox is
+        // outside China, so nothing is fetched unless --amap-data=on is passed.
         let cmd = ["arnis", "--output-dir", tmp_path, "--bbox", "1,2,3,4"];
         let args = Args::parse_from(cmd.iter());
-        assert_eq!(args.amap_data, AmapMode::Off);
+        assert_eq!(args.amap_data, AmapMode::Auto);
         assert_eq!(args.amap_max_tiles, crate::amap::DEFAULT_MAX_TILES);
         assert!(args.amap_cache_dir.is_none());
 
@@ -2890,7 +2892,7 @@ mod tests {
         assert_eq!(args.amap_key.as_deref(), Some("test-key"));
         assert_eq!(args.amap_cache_dir.as_deref(), Some(cache.as_path()));
         assert_eq!(args.amap_max_tiles, 7);
-        assert_eq!(AmapMode::default(), AmapMode::Off);
+        assert_eq!(AmapMode::default(), AmapMode::Auto);
 
         // --no-buildings leaves AMap nothing to add.
         let cmd = [

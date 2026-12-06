@@ -5,14 +5,14 @@
     {
       "name": "Arnis Acceptance - Forbidden City",
       "path": "C:/Users/Thomas/Documents/minecraft/.minecraft/versions/1.21.10-Fabric 0.18.3/saves\\Arnis Acceptance - Forbidden City",
-      "levelDatBytes": 2385,
+      "levelDatBytes": 2372,
       "DataVersion": 4189,
       "LevelName": "Arnis World 1",
       "Version": {
         "Snapshot": 0,
-        "Name": "1.21.4",
         "Series": "main",
-        "Id": 4189
+        "Id": 4189,
+        "Name": "1.21.4"
       },
       "lastOpenedWithVersion": null,
       "GameType": 1,
@@ -21,14 +21,14 @@
     {
       "name": "Arnis Acceptance - Three Gorges Dam",
       "path": "C:/Users/Thomas/Documents/minecraft/.minecraft/versions/1.21.10-Fabric 0.18.3/saves\\Arnis Acceptance - Three Gorges Dam",
-      "levelDatBytes": 2382,
+      "levelDatBytes": 2391,
       "DataVersion": 4189,
       "LevelName": "Arnis World 1",
       "Version": {
-        "Series": "main",
         "Name": "1.21.4",
-        "Snapshot": 0,
-        "Id": 4189
+        "Id": 4189,
+        "Series": "main",
+        "Snapshot": 0
       },
       "lastOpenedWithVersion": null,
       "GameType": 1,
@@ -37,14 +37,14 @@
     {
       "name": "Arnis Acceptance - West Lake",
       "path": "C:/Users/Thomas/Documents/minecraft/.minecraft/versions/1.21.10-Fabric 0.18.3/saves\\Arnis Acceptance - West Lake",
-      "levelDatBytes": 2373,
+      "levelDatBytes": 2385,
       "DataVersion": 4189,
       "LevelName": "Arnis World 1",
       "Version": {
-        "Snapshot": 0,
-        "Id": 4189,
         "Series": "main",
-        "Name": "1.21.4"
+        "Id": 4189,
+        "Name": "1.21.4",
+        "Snapshot": 0
       },
       "lastOpenedWithVersion": null,
       "GameType": 1,

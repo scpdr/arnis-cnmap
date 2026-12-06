@@ -1,9 +1,9 @@
 # Arnis acceptance report — 故宫 / 西湖 / 三峡大坝
 
-Acceptance pipeline run: **postmerge (final)**, tag `postmerge`, generated 2026-12-06 18:39:11 +08:00
-from the merged feature tree (upstream `ee467c5` content + this fork's AMap data source + Chinese/civil architecture
-work). The phase-1 **baseline** run from the pre-merge binary is retained as the comparison reference in
-[Appendix A](#appendix-a-phase-1-baseline-details).
+Acceptance pipeline run: **postmerge (final)**, tag `postmerge`, generated 2026-12-06 19:02:09 +08:00
+from the fork feature tree (`fad27ce` on top of upstream `ee467c5`, plus the default-AMap change committed
+alongside this report). The phase-1 **baseline** run from the pre-merge binary is retained as the comparison
+reference in [Appendix A](#appendix-a-phase-1-baseline-details).
 
 This report is the evidence bundle for the user-required scenes **故宫 (Forbidden City)**, **西湖 (West Lake)** and
 **三峡大坝 (Three Gorges Dam)**, generated with the Arnis CLI into Minecraft Java worlds and validated with an
@@ -14,23 +14,25 @@ the frozen baseline run is in [`acceptance-run-baseline.json`](acceptance/report
 
 ## Scope of the final run
 
-**Covered (verified by the postmerge run, rebuilt binary from the merged tree at `git HEAD ee467c5` + 59 staged paths):**
+**Covered by the final postmerge run (rebuilt binary from the tree at fork commit `fad27ce` on top of upstream
+`ee467c5`, plus the four-file default-AMap change that the commit accompanying this report also lands):**
 
 - Java world generation through all seven CLI phases (tile archive/elevation/land-cover fetch → parse →
-  OSM/Overture objects → transform → area → ground → save) for all three scene bboxes.
+  OSM/Overture/AMap objects → transform → area → ground → save) for all three scene bboxes.
 - Arnis **Chinese architecture generation**: glazed-terracotta roof family, red terracotta walls, stone-brick
-  platforms/terraces, temple/vernacular presets, inside the real Forbidden City geometry (evidence: 45,778 glazed
-  blocks, 30,931 yellow glazed, 30,823 red terracotta, 475,292 stone bricks, moat water 340,352).
-- **AMap (高德) generation data source** (merged this milestone): opt-in building-footprint enrichment
-  (`--amap-data off|auto|on`, default off; OSM/Overture keep priority; see [`docs/amap-data.md`](../amap-data.md)).
-  The acceptance worlds below were generated with defaults, i.e. OSM/Overture only, so this enrichment capability is
-  not exercised by this run (its unit/integration tests live with the code).
-- **Civil structures generation** (merged this milestone): the Three Gorges world now contains a dam body across the
-  Yangtze (concrete family 506,524 blocks vs 73,149 baseline; crest, stepped downstream face, spillway and railing
-  components located — see [Final post-merge run](#final-post-merge-run-2026-12-06-18361839)).
+  platforms/terraces, temple/vernacular presets, inside the real Forbidden City geometry (evidence: 46,152 glazed
+  blocks, 31,251 yellow glazed, 13,009 orange glazed, 34,673 red terracotta, 910,495 stone bricks, moat water
+  340,157).
+- **AMap (高德) generation data source, now default-on for mainland China**: building-footprint enrichment
+  (`--amap-data auto|off|on`, default **auto**; OSM/Overture keep priority; only the AMap building layer is decoded;
+  see [`docs/amap-data.md`](../amap-data.md)). The acceptance worlds genuinely exercised it: the CLI logs added
+  **331 / 377 / 225 AMap buildings** for 故宫 / 西湖 / 三峡 on top of Overture, after GCJ-02→WGS-84 alignment.
+- **Civil structures generation** (merged this milestone): the Three Gorges world contains a dam body across the
+  Yangtze (concrete family 513,151 blocks vs 73,149 baseline; crest, stepped downstream face, spillway and railing
+  components located — see [Final post-merge run](#final-post-merge-run-2026-12-06-19001902)).
 - Terrain/elevation, water bodies, land cover/trees, OSM roads, buildings (visible in every scene).
 - `--map-preview` rendering, world metadata (`metadata.json`), Java `level.dat`/region `.mca` output, DataVersion 4189.
-- Postmerge performance: 1.42–1.58 M columns per scene generated in 13.2–15.8 s (warm caches, canopy fetch
+- Postmerge performance: 1.42–1.58 M columns per scene generated in 13.3–15.8 s (warm caches, canopy fetch
   disabled).
 
 **Out of scope for this run (not regressions):**
@@ -47,9 +49,9 @@ the frozen baseline run is in [`acceptance-run-baseline.json`](acceptance/report
 
 | Scene | bbox (min_lat,min_lng,max_lat,max_lng) | scale | generation | columns | DataVersion | verdict |
 |---|---|---|---|---|---|---|
-| 故宫 Forbidden City | `39.9108,116.3843,39.9227,116.3973` | 1.0 | 14.5 s | 1,468,316 | 4189 (1.21.4) | **PASS** (8/8 criteria) |
-| 西湖 West Lake | `30.2275,120.1185,30.2645,120.1585` | 0.3 | 13.2 s | 1,423,955 | 4189 (1.21.4) | **PASS** (5/5 criteria) |
-| 三峡大坝 Three Gorges Dam | `30.8090,110.9880,30.8420,111.0380` | 0.3 | 15.8 s | 1,577,733 | 4189 (1.21.4) | **PASS** (5/5 criteria; dam body present) |
+| 故宫 Forbidden City | `39.9108,116.3843,39.9227,116.3973` | 1.0 | 15.8 s | 1,468,316 | 4189 (1.21.4) | **PASS** (8/8 criteria) |
+| 西湖 West Lake | `30.2275,120.1185,30.2645,120.1585` | 0.3 | 13.4 s | 1,423,955 | 4189 (1.21.4) | **PASS** (5/5 criteria) |
+| 三峡大坝 Three Gorges Dam | `30.8090,110.9880,30.8420,111.0380` | 0.3 | 13.3 s | 1,577,733 | 4189 (1.21.4) | **PASS** (5/5 criteria; dam body present) |
 
 All three worlds parse cleanly (0 chunk errors, 0 skipped region chunks) and contain the scene-defining terrain and
 structures. The target Minecraft client is **1.21.10-Fabric 0.18.3**; Arnis writes Java **1.21.4** worlds
@@ -74,14 +76,14 @@ roads, roofs/terracotta, buildings/concrete, …). Existing AMap screenshots `am
 | Item | Value |
 |---|---|
 | Repo | `E:\dsh-workplace\projects\arnis-cnmap` |
-| git HEAD / state | `ee467c5ff03a28aa8598de62ebc67d21454ea040` (upstream tip) + full merged feature tree; `gitDirtyCount = 59` |
-| Binary | `target/debug/arnis.exe` (rebuilt by `acceptance.ps1` from the merged tree; not a frozen copy) |
-| Binary SHA-256 | `8EC57CA341D958E4A8E0216CEBEF10BC439417648B5EE2CB41B1F6C568BC083F`, 137,588,224 B, mtime 2026-12-06 18:37:44 |
-| Build | `cargo build --bin arnis` from the merged tree (`buildSkipped: false`), finished 18:37:44 |
-| Pre-build checks (same merged tree) | `cargo fmt --check` clean; `cargo clippy --all-targets --all-features -- -D warnings` clean; `cargo test --bin arnis` 3,397 passed / 0 failed |
+| git HEAD / state | `fad27ce12875945cc4f50e55b56ede5eb5ef0859` (fork commit on top of upstream `ee467c5`) + the default-AMap change in the working tree; run captured `gitDirtyCount = 4`, and that change is committed by the follow-up commit accompanying this report |
+| Binary | `target/debug/arnis.exe` (rebuilt by `acceptance.ps1` from the current tree; not a frozen copy) |
+| Binary SHA-256 | `F778F9CDE0D517AD95464E6741B7BAF6217F74D8622FA81FBC25BDFFFDA046B7`, 137,588,224 B, mtime 2026-12-06 19:00:42 |
+| Build | `cargo build --bin arnis` from the current tree (`buildSkipped: false`), finished 19:00:42 |
+| Pre-build checks (same tree) | `cargo fmt --check` clean; `cargo test --bin arnis` 3,372 passed / 0 failed (after the default-AMap change); `cargo clippy --all-targets --all-features -- -D warnings` clean |
 | Python | bundled `C:/Users/Thomas/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe` |
 | Target client | `C:/Users/Thomas/Documents/minecraft/.minecraft/versions/1.21.10-Fabric 0.18.3` |
-| Test machine | Windows, 2026-12-06 ~18:36–18:39 local time; warm Arnis disk caches |
+| Test machine | Windows, 2026-12-06 ~19:00–19:02 local time; warm Arnis disk caches |
 
 **Phase-1 baseline environment (for comparison):** frozen `_tmp_acceptance/bin/arnis-baseline.exe`,
 SHA-256 `0653BD713932CBC1855621BAC860BB0017FA22CEC709029FE79FA98165FA5A39`, 134,254,592 B, built 2026-12-06
@@ -127,7 +129,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File docs/verification/accept
 ```
 
 Per-scene CLI commands (exactly as executed by `acceptance.ps1` for the final run; default flags — AMap generation
-data is off by default, so the acceptance worlds are OSM/Overture-based):
+data now defaults to `auto`, so these mainland-China bboxes add AMap building footprints on top of OSM/Overture;
+pass `--amap-data=off` to reproduce the earlier OSM/Overture-only block counts):
 
 ```
 target/debug/arnis.exe --bbox 39.9108,116.3843,39.9227,116.3973 --output-dir _tmp_acceptance/worlds/forbidden-city --scale 1 --canopy-height=false --map-preview --no-update-check --no-cache-sweep
@@ -179,8 +182,8 @@ Flags that matter for the acceptance runs:
 
 Sections 1–3 below are the detailed tables from the phase-1 **baseline** run (frozen 16:51 binary built from the
 pre-merge tree). They document how each scene bbox was derived, what the world contains, and the probe evidence;
-absolute block counts differ slightly from the final run because of the upstream merge and data-source changes
-(compare with [Final post-merge run](#final-post-merge-run-2026-12-06-18361839) and the comparison table there).
+absolute block counts differ from the final run because of the upstream merge and the now-default AMap data source
+(compare with [Final post-merge run](#final-post-merge-run-2026-12-06-19001902) and the comparison table there).
 
 ## 1. 故宫 — Forbidden City
 
@@ -471,9 +474,9 @@ This is the expected baseline gap.
 | `column_count` | ≥ 1,000,000 | 1,577,733 | PASS |
 | `preview_exists` | true | true | PASS |
 
-The dam-body criterion was checked outside the automated pass/fail and now **PASSES in the final post-merge run**
-(concrete family 506,524 blocks vs 73,149 baseline; crest, stepped face, spillway and railing components located —
-see [Final post-merge run](#final-post-merge-run-2026-12-06-18361839)).
+The dam-body criterion was checked outside the automated pass/fail and **PASSES in the final post-merge run**
+(concrete family 513,151 blocks vs 73,149 baseline; crest, stepped face, spillway and railing components located —
+see [Final post-merge run](#final-post-merge-run-2026-12-06-19001902)).
 
 ## Minecraft 1.21.10 compatibility
 
@@ -496,17 +499,17 @@ by the real 1.21.10 client, confirming 4189 → 4556 works in this exact install
 ### Final worlds placed in the target saves folder
 
 The three final post-merge worlds were copied into the target version's saves folder as **new** save folders
-(`copy_to_saves.ps1 -Force`, run 2026-12-06 18:45; the six pre-existing saves were not modified):
+(`copy_to_saves.ps1 -Force`, run 2026-12-06 after the final acceptance rerun; the six pre-existing saves were not modified):
 
 | New save folder | Source world | Bytes | On-disk DataVersion |
 |---|---|---:|---|
-| `.../versions/1.21.10-Fabric 0.18.3/saves/Arnis Acceptance - Forbidden City` | `_tmp_acceptance/worlds/forbidden-city/Arnis World 1` | 24,866,934 | 4189 (not loaded yet) |
-| `.../versions/1.21.10-Fabric 0.18.3/saves/Arnis Acceptance - West Lake` | `_tmp_acceptance/worlds/west-lake/Arnis World 1` | 24,745,239 | 4189 (not loaded yet) |
-| `.../versions/1.21.10-Fabric 0.18.3/saves/Arnis Acceptance - Three Gorges Dam` | `_tmp_acceptance/worlds/three-gorges/Arnis World 1` | 26,264,248 | 4189 (not loaded yet) |
+| `.../versions/1.21.10-Fabric 0.18.3/saves/Arnis Acceptance - Forbidden City` | `_tmp_acceptance/worlds/forbidden-city/Arnis World 1` | 25,035,611 | 4189 (not loaded yet) |
+| `.../versions/1.21.10-Fabric 0.18.3/saves/Arnis Acceptance - West Lake` | `_tmp_acceptance/worlds/west-lake/Arnis World 1` | 24,750,972 | 4189 (not loaded yet) |
+| `.../versions/1.21.10-Fabric 0.18.3/saves/Arnis Acceptance - Three Gorges Dam` | `_tmp_acceptance/worlds/three-gorges/Arnis World 1` | 26,272,804 | 4189 (not loaded yet) |
 
 Because the client has not been launched, these copies still carry Arnis' DataVersion 4189 on disk; 1.21.10 will
 upgrade them to 4556 through the datafixer when they are first opened, exactly as it already did for the older Arnis
-saves. The Three Gorges copy now contains the generated dam body (see [Final post-merge run](#final-post-merge-run-2026-12-06-18361839)).
+saves. The Three Gorges copy now contains the generated dam body (see [Final post-merge run](#final-post-merge-run-2026-12-06-19001902)).
 
 **Client launch/screenshot was deliberately not attempted by the pipeline** (the target dir is a PCL2
 version-isolated game dir whose Java runtime is managed by PCL2 — no vanilla `.minecraft/runtime`). No screenshot is
@@ -518,39 +521,44 @@ claimed. Manual check steps for the user:
 3. The 三峡大坝 world shows the dam across the Yangtze; 故宫 shows glazed-roof palace buildings inside the moat;
    西湖 shows the lake, causeways and islands.
 
-## Final post-merge run (2026-12-06 18:36–18:39)
+## Final post-merge run (2026-12-06 19:00–19:02, AMap default-on)
 
-The phase-2 plan was executed on the merged tree: `acceptance.ps1 -Tag postmerge` rebuilt `target/debug/arnis.exe`
-(binary SHA-256 `8EC57CA341D958E4A8E0216CEBEF10BC439417648B5EE2CB41B1F6C568BC083F`) and regenerated all three worlds.
+The merged tree plus the default-AMap change was executed end-to-end: `acceptance.ps1 -Tag postmerge` rebuilt
+`target/debug/arnis.exe` (binary SHA-256 `F778F9CDE0D517AD95464E6741B7BAF6217F74D8622FA81FBC25BDFFFDA046B7`)
+and regenerated all three worlds with AMap vector footprints fetched automatically (mainland-China bboxes):
+the CLI logs show 331 / 377 / 225 AMap buildings added for 故宫 / 西湖 / 三峡 alongside the Overture buildings.
 
 | Scene | generation | chunks / columns | non-air blocks | world size | automated criteria |
 |---|---|---:|---:|---:|---|
-| 故宫 Forbidden City | 14.5 s | 5,810 / 1,468,316 | 11,284,869 | 23.7 MB (43 files) | **PASS 8/8** |
-| 西湖 West Lake | 13.2 s | 5,694 / 1,423,955 | 15,336,669 | 23.6 MB (87 files) | **PASS 5/5** |
-| 三峡大坝 Three Gorges Dam | 15.8 s | 6,210 / 1,577,733 | 17,386,355 | 25.0 MB (23 files) | **PASS 5/5** |
+| 故宫 Forbidden City | 15.8 s | 5,810 / 1,468,316 | 12,651,109 | 23.9 MB (43 files) | **PASS 8/8** |
+| 西湖 West Lake | 13.4 s | 5,694 / 1,423,955 | 15,386,713 | 23.6 MB (87 files) | **PASS 5/5** |
+| 三峡大坝 Three Gorges Dam | 13.3 s | 6,210 / 1,577,733 | 17,408,476 | 25.1 MB (23 files) | **PASS 5/5** |
 
-**Verdict: 3/3 scenes PASS; the Three Gorges dam-body criterion (phase-2 item) also PASSES.**
+**Verdict: 3/3 scenes PASS; the Three Gorges dam-body criterion also PASSES.**
 
 ### Block-family comparison (baseline → postmerge)
 
 | Family | 故宫 baseline | 故宫 postmerge | 西湖 baseline | 西湖 postmerge | 三峡 baseline | 三峡 postmerge |
 |---|---:|---:|---:|---:|---:|---:|
-| water | 340,352 | 340,352 | 1,992,811 | 1,992,833 | 3,239,662 | 3,239,554 |
-| glazed_terracotta | 45,716 | 45,778 | 1,562 | 136 | 0 | 0 |
-| red_terracotta | 31,432 | 30,823 | 5,007 | 4,818 | 461 | 461 |
-| stone_bricks | 508,468 | 475,292 | 156,947 | 169,366 | 65,455 | 60,203 |
-| concrete | 639,540 | 605,309 | 228,019 | 168,291 | 73,149 | **506,524** |
+| water | 340,352 | 340,157 | 1,992,811 | 1,992,692 | 3,239,662 | 3,239,387 |
+| glazed_terracotta | 45,716 | 46,152 | 1,562 | 136 | 0 | 0 |
+| red_terracotta | 31,432 | 34,673 | 5,007 | 5,062 | 461 | 629 |
+| stone_bricks | 508,468 | 910,495 | 156,947 | 175,080 | 65,455 | 61,630 |
+| concrete | 639,540 | 899,188 | 228,019 | 188,473 | 73,149 | **513,151** |
 
-Scene-defining Chinese-architecture criteria are unchanged or better (故宫 glazed roof family +62 blocks, yellow
-glazed 30,931 / orange 12,954). Some building-mass families shifted after the upstream merge and the new AMap vector
-data source (e.g. 故宫 stone_bricks −33,176, 西湖 concrete −59,728); the criteria use broad thresholds and all still
-pass — these shifts reflect the updated data source, not missing geometry. 三峡 concrete grew **6.9×** over baseline
-(+433,375 blocks), which is the dam.
+Scene-defining Chinese-architecture criteria are unchanged or better (故宫 glazed roof family +436 blocks,
+yellow glazed 31,251 / orange glazed 13,009). Building-mass families shifted after the upstream merge and with AMap
+footprint enrichment now on by default (e.g. 故宫 stone_bricks 508,468→910,495 as the 331 extra AMap buildings join the
+Overture/OSM set, 西湖 concrete 228,019→188,473); the criteria use broad thresholds and all still pass — these shifts
+reflect the updated data source, not missing geometry. 三峡 concrete grew **7.0×** over baseline (+440,002 blocks,
+513,151 total), which is the dam body.
 
 ### 三峡 dam-body evidence
 
 `acceptance/scripts/scan_dam2.py` component analysis of `_tmp_acceptance/worlds/three-gorges/Arnis World 1`
-(connected-component scan of the generated blocks; the scene's dam axis runs diagonally across the Yangtze):
+(connected-component scan of the generated blocks; the scene's dam axis runs diagonally across the Yangtze). The
+scan was re-run against the new AMap-default world and returned the same dam components as the previous postmerge
+world, below:
 
 - **Dam crest:** two smooth-stone components of 1,155 and 1,153 top cells at surface y = −6, bounding boxes
   x[235,430] z[630,831] and x[532,724] z[324,526] — the two abutment segments of the same axis, interrupted only by
@@ -598,26 +606,31 @@ PNG checksums (SHA-256, final run):
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
-| `accept-forbidden-city.png` | 780,085 | `115416fe74f538a054ca0d675a9bf09c02f07911ab2aa3a8d8414c1d49bb5740` |
-| `accept-forbidden-city-legend.png` | 522,450 | `5747a5cfe7bf51e9357af123084c0833162a3432817232dc7835991e6eaa68b5` |
-| `accept-west-lake.png` | 1,121,463 | `6f7a4cffc754261f6b7f3c233fbcf4b05cc45dfd4645fe1ed3de9c8c96392228` |
-| `accept-west-lake-legend.png` | 679,817 | `1340e775e482c9ed1e0646aaaf55f22c0231a970417959e2c1bd076a32d1f963` |
-| `accept-three-gorges.png` | 734,540 | `fc265b3a55acee5ee9212d2bceb97492af0dd0f4a7e2364454e8d184b45dc1f0` |
-| `accept-three-gorges-legend.png` | 503,212 | `921f9fb540be96671df8fa2011a6f713cde551d14c414cdd7476a2a6a19f0142` |
+| `accept-forbidden-city.png` | 800,504 | `984014dea9510a9426e75e57a0c74973451c60ef31542ba1a249fb69a0043ce5` |
+| `accept-forbidden-city-legend.png` | 530,636 | `0da8b04d8b9445c91e067723523f29e96873f857920905735e5bb0a07ac68272` |
+| `accept-west-lake.png` | 1,118,713 | `ee75f72d72310d2446d608dce4be8f35e1256697cfabfa0c0b42ede9562502a9` |
+| `accept-west-lake-legend.png` | 681,494 | `d328babe0a7aad656c794b9c1bbdf4c1e80a92bfb3b2c173c0e455266042dab3` |
+| `accept-three-gorges.png` | 743,089 | `349e2a3f4a24bd3ccbf03c3630b97bc57f372f28f33963a1db4eca82db96170e` |
+| `accept-three-gorges-legend.png` | 503,709 | `2f50f7342a4a4d2504b39bce9409c583d22ec299b347a9adf0f47f92daad1b0b` |
 
 ## Known gaps and risks
 
-- **AMap generation data is opt-in and not exercised by this run** — the new AMap building-footprint source
-  ([`docs/amap-data.md`](../amap-data.md)) defaults to `--amap-data=off`; OSM/Overture keep priority and AMap only
-  fills gaps in mainland-China bboxes. The acceptance worlds were generated with defaults, i.e. OSM/Overture only.
-  The GUI does not expose the toggle (CLI only). The fetch uses the public AMap web-map endpoint with its embedded
-  key, not an official developer API; that endpoint and tile version can change without notice, and cached tile
-  versions are the only reproducibility anchor.
+- **AMap generation data is now default-on for mainland China** — the AMap building-footprint source
+  ([`docs/amap-data.md`](../amap-data.md)) defaults to `--amap-data=auto`: inside a mainland-China bbox it adds
+  AMap vector-tile buildings that OSM/Overture do not cover (only the building layer is decoded, after
+  GCJ-02→WGS-84 alignment; OSM/Overture keep priority and AMap only fills gaps). The acceptance worlds were
+  generated with defaults and the enrichment is visibly exercised (331 / 377 / 225 AMap buildings added for 故宫 /
+  西湖 / 三峡). `--amap-data=off` restores the earlier OSM/Overture-only counts. Roads, water, terrain and elevation
+  still come from OSM/elevation/land-cover sources — AMap is enrichment, not a full replacement. The GUI exposes no
+  toggle, but GUI generation runs use the same `auto` default. The fetch uses the public AMap web-map endpoint with
+  its embedded key, not an official developer API; that endpoint and tile version can change without notice, and
+  cached tile versions are the only reproducibility anchor.
 - **DataVersion** — Arnis worlds are 1.21.4 / 4189 and rely on the vanilla datafixer for 1.21.10 / 4556; verified
   indirectly via the user's existing upgraded saves, not by opening these three new worlds in the client.
-- **Merged-tree differences vs baseline** — building-mass families shifted after the upstream merge and data-source
-  updates (e.g. 故宫 stone_bricks −33,176, 西湖 concrete −59,728, 三峡 stone_bricks −5,252) while all scene criteria
-  still pass; the criteria use broad thresholds, so a future data refresh can change counts without failing.
+- **Merged-tree differences vs baseline** — building-mass families shifted substantially after the upstream merge
+  and with AMap enrichment on by default (e.g. 故宫 stone_bricks 508,468→910,495, 西湖 concrete 228,019→188,473,
+  三峡 stone_bricks 65,455→61,630) while all scene criteria still pass; the criteria use broad thresholds, so a
+  future data refresh can change counts without failing.
 - **Reproducibility** — generation depends on cached OSM/Overture/elevation/land-cover data and the network sources
   behind them; reruns may differ in building detail/counts (criteria use broad thresholds).
 - **Client launch** — the three final worlds are copied into the target version's saves folder but were not opened

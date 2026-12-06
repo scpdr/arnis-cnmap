@@ -1,6 +1,6 @@
 # Acceptance run: postmerge
 
-Generated: 2026-12-06 18:39:11 +08:00
+Generated: 2026-12-06 19:02:09 +08:00
 Scenes passed: **3 / 3**
 
 ## Environment
@@ -8,11 +8,11 @@ Scenes passed: **3 / 3**
 | item | value |
 | --- | --- |
 | repository | E:\dsh-workplace\projects\arnis-cnmap |
-| git HEAD | ee467c5ff03a28aa8598de62ebc67d21454ea040 |
-| uncommitted changes (git status --porcelain lines) | 59 |
+| git HEAD | fad27ce12875945cc4f50e55b56ede5eb5ef0859 |
+| uncommitted changes (git status --porcelain lines) | 4 |
 | arnis binary | E:\dsh-workplace\projects\arnis-cnmap\target\debug\arnis.exe |
-| binary sha256 | 8EC57CA341D958E4A8E0216CEBEF10BC439417648B5EE2CB41B1F6C568BC083F |
-| binary size / mtime | 131.2 MB / 2026-12-06 18:37:44 |
+| binary sha256 | F778F9CDE0D517AD95464E6741B7BAF6217F74D8622FA81FBC25BDFFFDA046B7 |
+| binary size / mtime | 131.2 MB / 2026-12-06 19:00:42 |
 | cargo build skipped | False |
 | verify skipped | False |
 | python | C:/Users/Thomas/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe |
@@ -30,14 +30,14 @@ Scenes passed: **3 / 3**
 | bbox (min_lat,min_lng,max_lat,max_lng) | 39.9108,116.3843,39.9227,116.3973 |
 | scale | 1 |
 | exit code | 0 |
-| generation runtime | 14.5 s |
+| generation runtime | 15.8 s |
 | world directory | E:\dsh-workplace\projects\arnis-cnmap\_tmp_acceptance\worlds\forbidden-city\Arnis World 1 |
-| world size | 23.7 MB (43 files) |
+| world size | 23.9 MB (43 files) |
 | level.dat DataVersion | 4189 (version name 1.21.4) |
 | chunks parsed / columns | 5,810 / 1,468,316 |
 | chunk parse errors | 0 |
-| non-air blocks | 11,284,869 |
-| map preview | E:\dsh-workplace\projects\arnis-cnmap\_tmp_acceptance\worlds\forbidden-city\Arnis World 1\arnis_world_map.png (exists: True, 761.8 KB) |
+| non-air blocks | 12,651,109 |
+| map preview | E:\dsh-workplace\projects\arnis-cnmap\_tmp_acceptance\worlds\forbidden-city\Arnis World 1\arnis_world_map.png (exists: True, 781.7 KB) |
 | copied preview | E:\dsh-workplace\projects\arnis-cnmap\docs\verification\accept-forbidden-city.png |
 
 Command:
@@ -50,48 +50,48 @@ Command:
 | --- | --- | --- | --- | --- | --- |
 | level_dat.DataVersion | == | 4189 | 4189 | PASS | Arnis writes Java 1.21.4 / DataVersion 4189 |
 | chunk_errors | == | 0 | 0 | PASS | all region chunks parse |
-| families.glazed_terracotta | >= | 5000 | 45778 | PASS | Chinese glazed tile roofs (buildings.rs:5895-5946 CHINESE_IMPERIAL_NAMES -> RoofType::Chinese) were generated |
-| families.yellow_glazed_terracotta | >= | 3000 | 30931 | PASS | imperial yellow-glaze roof family present |
-| families.red_terracotta | >= | 5000 | 30823 | PASS | red palace walls / accents present |
-| families.stone_bricks | >= | 150000 | 475292 | PASS | stone-brick palace platform/terrace mass present |
-| families.water | >= | 50000 | 340352 | PASS | 筒子河 moat water present |
+| families.glazed_terracotta | >= | 5000 | 46152 | PASS | Chinese glazed tile roofs (buildings.rs:5895-5946 CHINESE_IMPERIAL_NAMES -> RoofType::Chinese) were generated |
+| families.yellow_glazed_terracotta | >= | 3000 | 31251 | PASS | imperial yellow-glaze roof family present |
+| families.red_terracotta | >= | 5000 | 34673 | PASS | red palace walls / accents present |
+| families.stone_bricks | >= | 150000 | 910495 | PASS | stone-brick palace platform/terrace mass present |
+| families.water | >= | 50000 | 340157 | PASS | 筒子河 moat water present |
 | preview_exists | exists | True | True | PASS | world/arnis_world_map.png written by --map-preview |
 
 ### Block families (whole volume)
 
 | family | blocks |
 | --- | --- |
-| water | 340,352 |
-| glazed_terracotta | 45,778 |
-| yellow_glazed_terracotta | 30,931 |
-| orange_glazed_terracotta | 12,954 |
+| water | 340,157 |
+| glazed_terracotta | 46,152 |
+| yellow_glazed_terracotta | 31,251 |
+| orange_glazed_terracotta | 13,009 |
 | red_glazed_terracotta | 0 |
-| terracotta | 373,422 |
-| red_terracotta | 30,823 |
-| concrete | 605,309 |
-| concrete_powder | 63,409 |
-| stone_bricks | 475,292 |
-| bricks | 82,406 |
-| grass_block | 321,660 |
-| leaves | 968,364 |
-| logs | 196,372 |
-| sand | 103,653 |
-| gravel | 132,494 |
-| roads_paving | 63,409 |
+| terracotta | 413,117 |
+| red_terracotta | 34,673 |
+| concrete | 899,188 |
+| concrete_powder | 63,860 |
+| stone_bricks | 910,495 |
+| bricks | 81,822 |
+| grass_block | 271,641 |
+| leaves | 923,936 |
+| logs | 189,215 |
+| sand | 223,586 |
+| gravel | 132,471 |
+| roads_paving | 63,860 |
 | snow | 2 |
 | ice | 0 |
-| flowers_plants | 412,196 |
+| flowers_plants | 357,507 |
 
 ### Region files
 
 | file | bytes | chunks |
 | --- | --- | --- |
-| r.0.0.mca | 4,222,976 | 1,024 |
-| r.0.1.mca | 4,231,168 | 1,024 |
-| r.0.2.mca | 2,510,848 | 608 |
-| r.1.0.mca | 4,218,880 | 1,024 |
-| r.1.1.mca | 4,239,360 | 1,024 |
-| r.1.2.mca | 2,535,424 | 608 |
+| r.0.0.mca | 4,272,128 | 1,024 |
+| r.0.1.mca | 4,235,264 | 1,024 |
+| r.0.2.mca | 2,527,232 | 608 |
+| r.1.0.mca | 4,235,264 | 1,024 |
+| r.1.1.mca | 4,292,608 | 1,024 |
+| r.1.2.mca | 2,543,616 | 608 |
 | r.2.0.mca | 802,816 | 192 |
 | r.2.1.mca | 794,624 | 192 |
 | r.2.2.mca | 475,136 | 114 |
@@ -111,11 +111,11 @@ Derived from OSM discovery JSON: relation 9511883 故宫 boundary/historic ring 
 
 ### Scene probes (top-surface evidence at OSM landmarks)
 
-Surface block families (top cell per column): other 374,766, stone 249,850, leaves 208,903, water 178,921, grass_block 120,683, stone_bricks 109,332, terracotta 59,075, concrete 56,672
+Surface block families (top cell per column): other 373,910, stone 265,530, leaves 200,290, water 178,672, stone_bricks 120,242, grass_block 89,782, concrete 80,147, terracotta 58,420
 
 | probe | lat, lon | top block | surface y | 5x5 window top blocks |
 | --- | --- | --- | --- | --- |
-| taihedian | 39.915821, 116.390784 | granite_stairs | -9 | granite_stairs x81 |
+| taihedian | 39.915821, 116.390784 | smooth_stone | 7 | smooth_stone x77, andesite x4 |
 | wumen | 39.912234, 116.390998 | andesite | -46 | polished_andesite x29, light_gray_concrete_powder x7, andesite x5, stone_bricks x5, cobblestone x2, stone x1 |
 | shenwumen | 39.920919, 116.390575 | granite_stairs | -19 | polished_granite_slab x35, granite_stairs x14 |
 | donghuamen | 39.913697, 116.395181 | polished_granite_slab | -19 | polished_granite_slab x49 |
@@ -126,8 +126,8 @@ Surface block families (top cell per column): other 374,766, stone 249,850, leav
 | moat-south | 39.911800, 116.390800 | stone_bricks | -48 | stone_bricks x18, cracked_stone_bricks x5, cobblestone x2 |
 | moat-west | 39.916000, 116.385500 | stone_bricks | -50 | stone_bricks x10, quartz_slab x5, gray_wool x5, cracked_stone_bricks x4, cobblestone x1 |
 
-- line west-east through palace lat 39.9160 (41 samples): families other 14, stone 6, leaves 6, stone_bricks 4, water 4, grass_block 3, concrete 2, terracotta 1, red_terracotta 1
-- line north-south through axis lon 116.3908 (46 samples): families stone 24, other 9, grass_block 4, leaves 4, stone_bricks 2, concrete_powder 2, sand 1
+- line west-east through palace lat 39.9160 (41 samples): families other 11, stone 10, leaves 5, water 4, stone_bricks 3, grass_block 3, concrete 2, terracotta 1, red_terracotta 1, dirt 1
+- line north-south through axis lon 116.3908 (46 samples): families stone 25, other 8, leaves 4, grass_block 3, stone_bricks 2, concrete_powder 2, concrete 1, sand 1
 
 ## 西湖 West Lake (west-lake)
 
@@ -138,13 +138,13 @@ Surface block families (top cell per column): other 374,766, stone 249,850, leav
 | bbox (min_lat,min_lng,max_lat,max_lng) | 30.2275,120.1185,30.2645,120.1585 |
 | scale | 0.3 |
 | exit code | 0 |
-| generation runtime | 13.2 s |
+| generation runtime | 13.4 s |
 | world directory | E:\dsh-workplace\projects\arnis-cnmap\_tmp_acceptance\worlds\west-lake\Arnis World 1 |
 | world size | 23.6 MB (87 files) |
 | level.dat DataVersion | 4189 (version name 1.21.4) |
 | chunks parsed / columns | 5,694 / 1,423,955 |
 | chunk parse errors | 0 |
-| non-air blocks | 15,336,669 |
+| non-air blocks | 15,386,713 |
 | map preview | E:\dsh-workplace\projects\arnis-cnmap\_tmp_acceptance\worlds\west-lake\Arnis World 1\arnis_world_map.png (exists: True, 1.1 MB) |
 | copied preview | E:\dsh-workplace\projects\arnis-cnmap\docs\verification\accept-west-lake.png |
 
@@ -158,7 +158,7 @@ Command:
 | --- | --- | --- | --- | --- | --- |
 | level_dat.DataVersion | == | 4189 | 4189 | PASS | Arnis writes Java 1.21.4 / DataVersion 4189 |
 | chunk_errors | == | 0 | 0 | PASS | all region chunks parse |
-| families.water | >= | 200000 | 1992833 | PASS | West Lake water volume generated (lake is ~6.4 km²; at scale 0.3 that is >500k top cells) |
+| families.water | >= | 200000 | 1992692 | PASS | West Lake water volume generated (lake is ~6.4 km²; at scale 0.3 that is >500k top cells) |
 | column_count | >= | 1000000 | 1423955 | PASS | world covers the planned bbox at scale 0.3 |
 | preview_exists | exists | True | True | PASS | world/arnis_world_map.png written by --map-preview |
 
@@ -166,39 +166,39 @@ Command:
 
 | family | blocks |
 | --- | --- |
-| water | 1,992,833 |
+| water | 1,992,692 |
 | glazed_terracotta | 136 |
 | yellow_glazed_terracotta | 0 |
 | orange_glazed_terracotta | 0 |
 | red_glazed_terracotta | 0 |
-| terracotta | 93,056 |
-| red_terracotta | 4,818 |
-| concrete | 168,291 |
-| concrete_powder | 71,296 |
-| stone_bricks | 169,366 |
-| bricks | 34,861 |
-| grass_block | 395,292 |
-| leaves | 462,275 |
-| logs | 706,564 |
-| sand | 136,805 |
-| gravel | 937,623 |
-| roads_paving | 71,296 |
+| terracotta | 95,924 |
+| red_terracotta | 5,062 |
+| concrete | 188,473 |
+| concrete_powder | 70,711 |
+| stone_bricks | 175,080 |
+| bricks | 36,722 |
+| grass_block | 392,547 |
+| leaves | 458,538 |
+| logs | 700,564 |
+| sand | 141,357 |
+| gravel | 937,582 |
+| roads_paving | 70,711 |
 | snow | 0 |
 | ice | 0 |
-| flowers_plants | 559,948 |
+| flowers_plants | 556,354 |
 
 ### Region files
 
 | file | bytes | chunks |
 | --- | --- | --- |
-| r.0.0.mca | 4,222,976 | 1,024 |
+| r.0.0.mca | 4,218,880 | 1,024 |
 | r.0.1.mca | 4,202,496 | 1,024 |
-| r.0.2.mca | 1,843,200 | 448 |
+| r.0.2.mca | 1,847,296 | 448 |
 | r.1.0.mca | 4,222,976 | 1,024 |
 | r.1.1.mca | 4,218,880 | 1,024 |
-| r.1.2.mca | 1,843,200 | 448 |
+| r.1.2.mca | 1,847,296 | 448 |
 | r.2.0.mca | 1,191,936 | 288 |
-| r.2.1.mca | 1,187,840 | 288 |
+| r.2.1.mca | 1,191,936 | 288 |
 | r.2.2.mca | 524,288 | 126 |
 
 ### BBox derivation
@@ -217,7 +217,7 @@ Derived from OSM discovery JSON: relation 2308774 西湖 water multipolygon bbox
 
 ### Scene probes (top-surface evidence at OSM landmarks)
 
-Surface block families (top cell per column): water 543,045, leaves 340,213, other 173,277, stone 97,017, grass_block 77,653, concrete_powder 55,059, terracotta 49,884, concrete 40,229
+Surface block families (top cell per column): water 542,781, leaves 337,356, other 178,687, stone 97,907, grass_block 76,843, concrete_powder 54,005, terracotta 49,519, concrete 42,518
 
 | probe | lat, lon | top block | surface y | 5x5 window top blocks |
 | --- | --- | --- | --- | --- |
@@ -226,15 +226,15 @@ Surface block families (top cell per column): water 543,045, leaves 340,213, oth
 | leifengta | 30.233859, 120.145000 | smooth_stone | -13 | smooth_stone x48, iron_trapdoor x1 |
 | duanqiao | 30.260758, 120.146893 | gray_concrete | -43 | gray_concrete x29, iron_bars x13, water x6, iron_trapdoor x1 |
 | huagang | 30.233152, 120.134396 | dirt_path | -44 | dirt_path x25, oak_leaves x13, spruce_leaves x4, short_grass x2, grass_block x2, coarse_dirt x1 |
-| liulang | 30.242159, 120.151122 | grass_block | -43 | grass_block x20, spruce_leaves x12, oak_leaves x12, dark_oak_leaves x3, short_grass x2 |
+| liulang | 30.242159, 120.151122 | grass_block | -43 | grass_block x22, spruce_leaves x10, oak_leaves x10, short_grass x6, fern x1 |
 | sudi | 30.244008, 120.134046 | gray_concrete | -46 | gray_concrete x16, oak_leaves x6, short_grass x2, light_gray_concrete_powder x1 |
 | baidi | 30.259000, 120.144000 | water | -46 | water x25 |
-| gushan | 30.254000, 120.137800 | polished_andesite | -38 | polished_andesite x27, oak_leaves x11, spruce_leaves x6, grass_block x2, podzol x2, oak_stairs x1 |
+| gushan | 30.254000, 120.137800 | polished_andesite | -38 | polished_andesite x28, oak_leaves x10, birch_leaves x4, grass_block x3, short_grass x1, podzol x1 |
 | lake-east-shore | 30.244000, 120.152000 | polished_andesite | -43 | oak_leaves x12, polished_andesite x11, cyan_terracotta x9, gray_concrete_powder x8, spruce_leaves x4, grass_block x4 |
 | lake-west-shore | 30.242000, 120.122000 | water | -46 | water x49 |
 
-- line lake north-south lon 120.1362 (51 samples): families water 28, leaves 12, other 4, grass_block 3, stone 2, concrete 1, red_terracotta 1
-- line lake west-east lat 30.2460 (51 samples): families water 33, leaves 5, other 4, stone_bricks 3, concrete_powder 2, concrete 2, terracotta 2
+- line lake north-south lon 120.1362 (51 samples): families water 28, leaves 11, grass_block 4, other 4, stone 2, concrete 1, red_terracotta 1
+- line lake west-east lat 30.2460 (51 samples): families water 33, leaves 5, other 4, concrete 3, concrete_powder 2, terracotta 2, stone_bricks 2
 
 ### Phase 2 criteria (civil structures / merge re-run)
 
@@ -249,14 +249,14 @@ Surface block families (top cell per column): water 543,045, leaves 340,213, oth
 | bbox (min_lat,min_lng,max_lat,max_lng) | 30.8090,110.9880,30.8420,111.0380 |
 | scale | 0.3 |
 | exit code | 0 |
-| generation runtime | 15.8 s |
+| generation runtime | 13.3 s |
 | world directory | E:\dsh-workplace\projects\arnis-cnmap\_tmp_acceptance\worlds\three-gorges\Arnis World 1 |
-| world size | 25.0 MB (23 files) |
+| world size | 25.1 MB (23 files) |
 | level.dat DataVersion | 4189 (version name 1.21.4) |
 | chunks parsed / columns | 6,210 / 1,577,733 |
 | chunk parse errors | 0 |
-| non-air blocks | 17,386,355 |
-| map preview | E:\dsh-workplace\projects\arnis-cnmap\_tmp_acceptance\worlds\three-gorges\Arnis World 1\arnis_world_map.png (exists: True, 717.3 KB) |
+| non-air blocks | 17,408,476 |
+| map preview | E:\dsh-workplace\projects\arnis-cnmap\_tmp_acceptance\worlds\three-gorges\Arnis World 1\arnis_world_map.png (exists: True, 725.7 KB) |
 | copied preview | E:\dsh-workplace\projects\arnis-cnmap\docs\verification\accept-three-gorges.png |
 
 Command:
@@ -269,7 +269,7 @@ Command:
 | --- | --- | --- | --- | --- | --- |
 | level_dat.DataVersion | == | 4189 | 4189 | PASS | Arnis writes Java 1.21.4 / DataVersion 4189 |
 | chunk_errors | == | 0 | 0 | PASS | all region chunks parse |
-| families.water | >= | 100000 | 3239554 | PASS | Yangtze / Three Gorges reservoir water generated |
+| families.water | >= | 100000 | 3239387 | PASS | Yangtze / Three Gorges reservoir water generated |
 | column_count | >= | 1000000 | 1577733 | PASS | world covers the planned bbox at scale 0.3 |
 | preview_exists | exists | True | True | PASS | world/arnis_world_map.png written by --map-preview |
 
@@ -277,26 +277,26 @@ Command:
 
 | family | blocks |
 | --- | --- |
-| water | 3,239,554 |
+| water | 3,239,387 |
 | glazed_terracotta | 0 |
 | yellow_glazed_terracotta | 0 |
 | orange_glazed_terracotta | 0 |
 | red_glazed_terracotta | 0 |
-| terracotta | 34,853 |
-| red_terracotta | 461 |
-| concrete | 506,524 |
-| concrete_powder | 32,652 |
-| stone_bricks | 60,203 |
-| bricks | 5,164 |
-| grass_block | 441,729 |
-| leaves | 346,675 |
-| logs | 529,422 |
-| sand | 329,021 |
-| gravel | 1,691,798 |
-| roads_paving | 32,652 |
+| terracotta | 36,068 |
+| red_terracotta | 629 |
+| concrete | 513,151 |
+| concrete_powder | 32,788 |
+| stone_bricks | 61,630 |
+| bricks | 6,581 |
+| grass_block | 442,607 |
+| leaves | 345,346 |
+| logs | 527,286 |
+| sand | 329,490 |
+| gravel | 1,691,674 |
+| roads_paving | 32,788 |
 | snow | 0 |
 | ice | 0 |
-| flowers_plants | 684,707 |
+| flowers_plants | 685,067 |
 
 ### Region files
 
@@ -326,7 +326,7 @@ Derived from OSM discovery JSON: 三峡大坝 waterway=dam way 894098127 (30.816
 
 ### Scene probes (top-surface evidence at OSM landmarks)
 
-Surface block families (top cell per column): water 799,295, leaves 245,386, other 236,893, grass_block 114,601, stone_bricks 34,069, concrete_powder 29,181, stone 28,884, terracotta 27,454
+Surface block families (top cell per column): water 799,120, leaves 244,419, other 239,487, grass_block 115,651, stone_bricks 30,142, stone 29,793, concrete_powder 29,004, terracotta 27,272
 
 | probe | lat, lon | top block | surface y | 5x5 window top blocks |
 | --- | --- | --- | --- | --- |
@@ -342,7 +342,7 @@ Surface block families (top cell per column): water 799,295, leaves 245,386, oth
 | yangtze-north | 30.838000, 111.020000 | short_grass | -12 | short_grass x27, grass_block x12, oak_leaves x4, spruce_leaves x4, oxeye_daisy x1, stone x1 |
 
 - line cross-river at dam lon 111.007661 (61 samples): families water 47, other 6, leaves 3, grass_block 2, concrete 2, stone 1
-- line dam-axis approx bbox diagonal (41 samples): families water 14, concrete 12, stone 7, other 3, sand 2, stone_bricks 2, leaves 1
+- line dam-axis approx bbox diagonal (41 samples): families water 14, concrete 12, stone 8, other 3, sand 2, leaves 1, stone_bricks 1
 
 ### Phase 2 criteria (civil structures / merge re-run)
 

@@ -2,7 +2,7 @@
  "scene": "forbidden-city",
  "label": "forbidden-city",
  "world_dir": "E:\\dsh-workplace\\projects\\arnis-cnmap\\_tmp_acceptance\\worlds\\forbidden-city\\Arnis World 1",
- "parse_seconds": 5.51,
+ "parse_seconds": 5.82,
  "level_dat": {
   "DataVersion": 4189,
   "version_name": "1.21.4",
@@ -23,88 +23,88 @@
  "chunk_count": 5810,
  "column_count": 1468316,
  "chunk_errors": 0,
- "total_non_air_blocks": 11284869,
+ "total_non_air_blocks": 12651109,
  "surface_top_block_histogram_top40": {
-  "minecraft:water": 178921,
-  "minecraft:grass_block": 120683,
-  "minecraft:stone_bricks": 91684,
-  "minecraft:oak_leaves": 91411,
-  "minecraft:stone": 89901,
-  "minecraft:polished_granite_slab": 73218,
-  "minecraft:polished_andesite": 64192,
-  "minecraft:smooth_stone": 58740,
-  "minecraft:granite_stairs": 53866,
-  "minecraft:birch_leaves": 44343,
-  "minecraft:azalea_leaves": 43305,
-  "minecraft:coarse_dirt": 41389,
-  "minecraft:andesite": 35704,
-  "minecraft:light_gray_concrete": 35270,
-  "minecraft:cobblestone": 33902,
-  "minecraft:cyan_terracotta": 32354,
-  "minecraft:gray_concrete_powder": 31929,
-  "minecraft:short_grass": 28075,
-  "minecraft:terracotta": 24952,
-  "minecraft:gray_wool": 20987,
-  "minecraft:dark_oak_leaves": 19611,
-  "minecraft:cut_sandstone_slab": 18905,
-  "minecraft:cracked_stone_bricks": 17079,
-  "minecraft:deepslate_tile_slab": 16848,
-  "minecraft:gray_concrete": 14206,
-  "minecraft:light_gray_concrete_powder": 13625,
-  "minecraft:brick_slab": 13621,
-  "minecraft:cobbled_deepslate_slab": 11929,
-  "minecraft:quartz_slab": 11850,
-  "minecraft:stone_brick_slab": 11426,
-  "minecraft:polished_diorite_slab": 9166,
-  "minecraft:smooth_stone_slab": 8680,
-  "minecraft:red_terracotta": 8650,
-  "minecraft:acacia_leaves": 8610,
-  "minecraft:dirt": 7338,
-  "minecraft:smooth_sandstone_stairs": 7274,
-  "minecraft:polished_andesite_slab": 6914,
-  "minecraft:stone_stairs": 6628,
-  "minecraft:white_concrete": 6348,
-  "minecraft:polished_blackstone_slab": 5877
+  "minecraft:water": 178672,
+  "minecraft:stone_bricks": 100714,
+  "minecraft:grass_block": 89782,
+  "minecraft:oak_leaves": 87540,
+  "minecraft:stone": 87046,
+  "minecraft:smooth_stone": 77298,
+  "minecraft:polished_granite_slab": 69967,
+  "minecraft:polished_andesite": 68108,
+  "minecraft:light_gray_concrete": 52738,
+  "minecraft:granite_stairs": 47431,
+  "minecraft:birch_leaves": 43797,
+  "minecraft:azalea_leaves": 41121,
+  "minecraft:cobblestone": 34708,
+  "minecraft:cyan_terracotta": 33161,
+  "minecraft:gray_concrete_powder": 31891,
+  "minecraft:andesite": 31625,
+  "minecraft:coarse_dirt": 30358,
+  "minecraft:short_grass": 25996,
+  "minecraft:gray_wool": 23203,
+  "minecraft:terracotta": 22979,
+  "minecraft:cut_sandstone_slab": 20733,
+  "minecraft:gray_concrete": 19355,
+  "minecraft:cracked_stone_bricks": 18981,
+  "minecraft:dark_oak_leaves": 17772,
+  "minecraft:light_gray_concrete_powder": 13986,
+  "minecraft:smooth_stone_slab": 13701,
+  "minecraft:deepslate_tile_slab": 13665,
+  "minecraft:quartz_slab": 13462,
+  "minecraft:brick_slab": 11592,
+  "minecraft:stone_brick_slab": 11251,
+  "minecraft:cobbled_deepslate_slab": 11180,
+  "minecraft:polished_diorite_slab": 11057,
+  "minecraft:red_terracotta": 10237,
+  "minecraft:acacia_leaves": 8515,
+  "minecraft:white_concrete": 7206,
+  "minecraft:stone_stairs": 6826,
+  "minecraft:smooth_sandstone_stairs": 6595,
+  "minecraft:dirt": 6232,
+  "minecraft:polished_andesite_slab": 6038,
+  "minecraft:polished_blackstone_slab": 5856
  },
  "surface_families": {
-  "other": 374766,
-  "stone": 249850,
-  "leaves": 208903,
-  "water": 178921,
-  "grass_block": 120683,
-  "stone_bricks": 109332,
-  "terracotta": 59075,
-  "concrete": 56672,
-  "dirt": 48727,
-  "concrete_powder": 45554,
-  "red_terracotta": 8650,
-  "gravel": 2685,
-  "sand": 1972,
-  "glazed_terracotta": 1432,
-  "bricks": 978,
+  "other": 373910,
+  "stone": 265530,
+  "leaves": 200290,
+  "water": 178672,
+  "stone_bricks": 120242,
+  "grass_block": 89782,
+  "concrete": 80147,
+  "terracotta": 58420,
+  "concrete_powder": 45877,
+  "dirt": 36590,
+  "red_terracotta": 10237,
+  "sand": 3424,
+  "gravel": 2684,
+  "glazed_terracotta": 1368,
+  "bricks": 1027,
   "logs": 116
  },
  "volume_families": {
-  "water": 340352,
-  "glazed_terracotta": 45778,
-  "yellow_glazed_terracotta": 30931,
-  "orange_glazed_terracotta": 12954,
-  "terracotta": 373422,
-  "red_terracotta": 30823,
-  "concrete": 605309,
-  "concrete_powder": 63409,
-  "stone_bricks": 475292,
-  "bricks": 82406,
-  "grass_block": 321660,
-  "leaves": 968364,
-  "logs": 196372,
-  "sand": 103653,
-  "gravel": 132494,
+  "water": 340157,
+  "glazed_terracotta": 46152,
+  "yellow_glazed_terracotta": 31251,
+  "orange_glazed_terracotta": 13009,
+  "terracotta": 413117,
+  "red_terracotta": 34673,
+  "concrete": 899188,
+  "concrete_powder": 63860,
+  "stone_bricks": 910495,
+  "bricks": 81822,
+  "grass_block": 271641,
+  "leaves": 923936,
+  "logs": 189215,
+  "sand": 223586,
+  "gravel": 132471,
   "copper": 3015,
-  "iron_blocks": 1459,
-  "roads_paving": 63409,
+  "iron_blocks": 1985,
+  "roads_paving": 63860,
   "snow": 2,
-  "flowers_plants": 412196
+  "flowers_plants": 357507
  },
  "probes": [
   {
@@ -114,17 +114,18 @@
    "mc_x": 552.64,
    "mc_z": 764.78,
    "in_bounds": true,
-   "center_top_block": "minecraft:granite_stairs",
-   "center_surface_y": -9,
+   "center_top_block": "minecraft:smooth_stone",
+   "center_surface_y": 7,
    "window_radius": 4,
    "window_top_blocks": {
-    "minecraft:granite_stairs": 81
+    "minecraft:smooth_stone": 77,
+    "minecraft:andesite": 4
    },
    "window_families": {
-    "other": 81
+    "stone": 81
    },
-   "single_cell_top_block": "minecraft:granite_stairs",
-   "single_cell_surface_y": -9
+   "single_cell_top_block": "minecraft:smooth_stone",
+   "single_cell_surface_y": 7
   },
   {
    "name": "wumen",
@@ -338,15 +339,16 @@
    ],
    "steps": 40,
    "family_counts": {
-    "other": 14,
-    "stone": 6,
-    "leaves": 6,
-    "stone_bricks": 4,
+    "other": 11,
+    "stone": 10,
+    "leaves": 5,
     "water": 4,
+    "stone_bricks": 3,
     "grass_block": 3,
     "concrete": 2,
     "terracotta": 1,
-    "red_terracotta": 1
+    "red_terracotta": 1,
+    "dirt": 1
    },
    "rows": [
     {
@@ -466,8 +468,8 @@
      "mc_x": 304.7,
      "mc_z": 744.9,
      "in_bounds": true,
-     "surface_y": -20,
-     "top_block": "minecraft:dark_oak_leaves"
+     "surface_y": -32,
+     "top_block": "minecraft:birch_leaves"
     },
     {
      "step": 12,
@@ -486,8 +488,8 @@
      "mc_x": 360.1,
      "mc_z": 744.9,
      "in_bounds": true,
-     "surface_y": -50,
-     "top_block": "minecraft:grass_block"
+     "surface_y": -9,
+     "top_block": "minecraft:smooth_stone"
     },
     {
      "step": 14,
@@ -506,8 +508,8 @@
      "mc_x": 415.5,
      "mc_z": 744.9,
      "in_bounds": true,
-     "surface_y": -19,
-     "top_block": "minecraft:dark_oak_leaves"
+     "surface_y": -49,
+     "top_block": "minecraft:grass_block"
     },
     {
      "step": 16,
@@ -536,8 +538,8 @@
      "mc_x": 498.6,
      "mc_z": 744.9,
      "in_bounds": true,
-     "surface_y": -38,
-     "top_block": "minecraft:smooth_stone"
+     "surface_y": 8,
+     "top_block": "minecraft:quartz_block"
     },
     {
      "step": 19,
@@ -546,8 +548,8 @@
      "mc_x": 526.3,
      "mc_z": 744.9,
      "in_bounds": true,
-     "surface_y": -14,
-     "top_block": "minecraft:granite_stairs"
+     "surface_y": 7,
+     "top_block": "minecraft:smooth_stone"
     },
     {
      "step": 20,
@@ -556,8 +558,8 @@
      "mc_x": 554.0,
      "mc_z": 744.9,
      "in_bounds": true,
-     "surface_y": -11,
-     "top_block": "minecraft:granite_stairs"
+     "surface_y": 7,
+     "top_block": "minecraft:smooth_stone"
     },
     {
      "step": 21,
@@ -566,8 +568,8 @@
      "mc_x": 581.7,
      "mc_z": 744.9,
      "in_bounds": true,
-     "surface_y": -14,
-     "top_block": "minecraft:granite_stairs"
+     "surface_y": 7,
+     "top_block": "minecraft:smooth_stone"
     },
     {
      "step": 22,
@@ -576,7 +578,7 @@
      "mc_x": 609.4,
      "mc_z": 744.9,
      "in_bounds": true,
-     "surface_y": -35,
+     "surface_y": 7,
      "top_block": "minecraft:smooth_stone"
     },
     {
@@ -586,8 +588,8 @@
      "mc_x": 637.1,
      "mc_z": 744.9,
      "in_bounds": true,
-     "surface_y": -49,
-     "top_block": "minecraft:stone"
+     "surface_y": 7,
+     "top_block": "minecraft:smooth_stone"
     },
     {
      "step": 24,
@@ -656,8 +658,8 @@
      "mc_x": 831.0,
      "mc_z": 744.9,
      "in_bounds": true,
-     "surface_y": -49,
-     "top_block": "minecraft:short_grass"
+     "surface_y": -50,
+     "top_block": "minecraft:stone_bricks"
     },
     {
      "step": 31,
@@ -666,8 +668,8 @@
      "mc_x": 858.7,
      "mc_z": 744.9,
      "in_bounds": true,
-     "surface_y": -38,
-     "top_block": "minecraft:brick_slab"
+     "surface_y": -40,
+     "top_block": "minecraft:smooth_stone"
     },
     {
      "step": 32,
@@ -727,7 +729,7 @@
      "mc_z": 744.9,
      "in_bounds": true,
      "surface_y": -50,
-     "top_block": "minecraft:stone_bricks"
+     "top_block": "minecraft:coarse_dirt"
     },
     {
      "step": 38,
@@ -756,8 +758,8 @@
      "mc_x": 1108.0,
      "mc_z": 744.9,
      "in_bounds": true,
-     "surface_y": -48,
-     "top_block": "minecraft:stone_bricks"
+     "surface_y": -35,
+     "top_block": "minecraft:cut_sandstone_slab"
     }
    ]
   },
@@ -773,12 +775,13 @@
    ],
    "steps": 45,
    "family_counts": {
-    "stone": 24,
-    "other": 9,
-    "grass_block": 4,
+    "stone": 25,
+    "other": 8,
     "leaves": 4,
+    "grass_block": 3,
     "stone_bricks": 2,
     "concrete_powder": 2,
+    "concrete": 1,
     "sand": 1
    },
    "rows": [
@@ -959,8 +962,8 @@
      "mc_x": 554.0,
      "mc_z": 823.2,
      "in_bounds": true,
-     "surface_y": -39,
-     "top_block": "minecraft:smooth_stone"
+     "surface_y": 7,
+     "top_block": "minecraft:andesite"
     },
     {
      "step": 18,
@@ -969,8 +972,8 @@
      "mc_x": 554.0,
      "mc_z": 793.8,
      "in_bounds": true,
-     "surface_y": -36,
-     "top_block": "minecraft:andesite"
+     "surface_y": 7,
+     "top_block": "minecraft:smooth_stone"
     },
     {
      "step": 19,
@@ -979,8 +982,8 @@
      "mc_x": 554.0,
      "mc_z": 764.4,
      "in_bounds": true,
-     "surface_y": -8,
-     "top_block": "minecraft:granite_stairs"
+     "surface_y": 7,
+     "top_block": "minecraft:smooth_stone"
     },
     {
      "step": 20,
@@ -989,7 +992,7 @@
      "mc_x": 554.0,
      "mc_z": 735.0,
      "in_bounds": true,
-     "surface_y": -35,
+     "surface_y": 7,
      "top_block": "minecraft:smooth_stone"
     },
     {
@@ -999,8 +1002,8 @@
      "mc_x": 554.0,
      "mc_z": 705.6,
      "in_bounds": true,
-     "surface_y": -35,
-     "top_block": "minecraft:smooth_stone"
+     "surface_y": 7,
+     "top_block": "minecraft:light_gray_concrete"
     },
     {
      "step": 22,
@@ -1009,7 +1012,7 @@
      "mc_x": 554.0,
      "mc_z": 676.2,
      "in_bounds": true,
-     "surface_y": -35,
+     "surface_y": 7,
      "top_block": "minecraft:smooth_stone"
     },
     {
@@ -1019,7 +1022,7 @@
      "mc_x": 554.0,
      "mc_z": 646.8,
      "in_bounds": true,
-     "surface_y": -35,
+     "surface_y": 7,
      "top_block": "minecraft:smooth_stone"
     },
     {
@@ -1029,8 +1032,8 @@
      "mc_x": 554.0,
      "mc_z": 617.4,
      "in_bounds": true,
-     "surface_y": -36,
-     "top_block": "minecraft:andesite"
+     "surface_y": 7,
+     "top_block": "minecraft:smooth_stone"
     },
     {
      "step": 25,
@@ -1039,8 +1042,8 @@
      "mc_x": 554.0,
      "mc_z": 588.0,
      "in_bounds": true,
-     "surface_y": -45,
-     "top_block": "minecraft:andesite"
+     "surface_y": 7,
+     "top_block": "minecraft:smooth_stone"
     },
     {
      "step": 26,
@@ -1159,8 +1162,8 @@
      "mc_x": 554.0,
      "mc_z": 235.2,
      "in_bounds": true,
-     "surface_y": -39,
-     "top_block": "minecraft:polished_granite_slab"
+     "surface_y": -5,
+     "top_block": "minecraft:smooth_stone"
     },
     {
      "step": 38,
@@ -1219,8 +1222,8 @@
      "mc_x": 554.0,
      "mc_z": 58.8,
      "in_bounds": true,
-     "surface_y": -49,
-     "top_block": "minecraft:grass_block"
+     "surface_y": -38,
+     "top_block": "minecraft:cobbled_deepslate_slab"
     },
     {
      "step": 44,

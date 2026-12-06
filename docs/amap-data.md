@@ -13,18 +13,24 @@ document covers the generation data source only.
 
 ## Enabling it
 
-`--amap-data` has three modes and defaults to `off`, so current output and tests are unchanged:
+`--amap-data` has three modes and defaults to `auto`: a mainland-China bounding box adds AMap
+footprints automatically, while runs everywhere else stay on the unchanged OSM/Overture path.
+The acceptance scenes in `docs/verification/acceptance-report.md` were generated with this default
+(see the scope note there).
 
 ```bash
-# Mainland China bounding box, AMap footprints fill the gaps:
-cargo run --release -- --output-dir C:/saves --bbox=39.900,116.380,39.920,116.410 --amap-data=auto
+# Mainland China bounding box: auto (the default) fetches AMap footprints and fills the gaps.
+cargo run --release -- --output-dir C:/saves --bbox=39.900,116.380,39.920,116.410
+
+# Keep the pure OSM/Overture path, e.g. to reproduce an older acceptance world:
+cargo run --release -- --output-dir C:/saves --bbox=39.900,116.380,39.920,116.410 --amap-data=off
 
 # Always try AMap (elsewhere it simply decodes no buildings):
 cargo run --release -- --output-dir C:/saves --bbox=... --amap-data=on
 ```
 
-- `--amap-data off|auto|on` - `off` never fetches (default); `auto` only for bounding boxes
-  inside mainland China (lng 72.004..137.8347, lat 0.8293..55.8271); `on` always tries.
+- `--amap-data auto|off|on` - `auto` (default) fetches only for bounding boxes inside mainland
+  China (lng 72.004..137.8347, lat 0.8293..55.8271); `off` never fetches; `on` always tries.
 - `--amap-max-tiles N` - most z14 tiles one run may download (default 64). A larger area is
   refused with a warning rather than fetching for a long time; raise it deliberately.
 - `--amap-cache-dir DIR` - where downloaded tile versions are cached; defaults to
@@ -33,8 +39,9 @@ cargo run --release -- --output-dir C:/saves --bbox=... --amap-data=on
 - `--amap-key KEY` or env `AMAP_WEB_KEY` - overrides the public web-map key embedded in the
   AMap web page. This is not an official developer key; see Licensing below.
 - `--no-buildings` (and non-Earth bodies) force AMap off: there is nothing to add.
-- The GUI does not expose AMap generation data yet; CLI only. The GUI does not fetch AMap data
-  even though its basemap picker is AMap, because the two are separate data paths.
+- The GUI has no AMap generation-data toggle yet, but its generation runs use the same default:
+  a China bounding box fetches AMap footprints automatically, and elsewhere nothing changes.
+  The GUI's AMap basemap is a separate data path (tiles painted on the map, not world data).
 
 Log lines when enabled:
 

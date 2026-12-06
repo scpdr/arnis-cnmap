@@ -24,14 +24,14 @@ Additionally, you can customize various generation settings, such as world scale
 This fork extends upstream Arnis 3.5 with Chinese map sources and Chinese architecture.
 
 - **Amap (高德) basemaps** — the Map Theme picker offers *Amap Road* and *Amap Satellite*, served from Amap's public tile endpoints without an API key. Amap publishes GCJ-02 tiles, so the layer converts every WGS-84 tile slot to the matching GCJ-02 tile: the imagery lines up with OSM, Esri and the elevation data instead of showing the usual several-hundred-metre shift.
-- **Amap (高德) generation data** — `--amap-data=auto|on` optionally adds AMap's fresh vector-tile building footprints where OpenStreetMap/Overture have gaps: fetch, decode, GCJ-02 to WGS-84, merge (OSM wins on overlap). Keyless, cached per tile version, falls back to OSM when offline. See [docs/amap-data.md](docs/amap-data.md).
+- **Amap (高德) generation data** — generation now defaults to AMap's fresh vector-tile building footprints for mainland-China bounding boxes (`--amap-data=auto`, the default; `off`/`on` override), filling gaps OpenStreetMap/Overture leave: fetch, decode, GCJ-02 to WGS-84, merge (OSM wins on overlap). Keyless, cached per tile version, falls back to OSM when offline. See [docs/amap-data.md](docs/amap-data.md).
 - **Chinese architecture** — buildings are recognised from `building:architecture=chinese`, Chinese name keywords (palaces 宫/殿/坛, temples 寺/庙/祠/塔, courtyard houses 四合院/民居/老街 and more), and `building=temple|shrine|pagoda` inside the East Asia material region. Imperial halls get red walls under yellow glazed-tile roofs with lifted eave corners (RoofType::Chinese, also selectable with `roof:shape=chinese`), temples get grey and green glaze, and courtyard houses grey tile with plain gable roofs. The new glazed-tile blocks are mapped for the Java, Bedrock, Luanti and Hytale exporters.
 - **Civil structures** — `waterway=dam|weir`, `man_made=dam|embankment|dyke|levee|cooling_tower` and `aeroway=control_tower` now build their real shapes from the OSM geometry: concrete gravity dams with a crest road, stepped downstream face, spillway piers and gates, outlet towers and a powerhouse, earth-fill dams, weirs, levees, hyperbolic cooling towers and airport control towers (see `src/element_processing/civil.rs`).
 - **Acceptance** — the 故宫 (Forbidden City), 西湖 (West Lake) and 三峡大坝 (Three Gorges Dam) scenes are generated and verified against the Minecraft **1.21.10-Fabric 0.18.3** client; evidence and metrics are in [docs/verification/acceptance-report.md](docs/verification/acceptance-report.md).
 
 Screenshots: [Amap Road basemap over Beijing](docs/verification/amap-road-beijing.png) · [Amap Satellite basemap aligned to WGS-84](docs/verification/amap-satellite-beijing.png).
 
-中文摘要：地图主题内置高德道路/卫星底图（自动纠偏 GCJ-02），高德矢量瓦片可作为补充建筑数据源（`--amap-data`）；中式建筑按标签与名称识别——宫殿红墙黄琉璃瓦飞檐、寺庙灰绿琉璃瓦、民居青灰瓦硬山，并在各导出格式中映射为对应方块；同时按 OSM 几何生成大坝、堰、堤防、冷却塔、塔台等土木结构，故宫/西湖/三峡大坝场景已用 1.21.10-Fabric 客户端验证。
+中文摘要：地图主题内置高德道路/卫星底图（自动纠偏 GCJ-02），中国区域生成默认使用高德矢量建筑数据（`--amap-data=auto` 默认，`off` 关闭）；中式建筑按标签与名称识别——宫殿红墙黄琉璃瓦飞檐、寺庙灰绿琉璃瓦、民居青灰瓦硬山，并在各导出格式中映射为对应方块；同时按 OSM 几何生成大坝、堰、堤防、冷却塔、塔台等土木结构，故宫/西湖/三峡大坝场景已用 1.21.10-Fabric 客户端验证。
 
 ## 📚 Documentation
 
